@@ -1,0 +1,22 @@
+---
+import type { Empresa } from '../lib';
+import { linkWhats, linkTel } from '../lib';
+interface Props { empresa: Empresa }
+const { empresa } = Astro.props;
+const d = empresa.data;
+---
+<article class="card">
+  {d.tipo && <span class="tipo">{d.tipo}</span>}
+  <h3><a href={`/empresa/${empresa.id}/`}>{d.nome}</a></h3>
+  <div>
+    {d.exemplo && <span class="selo">EXEMPLO — não é real</span>}
+    {d.destaque && <span class="selo destaque">Destaque</span>}
+  </div>
+  <p>{d.resumo}</p>
+  {d.bairro && <p>📍 {d.bairro}</p>}
+  <div class="acoes">
+    {d.whatsapp && <a class="btn verde" href={linkWhats(d.whatsapp)} target="_blank" rel="noopener">WhatsApp</a>}
+    {!d.whatsapp && d.telefone && <a class="btn verde" href={linkTel(d.telefone)}>Ligar</a>}
+    <a class="btn borda" href={`/empresa/${empresa.id}/`}>Ver detalhes</a>
+  </div>
+</article>

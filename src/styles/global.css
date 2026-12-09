@@ -1,0 +1,62 @@
+:root{
+  --cor:#0b6e4f; --cor-escura:#08543c; --cor-clara:#e7f4ef; --acento:#f2a541;
+  --texto:#1d2a25; --suave:#5b6b65; --borda:#dde5e1; --fundo:#f7faf8; --branco:#fff;
+  --raio:14px; --sombra:0 1px 2px rgba(0,0,0,.05),0 4px 16px rgba(0,0,0,.06);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Ubuntu,sans-serif;color:var(--texto);background:var(--fundo);line-height:1.55}
+a{color:var(--cor)}
+img{max-width:100%;height:auto}
+.container{max-width:1100px;margin:0 auto;padding:0 18px}
+header.topo{background:var(--branco);border-bottom:1px solid var(--borda);position:sticky;top:0;z-index:10}
+header.topo .container{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px}
+.logo{font-weight:800;font-size:1.25rem;text-decoration:none;color:var(--texto)}
+.logo span{color:var(--cor)}
+nav.menu{display:flex;gap:16px;flex-wrap:wrap;font-size:.95rem}
+nav.menu a{text-decoration:none;color:var(--suave)}
+nav.menu a:hover{color:var(--cor)}
+.hero{background:linear-gradient(135deg,var(--cor) 0%,var(--cor-escura) 100%);color:#fff;padding:48px 0 56px}
+.hero h1{font-size:clamp(1.7rem,4.5vw,2.6rem);line-height:1.15;margin:0 0 10px}
+.hero p{margin:0 0 22px;opacity:.92;font-size:1.08rem}
+.busca{display:flex;gap:8px;max-width:620px}
+.busca input{flex:1;padding:14px 16px;border-radius:12px;border:0;font-size:1rem;min-width:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 18px;border-radius:12px;border:0;font-weight:700;font-size:.98rem;text-decoration:none;cursor:pointer;background:var(--acento);color:#2b1d05}
+.btn.verde{background:var(--cor);color:#fff}
+.btn.borda{background:transparent;border:1.5px solid var(--cor);color:var(--cor)}
+section{padding:36px 0}
+h2{font-size:1.45rem;margin:0 0 16px}
+.grade{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.cat{display:flex;gap:14px;align-items:flex-start;background:var(--branco);border:1px solid var(--borda);border-radius:var(--raio);padding:18px;text-decoration:none;color:inherit;box-shadow:var(--sombra)}
+.cat:hover{border-color:var(--cor)}
+.cat .ic{font-size:1.9rem;line-height:1}
+.cat strong{display:block;font-size:1.05rem}
+.cat small{color:var(--suave)}
+.card{background:var(--branco);border:1px solid var(--borda);border-radius:var(--raio);padding:18px;box-shadow:var(--sombra);display:flex;flex-direction:column;gap:6px}
+.card h3{margin:0;font-size:1.08rem}
+.card h3 a{color:inherit;text-decoration:none}
+.card h3 a:hover{color:var(--cor)}
+.card .tipo{color:var(--cor);font-size:.85rem;font-weight:700;text-transform:uppercase;letter-spacing:.03em}
+.card p{margin:0;color:var(--suave);font-size:.95rem}
+.card .acoes{display:flex;gap:8px;margin-top:auto;padding-top:8px;flex-wrap:wrap}
+.card .acoes .btn{padding:8px 12px;font-size:.88rem}
+.selo{display:inline-block;font-size:.75rem;font-weight:700;padding:2px 8px;border-radius:999px;background:#fde8e8;color:#9b1c1c}
+.selo.destaque{background:#fff3dc;color:#7a4b00}
+.migalha{font-size:.88rem;color:var(--suave);margin:18px 0 0}
+.migalha a{color:var(--suave)}
+.ficha{display:grid;gap:22px;grid-template-columns:1fr;margin-top:12px}
+@media(min-width:820px){.ficha{grid-template-columns:2fr 1fr}}
+.caixa{background:var(--branco);border:1px solid var(--borda);border-radius:var(--raio);padding:22px;box-shadow:var(--sombra)}
+.caixa dl{margin:0;display:grid;gap:12px}
+.caixa dt{font-size:.8rem;text-transform:uppercase;color:var(--suave);letter-spacing:.04em}
+.caixa dd{margin:0}
+.caixa ul{margin:0;padding-left:18px}
+.chamada{background:var(--cor-clara);border-radius:var(--raio);padding:28px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+.chamada p{margin:0;max-width:640px}
+footer.rodape{background:#12201b;color:#c9d6d0;padding:32px 0;margin-top:40px;font-size:.92rem}
+footer.rodape a{color:#fff}
+.prosa{max-width:760px}
+.vazio{color:var(--suave);font-style:italic}
+.form{display:grid;gap:12px;max-width:620px}
+.form label{display:grid;gap:4px;font-weight:600;font-size:.95rem}
+.form input,.form select,.form textarea{padding:12px;border-radius:10px;border:1px solid var(--borda);font:inherit;background:#fff}

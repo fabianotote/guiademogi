@@ -1,0 +1,28 @@
+---
+import Base from '../../layouts/Base.astro';
+import CartaoEmpresa from '../../components/CartaoEmpresa.astro';
+import { CATEGORIAS } from '../../data/categorias';
+import { empresasPublicadas } from '../../lib';
+
+export async function getStaticPaths() {
+  return CATEGORIAS.map((c) => ({ params: { slug: c.slug }, props: { categoria: c } }));
+}
+const { categoria } = Astro.props;
+const lista = (await empresasPublicadas()).filter((e) => e.data.categoria === categoria.slug);
+const bairros = [...new Set(lista.map((e) => e.data.bairro).filter(Boolean))].sort();
+---
+<Base titulo={`${categoria.nome} em Mogi das Cruzes`} descricao={categoria.descricao}>
+  <div class="container">
+    <p class="migalha"><a href="/">Início</a> › {categoria.nome}</p>
+    <section>
+      <h1>{categoria.icone} {categoria.nome} em Mogi das Cruzes</h1>
+      <p>{categoria.descricao}</p>
+      {bairros.length > 1 && <p><small>Bairros: {bairros.join(', ')}</small></p>}
+      {lista.length ? (
+        <div class="grade">{lista.map((e) => <CartaoEmpresa empresa={e} />)}</div>
+      ) : (
+        <p class="vazio">Ainda não há cadastros nesta categoria. <a href="/anuncie/">Seja o primeiro!</a></p>
+      )}
+    </section>
+  </div>
+</Base>

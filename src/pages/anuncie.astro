@@ -1,0 +1,39 @@
+---
+import Base from '../layouts/Base.astro';
+import { CATEGORIAS } from '../data/categorias';
+import { SITE } from '../config';
+---
+<Base titulo="Cadastre sua empresa" descricao="Cadastre sua empresa, clínica ou restaurante no Guia de Mogi e seja encontrado em Mogi das Cruzes." semIndice>
+  <div class="container">
+    <section class="prosa">
+      <h1>Cadastre sua empresa no Guia de Mogi</h1>
+      <p>Preencha os dados abaixo. Ao enviar, abrimos uma conversa no WhatsApp com as informações prontas; conferimos tudo e publicamos sua página no guia.</p>
+      <form class="form" id="cadastro" data-whats={SITE.whatsappContato} data-email={SITE.emailContato}>
+        <label>Nome da empresa<input name="Empresa" required /></label>
+        <label>Categoria
+          <select name="Categoria">{CATEGORIAS.map((c) => <option>{c.nome}</option>)}<option>Outra</option></select>
+        </label>
+        <label>O que a empresa faz (uma frase)<input name="Resumo" maxlength="200" /></label>
+        <label>Endereço e bairro<input name="Endereço" /></label>
+        <label>Telefone / WhatsApp<input name="Contato" inputmode="tel" /></label>
+        <label>Horário de funcionamento<input name="Horário" /></label>
+        <label>Site ou Instagram<input name="Site/Instagram" /></label>
+        <label>Seu nome<input name="Responsável" required /></label>
+        <button class="btn verde" type="submit">Enviar pelo WhatsApp</button>
+        <p id="aviso" class="vazio" hidden></p>
+      </form>
+    </section>
+  </div>
+  <script is:inline>
+    const f = document.getElementById('cadastro');
+    f.addEventListener('submit', (ev) => {
+      ev.preventDefault();
+      const linhas = ['Quero cadastrar minha empresa no Guia de Mogi:'];
+      for (const [k, v] of new FormData(f)) if (String(v).trim()) linhas.push(`${k}: ${v}`);
+      const texto = linhas.join('\n');
+      if (f.dataset.whats) location.href = `https://wa.me/${f.dataset.whats}?text=${encodeURIComponent(texto)}`;
+      else if (f.dataset.email) location.href = `mailto:${f.dataset.email}?subject=${encodeURIComponent('Cadastro no Guia de Mogi')}&body=${encodeURIComponent(texto)}`;
+      else { const a = document.getElementById('aviso'); a.hidden = false; a.textContent = 'O contato do guia ainda não foi configurado.'; }
+    });
+  </script>
+</Base>

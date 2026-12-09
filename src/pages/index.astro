@@ -1,0 +1,67 @@
+---
+import Base from '../layouts/Base.astro';
+import CartaoEmpresa from '../components/CartaoEmpresa.astro';
+import { CATEGORIAS } from '../data/categorias';
+import { empresasPublicadas } from '../lib';
+import { SITE } from '../config';
+
+const empresas = await empresasPublicadas();
+const destaques = empresas.filter((e) => e.data.destaque).slice(0, 6);
+const recentes = (destaques.length ? destaques : empresas).slice(0, 6);
+const contagem = (slug: string) => empresas.filter((e) => e.data.categoria === slug).length;
+const jsonld = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: SITE.nome,
+  url: 'https://guiademogi.com.br/',
+  potentialAction: {
+    '@type': 'SearchAction',
+    target: 'https://guiademogi.com.br/busca/?q={termo}',
+    'query-input': 'required name=termo',
+  },
+};
+---
+<Base jsonld={jsonld}>
+  <div class="hero">
+    <div class="container">
+      <h1>Tudo o que você procura em {SITE.cidade}</h1>
+      <p>Empresas, clínicas, restaurantes e serviços da cidade, com endereço, telefone e WhatsApp.</p>
+      <form class="busca" action="/busca/" method="get" role="search">
+        <input type="search" name="q" placeholder="O que você procura? Ex.: pizzaria, dentista…" aria-label="Buscar no guia" />
+        <button class="btn" type="submit">Buscar</button>
+      </form>
+    </div>
+  </div>
+
+  <section>
+    <div class="container">
+      <h2>Categorias</h2>
+      <div class="grade">
+        {CATEGORIAS.map((c) => (
+          <a class="cat" href={`/categoria/${c.slug}/`}>
+            <span class="ic" aria-hidden="true">{c.icone}</span>
+            <span><strong>{c.nome}</strong><small>{contagem(c.slug)} cadastrados</small></span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {recentes.length > 0 && (
+    <section>
+      <div class="container">
+        <h2>{destaques.length ? 'Destaques' : 'No guia'}</h2>
+        <div class="grade">{recentes.map((e) => <CartaoEmpresa empresa={e} />)}</div>
+      </div>
+    </section>
+  )}
+
+  <section>
+    <div class="container">
+      <div class="chamada">
+        <p><strong>Tem uma empresa em {SITE.cidade}?</strong><br />Cadastre seu negócio no guia e seja encontrado por quem procura o que você oferece.</p>
+        <a class="btn verde" href="/anuncie/">Cadastrar minha empresa</a>
+      </div>
+    </div>
+  </section>
+</Base>

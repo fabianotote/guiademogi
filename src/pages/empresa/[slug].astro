@@ -1,0 +1,63 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { categoriaPorSlug } from '../../data/categorias';
+import { empresasPublicadas, linkWhats, linkTel } from '../../lib';
+
+export async function getStaticPaths() {
+  return (await empresasPublicadas()).map((e) => ({ params: { slug: e.id }, props: { empresa: e } }));
+}
+const { empresa } = Astro.props;
+const d = empresa.data;
+const cat = categoriaPorSlug(d.categoria)!;
+const { Content } = await render(empresa);
+const tipoSchema = { restaurantes: 'Restaurant', clinicas: 'MedicalClinic' }[d.categoria] ?? 'LocalBusiness';
+const jsonld = d.exemplo ? undefined : {
+  '@context': 'https://schema.org',
+  '@type': tipoSchema,
+  name: d.nome,
+  description: d.resumo,
+  url: new URL(`/empresa/${empresa.id}/`, Astro.site).toString(),
+  ...(d.telefone && { telephone: d.telefone }),
+  ...(d.site && { sameAs: [d.site] }),
+  address: {
+    '@type': 'PostalAddress',
+    ...(d.endereco && { streetAddress: d.endereco }),
+    addressLocality: 'Mogi das Cruzes',
+    addressRegion: 'SP',
+    ...(d.cep && { postalCode: d.cep }),
+    addressCountry: 'BR',
+  },
+};
+const mapa = d.mapa ?? (d.endereco ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${d.nome}, ${d.endereco}, Mogi das Cruzes - SP`)}` : undefined);
+---
+<Base titulo={`${d.nome}${d.bairro ? ` — ${d.bairro}` : ''}, Mogi das Cruzes`} descricao={d.resumo} jsonld={jsonld} semIndice={d.exemplo}>
+  <div class="container">
+    <p class="migalha"><a href="/">Início</a> › <a href={`/categoria/${cat.slug}/`}>{cat.nome}</a> › {d.nome}</p>
+    <section>
+      {d.tipo && <span class="tipo" style="color:var(--cor);font-weight:700;text-transform:uppercase;font-size:.85rem">{d.tipo}</span>}
+      <h1 style="margin-top:4px">{d.nome}</h1>
+      {d.exemplo && <p><span class="selo">EXEMPLO — cadastro fictício, só para mostrar o layout</span></p>}
+      <div class="ficha">
+        <div class="caixa prosa">
+          <p><strong>{d.resumo}</strong></p>
+          <Content />
+        </div>
+        <aside class="caixa">
+          <dl>
+            {d.endereco && <div><dt>Endereço</dt><dd>{d.endereco}{d.bairro && ` — ${d.bairro}`}<br />Mogi das Cruzes - SP{d.cep && `, ${d.cep}`}</dd></div>}
+            {d.telefone && <div><dt>Telefone</dt><dd><a href={linkTel(d.telefone)}>{d.telefone}</a></dd></div>}
+            {d.horario && <div><dt>Horário</dt><dd><ul>{d.horario.map((h) => <li>{h}</li>)}</ul></dd></div>}
+            {d.site && <div><dt>Site</dt><dd><a href={d.site} target="_blank" rel="noopener">{d.site.replace(/^https?:\/\//, '')}</a></dd></div>}
+            {d.instagram && <div><dt>Instagram</dt><dd><a href={`https://instagram.com/${d.instagram.replace('@', '')}`} target="_blank" rel="noopener">@{d.instagram.replace('@', '')}</a></dd></div>}
+          </dl>
+          <p style="display:grid;gap:8px;margin:18px 0 0">
+            {d.whatsapp && <a class="btn verde" href={linkWhats(d.whatsapp)} target="_blank" rel="noopener">Chamar no WhatsApp</a>}
+            {mapa && <a class="btn borda" href={mapa} target="_blank" rel="noopener">Como chegar</a>}
+          </p>
+          {d.atualizado && <p><small>Informações atualizadas em {d.atualizado.toLocaleDateString('pt-BR', { timeZone: 'UTC' })}.</small></p>}
+        </aside>
+      </div>
+    </section>
+  </div>
+</Base>
