@@ -7,13 +7,40 @@ import { negocios, categoriasComida, categoriasComercio, ordenar } from '../data
 
 const total = (slug: string) => negocios.filter((n) => n.categoria === slug).length;
 const destaques = ordenar(negocios.filter((n) => n.destaque));
+const site = new URL('/', Astro.site).toString();
+
+// Dados do site para Google e assistentes de IA
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': `${site}#site`,
+      name: 'Guia de Mogi',
+      url: site,
+      inLanguage: 'pt-BR',
+      description: 'Guia de Mogi das Cruzes (SP): restaurantes, comércio e serviços da cidade, com endereço, telefone e mapa.',
+      about: { '@type': 'City', name: 'Mogi das Cruzes', containedInPlace: { '@type': 'State', name: 'São Paulo' } },
+      publisher: { '@id': `${site}#org` },
+    },
+    {
+      '@type': 'Organization',
+      '@id': `${site}#org`,
+      name: 'Guia de Mogi',
+      url: site,
+      logo: new URL('/logo.png', Astro.site).toString(),
+      contactPoint: { '@type': 'ContactPoint', telephone: '+55-11-95250-1684', contactType: 'sales', areaServed: 'BR', availableLanguage: 'Portuguese' },
+    },
+  ],
+};
 ---
 <Base>
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   <section class="hero">
     <div class="container">
       <p class="kicker">Mogi das Cruzes · SP</p>
       <h1>Tudo o que Mogi tem,<br />num lugar só.</h1>
-      <p class="sub">Onde comer, comércio e serviços da cidade, organizados por categoria e bairro.</p>
+      <p class="sub">{negocios.length} negócios de Mogi das Cruzes: onde comer, comércio e serviços da cidade, organizados por categoria e bairro.</p>
       <div class="acoes">
         <a class="btn destaque" href="/onde-comer/">Onde comer</a>
         <a class="btn secundario" href="/guia/">Guia comercial</a>
