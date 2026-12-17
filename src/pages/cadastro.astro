@@ -36,6 +36,10 @@ const WHATSAPP = '11952501684';
 
       <fieldset>
         <legend>Endereço</legend>
+        <label>CEP *
+          <input name="cep" required inputmode="numeric" autocomplete="postal-code" maxlength="9" placeholder="08700-000" />
+          <small class="ajuda" id="cep-ajuda">Só aceitamos empresas de Mogi das Cruzes (CEP de 08700-000 a 08899-999).</small>
+        </label>
         <label>Endereço (rua e número) *
           <input name="endereco" required autocomplete="street-address" placeholder="Ex.: R. Dr. Ricardo Vilela, 135" />
         </label>
@@ -97,6 +101,7 @@ const WHATSAPP = '11952501684';
     categoria: 'Categoria',
     descricao: 'O que faz',
     endereco: 'Endereço',
+    cep: 'CEP',
     bairro: 'Bairro',
     mapa: 'Google Maps',
     telefone: 'Telefone',
@@ -107,13 +112,56 @@ const WHATSAPP = '11952501684';
     responsavel: 'Responsável',
   };
 
+  // CEP: só Mogi das Cruzes (faixa 08700-000 a 08899-999)
+  const cepInput = form.elements.namedItem('cep') as HTMLInputElement;
+  const cepAjuda = document.getElementById('cep-ajuda') as HTMLElement;
+  const textoAjuda = cepAjuda.textContent ?? '';
+  const digitosCep = () => cepInput.value.replace(/\D/g, '');
+  const cepDeMogi = (cep: string) => cep.length === 8 && Number(cep) >= 8700000 && Number(cep) <= 8899999;
+
+  cepInput.addEventListener('input', () => {
+    const d = digitosCep().slice(0, 8);
+    cepInput.value = d.length > 5 ? `${d.slice(0, 5)}-${d.slice(5)}` : d;
+  });
+
+  cepInput.addEventListener('blur', async () => {
+    const cep = digitosCep();
+    if (!cep) return;
+    if (!cepDeMogi(cep)) {
+      cepAjuda.textContent = 'Este CEP não é de Mogi das Cruzes. O guia aceita só empresas da cidade.';
+      cepAjuda.classList.add('invalido');
+      return;
+    }
+    cepAjuda.textContent = textoAjuda;
+    cepAjuda.classList.remove('invalido');
+    // Preenche rua e bairro pelo CEP (ViaCEP), sem apagar o que já foi digitado
+    try {
+      const resposta = await fetch(`https://viacep.com.br/ws/${cep}/json/`);
+      const dados = await resposta.json();
+      if (dados.erro) return;
+      const endereco = form.elements.namedItem('endereco') as HTMLInputElement;
+      const bairro = form.elements.namedItem('bairro') as HTMLInputElement;
+      if (!endereco.value.trim() && dados.logradouro) endereco.value = `${dados.logradouro}, `;
+      if (!bairro.value.trim() && dados.bairro) bairro.value = dados.bairro;
+    } catch {
+      // sem internet ou ViaCEP fora do ar: a pessoa digita rua e bairro
+    }
+  });
+
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     const obrigatorios = Array.from(form.querySelectorAll<HTMLInputElement>('[required]'));
     const vazio = obrigatorios.find((campo) => !campo.value.trim());
     if (vazio) {
+      erro.textContent = 'Preencha os campos com *.';
       erro.hidden = false;
       vazio.focus();
+      return;
+    }
+    if (!cepDeMogi(digitosCep())) {
+      erro.textContent = 'O CEP precisa ser de Mogi das Cruzes (08700-000 a 08899-999).';
+      erro.hidden = false;
+      cepInput.focus();
       return;
     }
     erro.hidden = true;
@@ -144,6 +192,8 @@ const WHATSAPP = '11952501684';
   .duas { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
   .check { display: flex; align-items: center; gap: .6rem; font-weight: 400; }
   .check input { width: auto; }
+  .ajuda { color: var(--suave); font-size: .85rem; font-weight: 400; }
+  .ajuda.invalido { color: #b42318; font-weight: 600; }
   .erro { color: #b42318; margin: 0; font-weight: 600; }
   .nota { color: var(--suave); font-size: .9rem; margin: 0; }
   button.btn { justify-self: start; }
