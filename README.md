@@ -24,7 +24,7 @@ Abra http://localhost:4321
 | Página "Anuncie" (WhatsApp, e-mail, planos) | `src/pages/anuncie.astro` |
 | Página inicial | `src/pages/index.astro` |
 
-Os negócios que vêm no projeto são **exemplos fictícios**. Troque pelos reais antes de publicar.
+Os negócios cadastrados são **reais**, levantados em fontes públicas (dez/2026). Confira endereço e telefone com o estabelecimento antes de marcar como destaque, e nunca cadastre negócio inventado.
 
 Para cadastrar um negócio, copie um bloco em `negocios` e mude os campos. `categoria` precisa ser o `slug` de uma categoria existente. `destaque: true` coloca o negócio no topo com o selo amarelo (bom para o plano pago).
 
