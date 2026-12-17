@@ -2,9 +2,11 @@
 import Base from '../layouts/Base.astro';
 
 // TROQUE pelo seu WhatsApp (com DDD, só números) e e-mail
-const WHATSAPP = '11900000000';
+const WHATSAPP = '11952501684';
 const EMAIL = 'contato@guiademogi.com.br';
 const msg = encodeURIComponent('Olá! Quero colocar meu negócio no Guia de Mogi.');
+const msgDestaque = encodeURIComponent('Olá! Tenho interesse no plano Destaque (R$ 29/mês) do Guia de Mogi.');
+const linkDestaque = `https://wa.me/55${WHATSAPP}?text=${msgDestaque}`;
 
 const planos = [
   { nome: 'Grátis', preco: 'R$ 0', itens: ['Nome, endereço e telefone', 'Aparece na categoria', 'Página própria no guia'] },
@@ -18,13 +20,22 @@ const planos = [
     <p class="sub">Seja encontrado por quem procura comida, comércio e serviços em Mogi das Cruzes.</p>
 
     <div class="planos">
-      {planos.map((p) => (
-        <div class:list={['plano', { destaque: p.destaque }]}>
-          <h2>{p.nome}</h2>
-          <p class="preco">{p.preco}</p>
-          <ul>{p.itens.map((i) => <li>✓ {i}</li>)}</ul>
-        </div>
-      ))}
+      {planos.map((p) =>
+        p.destaque ? (
+          <a class="plano destaque" href={linkDestaque} target="_blank" rel="noopener">
+            <h2>{p.nome}</h2>
+            <p class="preco">{p.preco}</p>
+            <ul>{p.itens.map((i) => <li>✓ {i}</li>)}</ul>
+            <span class="cta">Quero o Destaque →</span>
+          </a>
+        ) : (
+          <div class="plano">
+            <h2>{p.nome}</h2>
+            <p class="preco">{p.preco}</p>
+            <ul>{p.itens.map((i) => <li>✓ {i}</li>)}</ul>
+          </div>
+        )
+      )}
     </div>
 
     <div class="contato">
@@ -38,6 +49,9 @@ const planos = [
   .planos { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); margin-top: 2rem; max-width: 760px; }
   .plano { background: var(--branco); border: 1px solid var(--borda); border-radius: var(--raio); padding: 1.5rem; }
   .plano.destaque { border: 2px solid var(--azul); }
+  a.plano { display: block; color: inherit; text-decoration: none; cursor: pointer; transition: transform .15s, box-shadow .15s; }
+  a.plano:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(0, 0, 0, .12); }
+  .cta { display: inline-block; margin-top: 1rem; font-weight: 700; color: var(--azul); }
   .plano h2 { margin: 0; }
   .preco { font-size: 1.6rem; font-weight: 700; color: var(--principal); margin: .25rem 0 1rem; }
   ul { list-style: none; padding: 0; margin: 0; display: grid; gap: .4rem; }
