@@ -10,16 +10,22 @@ const { negocio: n } = Astro.props as { negocio: Negocio };
 const cat = categoriaPorSlug(n.categoria);
 const secao = isComida(n) ? { href: '/onde-comer/', nome: 'Onde comer' } : { href: '/guia/', nome: 'Guia comercial' };
 const mapa = n.mapa ?? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${n.endereco}, Mogi das Cruzes - SP`)}`;
+const pagina = new URL(`/negocio/${n.slug}/`, Astro.site).toString();
+const tipo = n.tags?.[0] ?? cat?.nome.toLowerCase() ?? 'negócio';
 
 // Dados estruturados para o Google (rich results)
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': isComida(n) ? 'Restaurant' : 'LocalBusiness',
+  '@id': pagina,
   name: n.nome,
   description: n.descricao,
   telephone: n.telefone,
-  url: n.site,
+  url: n.site ?? pagina,
   hasMap: n.mapa,
+  sameAs: [n.site, n.mapa, n.instagram && `https://instagram.com/${n.instagram}`].filter(Boolean),
+  areaServed: { '@type': 'City', name: 'Mogi das Cruzes' },
+  keywords: n.tags?.join(', '),
   priceRange: n.faixaPreco,
   address: {
     '@type': 'PostalAddress',
@@ -29,9 +35,21 @@ const jsonLd = {
     addressCountry: 'BR',
   },
 };
+
+const breadcrumb = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Início', item: new URL('/', Astro.site).toString() },
+    { '@type': 'ListItem', position: 2, name: secao.nome, item: new URL(secao.href, Astro.site).toString() },
+    { '@type': 'ListItem', position: 3, name: cat?.nome, item: new URL(`${secao.href}${cat?.slug}/`, Astro.site).toString() },
+    { '@type': 'ListItem', position: 4, name: n.nome, item: pagina },
+  ],
+};
 ---
 <Base title={`${n.nome} - ${n.bairro}`} description={`${n.nome} em ${n.bairro}, Mogi das Cruzes. ${n.descricao}`}>
   <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  <script type="application/ld+json" set:html={JSON.stringify(breadcrumb)} />
   <div class="container pagina">
     <nav class="migalha">
       <a href="/">Início</a> › <a href={secao.href}>{secao.nome}</a> ›
@@ -43,6 +61,11 @@ const jsonLd = {
         <span class="chip">{cat?.icone} {cat?.nome}</span>
         <h1>{n.nome}</h1>
         <p class="sub">{n.descricao}</p>
+        <p class="resumo">
+          <strong>{n.nome}</strong> ({tipo}) fica no bairro {n.bairro}, em Mogi das Cruzes (SP), no endereço {n.endereco}.
+          {n.telefone && ` Telefone: ${n.telefone}.`}
+          {n.whatsapp && ' Atende por WhatsApp.'}
+        </p>
         {n.tags && <p class="tags">{n.tags.map((t) => <span class="chip">{t}</span>)}</p>}
       </div>
 
@@ -70,6 +93,7 @@ const jsonLd = {
   .ficha { display: grid; gap: 2rem; grid-template-columns: 1fr; margin-top: 1rem; }
   @media (min-width: 820px) { .ficha { grid-template-columns: 1.6fr 1fr; } }
   h1 { margin-top: .75rem; }
+  .resumo { line-height: 1.6; }
   .tags { display: flex; gap: .4rem; flex-wrap: wrap; }
   aside { background: var(--branco); border: 1px solid var(--borda); border-radius: var(--raio); padding: 1.25rem 1.4rem; align-self: start; }
   dl { margin: 0; display: grid; gap: .2rem; }
