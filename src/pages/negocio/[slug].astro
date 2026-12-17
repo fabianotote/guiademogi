@@ -9,7 +9,7 @@ export function getStaticPaths() {
 const { negocio: n } = Astro.props as { negocio: Negocio };
 const cat = categoriaPorSlug(n.categoria);
 const secao = isComida(n) ? { href: '/onde-comer/', nome: 'Onde comer' } : { href: '/guia/', nome: 'Guia comercial' };
-const mapa = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${n.endereco}, Mogi das Cruzes - SP`)}`;
+const mapa = n.mapa ?? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${n.endereco}, Mogi das Cruzes - SP`)}`;
 
 // Dados estruturados para o Google (rich results)
 const jsonLd = {
@@ -19,6 +19,7 @@ const jsonLd = {
   description: n.descricao,
   telephone: n.telefone,
   url: n.site,
+  hasMap: n.mapa,
   priceRange: n.faixaPreco,
   address: {
     '@type': 'PostalAddress',
@@ -47,7 +48,7 @@ const jsonLd = {
 
       <aside>
         <dl>
-          <dt>Endereço</dt><dd>{n.endereco}<br /><a href={mapa} target="_blank" rel="noopener">Ver no mapa →</a></dd>
+          <dt>Endereço</dt><dd>{n.endereco}<br /><a href={mapa} target="_blank" rel="noopener">Ver no Google Maps →</a></dd>
           {n.horario && <><dt>Horário</dt><dd>{n.horario}</dd></>}
           {n.telefone && <><dt>Telefone</dt><dd><a href={`tel:${n.telefone.replace(/\D/g, '')}`}>{n.telefone}</a></dd></>}
           {n.faixaPreco && <><dt>Preço</dt><dd>{n.faixaPreco}</dd></>}
@@ -56,6 +57,7 @@ const jsonLd = {
           {n.whatsapp && <a class="btn" href={`https://wa.me/55${n.whatsapp}`} target="_blank" rel="noopener">WhatsApp</a>}
           {n.instagram && <a class="btn secundario" href={`https://instagram.com/${n.instagram}`} target="_blank" rel="noopener">Instagram</a>}
           {n.site && <a class="btn secundario" href={n.site} target="_blank" rel="noopener">Site</a>}
+          {n.mapa && <a class="btn secundario" href={n.mapa} target="_blank" rel="noopener">Google Maps</a>}
         </div>
       </aside>
     </div>
