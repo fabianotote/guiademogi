@@ -439,7 +439,7 @@ export const negocios: Negocio[] = [
     categoria: 'cesta-basica',
     bairro: 'Real Park Tietê (Jundiapeba)',
     endereco: 'R. Evangelina Pinho Ferreira, 112 - Real Park Tietê (Jundiapeba)',
-    whatsapp: '11973263670',
+    whatsapp: '11952501684',
     site: 'https://lojacvscesta.com.br/?afiliado=8756799406179',
     descricao: 'Parceiro da CVS Benefícios em Mogi das Cruzes: cestas básicas e cestas de alimentos, com compra pelo site.',
     tags: ['cesta básica', 'alimentos', 'loja online'],
