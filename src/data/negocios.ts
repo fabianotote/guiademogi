@@ -47,6 +47,7 @@ export const categoriasComercio: Categoria[] = [
   { slug: 'servicos', nome: 'Serviços', icone: '🧰', descricao: 'Contabilidade, advocacia, informática.' },
   { slug: 'pets', nome: 'Pets', icone: '🐾', descricao: 'Pet shops e veterinários.' },
   { slug: 'compras', nome: 'Lojas e compras', icone: '🛍️', descricao: 'Moda, presentes e variedades.' },
+  { slug: 'cesta-basica', nome: 'Cesta básica', icone: '🧺', descricao: 'Cestas básicas e cestas de alimentos.' },
 ];
 
 export const todasCategorias = [...categoriasComida, ...categoriasComercio];
@@ -431,6 +432,17 @@ export const negocios: Negocio[] = [
     endereco: 'Av. Francisco Ferreira Lopes, 3500 - Brás Cubas',
     descricao: 'Loja de departamentos da rede Havan.',
     tags: ['loja de departamentos'],
+  },
+  {
+    slug: 'parceiro-cvs-cesta-basica',
+    nome: 'Parceiro CVS Cesta Básica',
+    categoria: 'cesta-basica',
+    bairro: 'Loja online',
+    endereco: 'Av. Hugo Fumagali, 555 - Cidade Industrial - Guarulhos/SP (loja online)',
+    whatsapp: '11973263670',
+    site: 'https://lojacvscesta.com.br/?afiliado=8756799406179',
+    descricao: 'Loja online de cestas básicas e cestas de alimentos da CVS Benefícios, com compra pelo site.',
+    tags: ['cesta básica', 'alimentos', 'loja online'],
   },
 ];
 
