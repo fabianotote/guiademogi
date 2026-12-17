@@ -10,12 +10,30 @@ export function getStaticPaths() {
 
 const { categoria } = Astro.props as { categoria: Categoria };
 const lista = ordenar(negocios.filter((n) => n.categoria === categoria.slug));
+const resumo = lista.length === 1 ? '1 opção' : `${lista.length} opções`;
+
+// Lista estruturada para Google e assistentes de IA
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: `${categoria.nome} em Mogi das Cruzes`,
+  description: categoria.descricao,
+  url: new URL(`/guia/${categoria.slug}/`, Astro.site).toString(),
+  numberOfItems: lista.length,
+  itemListElement: lista.map((n, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: n.nome,
+    url: new URL(`/negocio/${n.slug}/`, Astro.site).toString(),
+  })),
+};
 ---
-<Base title={`${categoria.nome} em Mogi das Cruzes`} description={`${categoria.nome} em Mogi das Cruzes. ${categoria.descricao}`}>
+<Base title={`${categoria.nome} em Mogi das Cruzes`} description={`${resumo} de ${categoria.nome.toLowerCase()} em Mogi das Cruzes, com endereço, telefone e mapa. ${categoria.descricao}`}>
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   <div class="container pagina">
     <nav class="migalha"><a href="/">Início</a> › <a href="/guia/">Guia comercial</a> › {categoria.nome}</nav>
     <h1>{categoria.icone} {categoria.nome} em Mogi das Cruzes</h1>
-    <p class="sub">{categoria.descricao}</p>
+    <p class="sub">{categoria.descricao} {lista.length > 0 && `${resumo} em Mogi das Cruzes, com endereço, telefone e mapa.`}</p>
 
     {lista.length > 0 ? (
       <>
