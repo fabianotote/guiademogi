@@ -1,0 +1,6 @@
+# Cabeçalhos da Cloudflare Pages: garante acentos certos nos arquivos de texto
+/llms.txt
+  Content-Type: text/plain; charset=utf-8
+
+/robots.txt
+  Content-Type: text/plain; charset=utf-8
