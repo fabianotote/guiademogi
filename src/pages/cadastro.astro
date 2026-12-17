@@ -1,0 +1,150 @@
+---
+import Base from '../layouts/Base.astro';
+import { categoriasComida, categoriasComercio } from '../data/negocios';
+
+// WhatsApp que recebe os cadastros (com DDD, só números)
+const WHATSAPP = '11952501684';
+---
+<Base title="Cadastre sua empresa grátis" description="Cadastre grátis sua empresa no Guia de Mogi e seja encontrado por quem procura em Mogi das Cruzes.">
+  <div class="container pagina">
+    <nav class="migalha"><a href="/">Início</a> › <a href="/anuncie/">Anuncie</a> › Cadastro grátis</nav>
+    <h1>Cadastre sua empresa grátis</h1>
+    <p class="sub">Preencha os dados abaixo. Ao enviar, abrimos o WhatsApp com tudo pronto: é só tocar em enviar. Conferimos as informações e publicamos sua empresa no guia.</p>
+
+    <form id="cadastro" class="form" data-whatsapp={WHATSAPP} novalidate>
+      <fieldset>
+        <legend>Sua empresa</legend>
+        <label>Nome da empresa *
+          <input name="empresa" required autocomplete="organization" />
+        </label>
+        <label>Categoria *
+          <select name="categoria" required>
+            <option value="">Escolha uma categoria</option>
+            <optgroup label="Onde comer">
+              {categoriasComida.map((c) => <option>{c.nome}</option>)}
+            </optgroup>
+            <optgroup label="Guia comercial">
+              {categoriasComercio.map((c) => <option>{c.nome}</option>)}
+            </optgroup>
+            <option>Outra</option>
+          </select>
+        </label>
+        <label>O que a empresa faz? *
+          <textarea name="descricao" rows="3" required placeholder="Ex.: Pizzaria com forno a lenha e delivery."></textarea>
+        </label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Endereço</legend>
+        <label>Endereço (rua e número) *
+          <input name="endereco" required autocomplete="street-address" placeholder="Ex.: R. Dr. Ricardo Vilela, 135" />
+        </label>
+        <label>Bairro *
+          <input name="bairro" required placeholder="Ex.: Centro" />
+        </label>
+        <label>Link do Google Maps
+          <input name="mapa" type="url" placeholder="Cole aqui o link da sua empresa no Google Maps" />
+        </label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Contato</legend>
+        <div class="duas">
+          <label>Telefone
+            <input name="telefone" type="tel" inputmode="tel" placeholder="(11) 4799-0000" />
+          </label>
+          <label>WhatsApp
+            <input name="whatsapp" type="tel" inputmode="tel" placeholder="(11) 99999-0000" />
+          </label>
+        </div>
+        <div class="duas">
+          <label>Instagram
+            <input name="instagram" placeholder="@suaempresa" />
+          </label>
+          <label>Site
+            <input name="site" type="url" placeholder="https://" />
+          </label>
+        </div>
+        <label>Horário de funcionamento
+          <input name="horario" placeholder="Ex.: Seg a sex, 9h às 18h" />
+        </label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Quem está cadastrando</legend>
+        <label>Seu nome *
+          <input name="responsavel" required autocomplete="name" />
+        </label>
+        <label class="check">
+          <input type="checkbox" name="destaque" />
+          Também quero saber do plano Destaque (R$ 29/mês)
+        </label>
+      </fieldset>
+
+      <p class="erro" id="erro" role="alert" hidden>Preencha os campos com *.</p>
+      <button class="btn" type="submit">Enviar cadastro pelo WhatsApp</button>
+      <p class="nota">Cadastro grátis. Só publicamos empresas reais de Mogi das Cruzes.</p>
+    </form>
+  </div>
+</Base>
+
+<script>
+  const form = document.getElementById('cadastro') as HTMLFormElement;
+  const erro = document.getElementById('erro') as HTMLElement;
+
+  const rotulos: Record<string, string> = {
+    empresa: 'Empresa',
+    categoria: 'Categoria',
+    descricao: 'O que faz',
+    endereco: 'Endereço',
+    bairro: 'Bairro',
+    mapa: 'Google Maps',
+    telefone: 'Telefone',
+    whatsapp: 'WhatsApp',
+    instagram: 'Instagram',
+    site: 'Site',
+    horario: 'Horário',
+    responsavel: 'Responsável',
+  };
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const obrigatorios = Array.from(form.querySelectorAll<HTMLInputElement>('[required]'));
+    const vazio = obrigatorios.find((campo) => !campo.value.trim());
+    if (vazio) {
+      erro.hidden = false;
+      vazio.focus();
+      return;
+    }
+    erro.hidden = true;
+
+    const dados = new FormData(form);
+    const linhas = ['Olá! Quero cadastrar minha empresa grátis no Guia de Mogi.', ''];
+    for (const [campo, rotulo] of Object.entries(rotulos)) {
+      const valor = String(dados.get(campo) ?? '').trim();
+      if (valor) linhas.push(`*${rotulo}:* ${valor}`);
+    }
+    if (dados.get('destaque')) linhas.push('', 'Também quero saber do plano Destaque (R$ 29/mês).');
+
+    const numero = form.dataset.whatsapp;
+    const url = `https://wa.me/55${numero}?text=${encodeURIComponent(linhas.join('\n'))}`;
+    window.open(url, '_blank', 'noopener');
+  });
+</script>
+
+<style>
+  .form { max-width: 640px; margin-top: 2rem; display: grid; gap: 1.25rem; }
+  fieldset { border: 1px solid var(--borda); border-radius: var(--raio); background: var(--branco); padding: 1.25rem; margin: 0; display: grid; gap: 1rem; }
+  legend { font-weight: 700; padding: 0 .4rem; }
+  label { display: grid; gap: .35rem; font-weight: 500; }
+  input, select, textarea {
+    font: inherit; padding: .65rem .8rem; border: 1px solid var(--borda); border-radius: 10px; background: var(--branco); color: var(--texto); width: 100%;
+  }
+  input:focus, select:focus, textarea:focus { outline: 3px solid rgba(29, 95, 153, .25); border-color: var(--azul); }
+  .duas { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+  .check { display: flex; align-items: center; gap: .6rem; font-weight: 400; }
+  .check input { width: auto; }
+  .erro { color: #b42318; margin: 0; font-weight: 600; }
+  .nota { color: var(--suave); font-size: .9rem; margin: 0; }
+  button.btn { justify-self: start; }
+</style>
