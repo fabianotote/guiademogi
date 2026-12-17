@@ -443,6 +443,7 @@ export const negocios: Negocio[] = [
     site: 'https://lojacvscesta.com.br/?afiliado=8756799406179',
     descricao: 'Parceiro da CVS Benefícios em Mogi das Cruzes: cestas básicas e cestas de alimentos, com compra pelo site.',
     tags: ['cesta básica', 'alimentos', 'loja online'],
+    destaque: true,
   },
 ];
 
