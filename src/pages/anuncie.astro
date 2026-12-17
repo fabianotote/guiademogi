@@ -29,11 +29,12 @@ const planos = [
             <span class="cta">Quero o Destaque →</span>
           </a>
         ) : (
-          <div class="plano">
+          <a class="plano" href="/cadastro/">
             <h2>{p.nome}</h2>
             <p class="preco">{p.preco}</p>
             <ul>{p.itens.map((i) => <li>✓ {i}</li>)}</ul>
-          </div>
+            <span class="cta">Cadastrar grátis →</span>
+          </a>
         )
       )}
     </div>
