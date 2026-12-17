@@ -1,0 +1,31 @@
+---
+const path = Astro.url.pathname;
+const links = [
+  { href: '/onde-comer/', label: 'Onde comer' },
+  { href: '/guia/', label: 'Guia comercial' },
+];
+---
+<header>
+  <div class="container barra">
+    <a href="/" class="logo">
+      <img src="/logo.png" alt="Guia de Mogi" width="86" height="48" />
+    </a>
+    <nav aria-label="Principal">
+      {links.map((l) => (
+        <a href={l.href} aria-current={path.startsWith(l.href) ? 'page' : undefined}>{l.label}</a>
+      ))}
+      <a href="/anuncie/" class="btn destaque">Anuncie</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+  header { background: var(--branco); border-bottom: 1px solid var(--borda); position: sticky; top: 0; z-index: 10; }
+  .barra { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .75rem 0; flex-wrap: wrap; }
+  .logo { display: flex; align-items: center; }
+  .logo img { height: 48px; width: auto; }
+  nav { display: flex; align-items: center; gap: 1.1rem; flex-wrap: wrap; }
+  nav a:not(.btn) { text-decoration: none; color: var(--texto); font-weight: 500; }
+  nav a[aria-current='page'] { color: var(--principal); text-decoration: underline; text-underline-offset: 6px; }
+  .btn { padding: .45rem 1rem; }
+</style>

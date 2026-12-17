@@ -1,0 +1,29 @@
+---
+import Base from '../../layouts/Base.astro';
+import CardNegocio from '../../components/CardNegocio.astro';
+import CardCategoria from '../../components/CardCategoria.astro';
+import Busca from '../../components/Busca.astro';
+import { negocios, categoriasComercio, ordenar } from '../../data/negocios';
+
+const slugs = categoriasComercio.map((c) => c.slug);
+const lista = ordenar(negocios.filter((n) => slugs.includes(n.categoria)));
+const total = (slug: string) => negocios.filter((n) => n.categoria === slug).length;
+---
+<Base title="Guia comercial" description="Guia comercial de Mogi das Cruzes: Empresas, lojas e serviços da cidade por categoria.">
+  <div class="container pagina">
+    <nav class="migalha"><a href="/">Início</a> › Guia comercial</nav>
+    <h1>Guia comercial de Mogi das Cruzes</h1>
+    <p class="sub">Empresas, lojas e serviços da cidade por categoria.</p>
+
+    <h2>Categorias</h2>
+    <div class="grid-cat">
+      {categoriasComercio.map((c) => <CardCategoria categoria={c} base="/guia/" total={total(c.slug)} />)}
+    </div>
+
+    <h2>Todos ({lista.length})</h2>
+    <div><Busca /></div>
+    <div class="grid" style="margin-top:1rem">
+      {lista.map((n) => <CardNegocio negocio={n} />)}
+    </div>
+  </div>
+</Base>

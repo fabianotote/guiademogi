@@ -1,39 +1,45 @@
 ---
 import Base from '../layouts/Base.astro';
-import { CATEGORIAS } from '../data/categorias';
-import { SITE } from '../config';
+
+// TROQUE pelo seu WhatsApp (com DDD, só números) e e-mail
+const WHATSAPP = '11900000000';
+const EMAIL = 'contato@guiademogi.com.br';
+const msg = encodeURIComponent('Olá! Quero colocar meu negócio no Guia de Mogi.');
+
+const planos = [
+  { nome: 'Grátis', preco: 'R$ 0', itens: ['Nome, endereço e telefone', 'Aparece na categoria', 'Página própria no guia'] },
+  { nome: 'Destaque', preco: 'R$ XX/mês', itens: ['Tudo do Grátis', 'Selo "Destaque"', 'Aparece primeiro na categoria e na home', 'Botões de WhatsApp e Instagram'], destaque: true },
+];
 ---
-<Base titulo="Cadastre sua empresa" descricao="Cadastre sua empresa, clínica ou restaurante no Guia de Mogi e seja encontrado em Mogi das Cruzes." semIndice>
-  <div class="container">
-    <section class="prosa">
-      <h1>Cadastre sua empresa no Guia de Mogi</h1>
-      <p>Preencha os dados abaixo. Ao enviar, abrimos uma conversa no WhatsApp com as informações prontas; conferimos tudo e publicamos sua página no guia.</p>
-      <form class="form" id="cadastro" data-whats={SITE.whatsappContato} data-email={SITE.emailContato}>
-        <label>Nome da empresa<input name="Empresa" required /></label>
-        <label>Categoria
-          <select name="Categoria">{CATEGORIAS.map((c) => <option>{c.nome}</option>)}<option>Outra</option></select>
-        </label>
-        <label>O que a empresa faz (uma frase)<input name="Resumo" maxlength="200" /></label>
-        <label>Endereço e bairro<input name="Endereço" /></label>
-        <label>Telefone / WhatsApp<input name="Contato" inputmode="tel" /></label>
-        <label>Horário de funcionamento<input name="Horário" /></label>
-        <label>Site ou Instagram<input name="Site/Instagram" /></label>
-        <label>Seu nome<input name="Responsável" required /></label>
-        <button class="btn verde" type="submit">Enviar pelo WhatsApp</button>
-        <p id="aviso" class="vazio" hidden></p>
-      </form>
-    </section>
+<Base title="Anuncie seu negócio" description="Coloque sua empresa no Guia de Mogi e seja encontrado por quem procura em Mogi das Cruzes.">
+  <div class="container pagina">
+    <nav class="migalha"><a href="/">Início</a> › Anuncie</nav>
+    <h1>Anuncie no Guia de Mogi</h1>
+    <p class="sub">Seja encontrado por quem procura comida, comércio e serviços em Mogi das Cruzes.</p>
+
+    <div class="planos">
+      {planos.map((p) => (
+        <div class:list={['plano', { destaque: p.destaque }]}>
+          <h2>{p.nome}</h2>
+          <p class="preco">{p.preco}</p>
+          <ul>{p.itens.map((i) => <li>✓ {i}</li>)}</ul>
+        </div>
+      ))}
+    </div>
+
+    <div class="contato">
+      <a class="btn" href={`https://wa.me/55${WHATSAPP}?text=${msg}`} target="_blank" rel="noopener">Falar no WhatsApp</a>
+      <a class="btn secundario" href={`mailto:${EMAIL}?subject=Anunciar no Guia de Mogi`}>Enviar e-mail</a>
+    </div>
   </div>
-  <script is:inline>
-    const f = document.getElementById('cadastro');
-    f.addEventListener('submit', (ev) => {
-      ev.preventDefault();
-      const linhas = ['Quero cadastrar minha empresa no Guia de Mogi:'];
-      for (const [k, v] of new FormData(f)) if (String(v).trim()) linhas.push(`${k}: ${v}`);
-      const texto = linhas.join('\n');
-      if (f.dataset.whats) location.href = `https://wa.me/${f.dataset.whats}?text=${encodeURIComponent(texto)}`;
-      else if (f.dataset.email) location.href = `mailto:${f.dataset.email}?subject=${encodeURIComponent('Cadastro no Guia de Mogi')}&body=${encodeURIComponent(texto)}`;
-      else { const a = document.getElementById('aviso'); a.hidden = false; a.textContent = 'O contato do guia ainda não foi configurado.'; }
-    });
-  </script>
 </Base>
+
+<style>
+  .planos { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); margin-top: 2rem; max-width: 760px; }
+  .plano { background: var(--branco); border: 1px solid var(--borda); border-radius: var(--raio); padding: 1.5rem; }
+  .plano.destaque { border: 2px solid var(--azul); }
+  .plano h2 { margin: 0; }
+  .preco { font-size: 1.6rem; font-weight: 700; color: var(--principal); margin: .25rem 0 1rem; }
+  ul { list-style: none; padding: 0; margin: 0; display: grid; gap: .4rem; }
+  .contato { display: flex; gap: .75rem; margin-top: 2rem; flex-wrap: wrap; }
+</style>

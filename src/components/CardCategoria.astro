@@ -1,0 +1,21 @@
+---
+import type { Categoria } from '../data/negocios';
+interface Props { categoria: Categoria; base: string; total: number }
+const { categoria: c, base, total } = Astro.props;
+---
+<a class="cat" href={`${base}${c.slug}/`}>
+  <span class="ico" aria-hidden="true">{c.icone}</span>
+  <span><strong>{c.nome}</strong><small>{total} {total === 1 ? 'lugar' : 'lugares'}</small></span>
+</a>
+
+<style>
+  .cat {
+    display: flex; align-items: center; gap: .75rem; padding: .9rem 1rem;
+    background: var(--branco); border: 1px solid var(--borda); border-radius: var(--raio);
+    text-decoration: none; color: inherit;
+  }
+  .cat:hover { border-color: var(--principal); }
+  .ico { font-size: 1.6rem; }
+  strong { display: block; }
+  small { color: var(--suave); }
+</style>

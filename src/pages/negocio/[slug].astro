@@ -1,0 +1,78 @@
+---
+import Base from '../../layouts/Base.astro';
+import { negocios, categoriaPorSlug, isComida, type Negocio } from '../../data/negocios';
+
+export function getStaticPaths() {
+  return negocios.map((negocio) => ({ params: { slug: negocio.slug }, props: { negocio } }));
+}
+
+const { negocio: n } = Astro.props as { negocio: Negocio };
+const cat = categoriaPorSlug(n.categoria);
+const secao = isComida(n) ? { href: '/onde-comer/', nome: 'Onde comer' } : { href: '/guia/', nome: 'Guia comercial' };
+const mapa = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${n.endereco}, Mogi das Cruzes - SP`)}`;
+
+// Dados estruturados para o Google (rich results)
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': isComida(n) ? 'Restaurant' : 'LocalBusiness',
+  name: n.nome,
+  description: n.descricao,
+  telephone: n.telefone,
+  url: n.site,
+  priceRange: n.faixaPreco,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: n.endereco,
+    addressLocality: 'Mogi das Cruzes',
+    addressRegion: 'SP',
+    addressCountry: 'BR',
+  },
+};
+---
+<Base title={`${n.nome} - ${n.bairro}`} description={`${n.nome} em ${n.bairro}, Mogi das Cruzes. ${n.descricao}`}>
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  <div class="container pagina">
+    <nav class="migalha">
+      <a href="/">Início</a> › <a href={secao.href}>{secao.nome}</a> ›
+      <a href={`${secao.href}${cat?.slug}/`}>{cat?.nome}</a> › {n.nome}
+    </nav>
+
+    <div class="ficha">
+      <div>
+        <span class="chip">{cat?.icone} {cat?.nome}</span>
+        <h1>{n.nome}</h1>
+        <p class="sub">{n.descricao}</p>
+        {n.tags && <p class="tags">{n.tags.map((t) => <span class="chip">{t}</span>)}</p>}
+      </div>
+
+      <aside>
+        <dl>
+          <dt>Endereço</dt><dd>{n.endereco}<br /><a href={mapa} target="_blank" rel="noopener">Ver no mapa →</a></dd>
+          {n.horario && <><dt>Horário</dt><dd>{n.horario}</dd></>}
+          {n.telefone && <><dt>Telefone</dt><dd><a href={`tel:${n.telefone.replace(/\D/g, '')}`}>{n.telefone}</a></dd></>}
+          {n.faixaPreco && <><dt>Preço</dt><dd>{n.faixaPreco}</dd></>}
+        </dl>
+        <div class="botoes">
+          {n.whatsapp && <a class="btn" href={`https://wa.me/55${n.whatsapp}`} target="_blank" rel="noopener">WhatsApp</a>}
+          {n.instagram && <a class="btn secundario" href={`https://instagram.com/${n.instagram}`} target="_blank" rel="noopener">Instagram</a>}
+          {n.site && <a class="btn secundario" href={n.site} target="_blank" rel="noopener">Site</a>}
+        </div>
+      </aside>
+    </div>
+
+    <p class="aviso">É o dono deste negócio? <a href="/anuncie/">Atualize as informações ou destaque sua empresa</a>.</p>
+  </div>
+</Base>
+
+<style>
+  .ficha { display: grid; gap: 2rem; grid-template-columns: 1fr; margin-top: 1rem; }
+  @media (min-width: 820px) { .ficha { grid-template-columns: 1.6fr 1fr; } }
+  h1 { margin-top: .75rem; }
+  .tags { display: flex; gap: .4rem; flex-wrap: wrap; }
+  aside { background: var(--branco); border: 1px solid var(--borda); border-radius: var(--raio); padding: 1.25rem 1.4rem; align-self: start; }
+  dl { margin: 0; display: grid; gap: .2rem; }
+  dt { font-size: .8rem; text-transform: uppercase; letter-spacing: .05em; color: var(--suave); margin-top: .6rem; }
+  dd { margin: 0; }
+  .botoes { display: flex; gap: .5rem; flex-wrap: wrap; margin-top: 1.25rem; }
+  .aviso { margin-top: 3rem; color: var(--suave); }
+</style>

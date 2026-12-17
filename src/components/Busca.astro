@@ -1,0 +1,24 @@
+---
+// Filtro instantâneo: esconde os cards cujo texto não contém o termo digitado.
+interface Props { placeholder?: string }
+const { placeholder = 'Buscar por nome, bairro ou tipo…' } = Astro.props;
+---
+<input class="busca" type="search" placeholder={placeholder} aria-label="Buscar" data-filtro />
+<p class="vazio" data-vazio>Nada encontrado. Tente outra palavra.</p>
+
+<script>
+  const normalizar = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  document.querySelectorAll<HTMLInputElement>('[data-filtro]').forEach((input) => {
+    const vazio = input.parentElement?.querySelector<HTMLElement>('[data-vazio]');
+    input.addEventListener('input', () => {
+      const termo = normalizar(input.value.trim());
+      let visiveis = 0;
+      document.querySelectorAll<HTMLElement>('[data-busca]').forEach((card) => {
+        const ok = !termo || normalizar(card.dataset.busca ?? '').includes(termo);
+        card.style.display = ok ? '' : 'none';
+        if (ok) visiveis++;
+      });
+      if (vazio) vazio.style.display = visiveis ? 'none' : 'block';
+    });
+  });
+</script>

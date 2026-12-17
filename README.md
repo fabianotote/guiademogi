@@ -1,43 +1,47 @@
-# Astro Starter Kit: Minimal
+# Guia de Mogi (guiademogi.com.br)
 
-```sh
-npm create astro@latest -- --template minimal
+Site em Astro com duas seções: **Onde comer** e **Guia comercial** de Mogi das Cruzes.
+
+## Rodar no seu computador
+
+Precisa do Node.js 18.20+ (recomendado: 22).
+
+```bash
+cd guiademogi
+npm install
+npm run dev
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+Abra http://localhost:4321
 
-## 🚀 Project Structure
+## Onde editar
 
-Inside of your Astro project, you'll see the following folders and files:
+| O quê | Arquivo |
+|---|---|
+| Negócios e categorias | `src/data/negocios.ts` |
+| Cores e fontes | `src/styles/global.css` (variáveis no topo) |
+| Menu | `src/components/Header.astro` |
+| Página "Anuncie" (WhatsApp, e-mail, planos) | `src/pages/anuncie.astro` |
+| Página inicial | `src/pages/index.astro` |
 
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
-```
+Os negócios que vêm no projeto são **exemplos fictícios**. Troque pelos reais antes de publicar.
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+Para cadastrar um negócio, copie um bloco em `negocios` e mude os campos. `categoria` precisa ser o `slug` de uma categoria existente. `destaque: true` coloca o negócio no topo com o selo amarelo (bom para o plano pago).
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+## Páginas geradas
 
-Any static assets, like images, can be placed in the `public/` directory.
+- `/` início com busca, destaques e categorias
+- `/onde-comer/` e `/onde-comer/<categoria>/`
+- `/guia/` e `/guia/<categoria>/`
+- `/negocio/<slug>/` ficha de cada negócio (com mapa, WhatsApp e dados para o Google)
+- `/anuncie/`
+- `sitemap-index.xml` e `robots.txt` automáticos
 
-## 🧞 Commands
+## Publicar no domínio guiademogi.com.br
 
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+1. Suba a pasta para um repositório no GitHub.
+2. Crie conta na Netlify, Vercel ou Cloudflare Pages e importe o repositório.
+   - Comando de build: `npm run build`
+   - Pasta publicada: `dist`
+3. No painel da hospedagem, adicione o domínio `guiademogi.com.br`.
+4. No Registro.br, aponte o DNS como a hospedagem indicar (registros A/CNAME ou os servidores DNS dela).

@@ -1,0 +1,32 @@
+---
+import type { Negocio } from '../data/negocios';
+import { categoriaPorSlug } from '../data/negocios';
+
+interface Props { negocio: Negocio }
+const { negocio: n } = Astro.props;
+const cat = categoriaPorSlug(n.categoria);
+const textoBusca = [n.nome, n.bairro, cat?.nome, n.descricao, ...(n.tags ?? [])].join(' ').toLowerCase();
+---
+<a class="card" href={`/negocio/${n.slug}/`} data-busca={textoBusca}>
+  <div class="topo">
+    <span class="chip">{cat?.icone} {cat?.nome}</span>
+    {n.destaque && <span class="selo">Destaque</span>}
+  </div>
+  <h3>{n.nome}</h3>
+  <p class="desc">{n.descricao}</p>
+  <p class="meta">📍 {n.bairro}{n.faixaPreco && <> · {n.faixaPreco}</>}</p>
+</a>
+
+<style>
+  .card {
+    display: flex; flex-direction: column; gap: .4rem; padding: 1.1rem 1.2rem;
+    background: var(--branco); border: 1px solid var(--borda); border-radius: var(--raio);
+    text-decoration: none; color: inherit; transition: transform .15s, box-shadow .15s;
+  }
+  .card:hover { transform: translateY(-2px); box-shadow: var(--sombra); }
+  .topo { display: flex; justify-content: space-between; align-items: center; gap: .5rem; }
+  .selo { font-size: .75rem; font-weight: 700; background: var(--azul-claro); padding: .15rem .55rem; border-radius: 999px; }
+  h3 { margin: .25rem 0 0; font-size: 1.1rem; }
+  .desc { margin: 0; color: var(--suave); font-size: .95rem; }
+  .meta { margin: auto 0 0; font-size: .9rem; padding-top: .4rem; }
+</style>

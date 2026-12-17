@@ -1,67 +1,67 @@
 ---
 import Base from '../layouts/Base.astro';
-import CartaoEmpresa from '../components/CartaoEmpresa.astro';
-import { CATEGORIAS } from '../data/categorias';
-import { empresasPublicadas } from '../lib';
-import { SITE } from '../config';
+import CardNegocio from '../components/CardNegocio.astro';
+import CardCategoria from '../components/CardCategoria.astro';
+import Busca from '../components/Busca.astro';
+import { negocios, categoriasComida, categoriasComercio, ordenar } from '../data/negocios';
 
-const empresas = await empresasPublicadas();
-const destaques = empresas.filter((e) => e.data.destaque).slice(0, 6);
-const recentes = (destaques.length ? destaques : empresas).slice(0, 6);
-const contagem = (slug: string) => empresas.filter((e) => e.data.categoria === slug).length;
-const jsonld = {
-  '@context': 'https://schema.org',
-  '@type': 'WebSite',
-  name: SITE.nome,
-  url: 'https://guiademogi.com.br/',
-  potentialAction: {
-    '@type': 'SearchAction',
-    target: 'https://guiademogi.com.br/busca/?q={termo}',
-    'query-input': 'required name=termo',
-  },
-};
+const total = (slug: string) => negocios.filter((n) => n.categoria === slug).length;
+const destaques = ordenar(negocios.filter((n) => n.destaque));
 ---
-<Base jsonld={jsonld}>
-  <div class="hero">
+<Base>
+  <section class="hero">
     <div class="container">
-      <h1>Tudo o que você procura em {SITE.cidade}</h1>
-      <p>Empresas, clínicas, restaurantes e serviços da cidade, com endereço, telefone e WhatsApp.</p>
-      <form class="busca" action="/busca/" method="get" role="search">
-        <input type="search" name="q" placeholder="O que você procura? Ex.: pizzaria, dentista…" aria-label="Buscar no guia" />
-        <button class="btn" type="submit">Buscar</button>
-      </form>
-    </div>
-  </div>
-
-  <section>
-    <div class="container">
-      <h2>Categorias</h2>
-      <div class="grade">
-        {CATEGORIAS.map((c) => (
-          <a class="cat" href={`/categoria/${c.slug}/`}>
-            <span class="ic" aria-hidden="true">{c.icone}</span>
-            <span><strong>{c.nome}</strong><small>{contagem(c.slug)} cadastrados</small></span>
-          </a>
-        ))}
+      <p class="kicker">Mogi das Cruzes · SP</p>
+      <h1>Tudo o que Mogi tem,<br />num lugar só.</h1>
+      <p class="sub">Onde comer, comércio e serviços da cidade, organizados por categoria e bairro.</p>
+      <div class="acoes">
+        <a class="btn destaque" href="/onde-comer/">Onde comer</a>
+        <a class="btn secundario" href="/guia/">Guia comercial</a>
       </div>
     </div>
   </section>
 
-  {recentes.length > 0 && (
-    <section>
-      <div class="container">
-        <h2>{destaques.length ? 'Destaques' : 'No guia'}</h2>
-        <div class="grade">{recentes.map((e) => <CartaoEmpresa empresa={e} />)}</div>
+  <div class="container">
+    <h2>Busque no guia</h2>
+    <div><Busca /></div>
+    <div class="grid" style="margin-top:1rem">
+      {ordenar(negocios).map((n) => <CardNegocio negocio={n} />)}
+    </div>
+
+    {destaques.length > 0 && (
+      <>
+        <h2>Em destaque</h2>
+        <div class="grid">{destaques.map((n) => <CardNegocio negocio={n} />)}</div>
+      </>
+    )}
+
+    <h2>Onde comer</h2>
+    <div class="grid-cat">
+      {categoriasComida.map((c) => <CardCategoria categoria={c} base="/onde-comer/" total={total(c.slug)} />)}
+    </div>
+
+    <h2>Guia comercial</h2>
+    <div class="grid-cat">
+      {categoriasComercio.map((c) => <CardCategoria categoria={c} base="/guia/" total={total(c.slug)} />)}
+    </div>
+
+    <section class="cta">
+      <div>
+        <h2>Tem um negócio em Mogi?</h2>
+        <p>Coloque sua empresa no guia e seja encontrado por quem procura na cidade.</p>
       </div>
+      <a class="btn destaque" href="/anuncie/">Quero anunciar</a>
     </section>
-  )}
-
-  <section>
-    <div class="container">
-      <div class="chamada">
-        <p><strong>Tem uma empresa em {SITE.cidade}?</strong><br />Cadastre seu negócio no guia e seja encontrado por quem procura o que você oferece.</p>
-        <a class="btn verde" href="/anuncie/">Cadastrar minha empresa</a>
-      </div>
-    </div>
-  </section>
+  </div>
 </Base>
+
+<style>
+  .hero { background: radial-gradient(circle at 85% 20%, #1c2a35 0%, var(--preto) 60%); color: #fff; padding: 4rem 0 3.5rem; }
+  .hero .sub { color: #cfd6db; max-width: 52ch; font-size: 1.1rem; }
+  .kicker { margin: 0 0 .5rem; color: var(--azul-claro); font-weight: 700; letter-spacing: .05em; text-transform: uppercase; font-size: .85rem; }
+  .acoes { display: flex; gap: .75rem; margin-top: 1.5rem; flex-wrap: wrap; }
+  .cta { margin-top: 3rem; padding: 1.5rem 2rem; background: var(--branco); border: 1px solid var(--borda); border-radius: var(--raio);
+    display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+  .cta h2 { margin: 0 0 .25rem; }
+  .cta p { margin: 0; color: var(--suave); }
+</style>

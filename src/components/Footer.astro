@@ -1,0 +1,29 @@
+---
+const ano = new Date().getFullYear();
+---
+<footer>
+  <div class="container cols">
+    <div>
+      <strong>Guia de Mogi</strong>
+      <p>O guia de Mogi das Cruzes: onde comer, comércio e serviços da cidade.</p>
+    </div>
+    <div>
+      <strong>Navegue</strong>
+      <ul>
+        <li><a href="/onde-comer/">Onde comer</a></li>
+        <li><a href="/guia/">Guia comercial</a></li>
+        <li><a href="/anuncie/">Anuncie seu negócio</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="container copy">© {ano} guiademogi.com.br</div>
+</footer>
+
+<style>
+  footer { background: var(--preto); color: #c9d1d6; padding: 2.5rem 0 1.5rem; margin-top: 3rem; }
+  footer a { color: #fff; }
+  .cols { display: grid; gap: 2rem; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+  ul { list-style: none; padding: 0; margin: .5rem 0 0; display: grid; gap: .35rem; }
+  p { margin: .5rem 0 0; max-width: 40ch; }
+  .copy { border-top: 1px solid rgba(255,255,255,.15); margin-top: 2rem; padding-top: 1rem; font-size: .9rem; }
+</style>
