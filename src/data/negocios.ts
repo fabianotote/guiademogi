@@ -2406,17 +2406,6 @@ export const negocios: Negocio[] = [
     tags: ['churrascaria'],
   },
   {
-    slug: 'joca-alimentacao',
-    nome: 'Joca Alimentação',
-    categoria: 'lanchonetes',
-    bairro: 'Jundiapeba',
-    endereco: 'R. José Pereira, 500 - Jundiapeba',
-    telefone: '(11) 97418-3286',
-    whatsapp: '11974183286',
-    descricao: 'Lanchonete em Jundiapeba, Mogi das Cruzes.',
-    tags: ['lanchonete'],
-  },
-  {
     slug: 'burguer-central-hamburgueria',
     nome: 'Burguer Central Hamburgueria',
     categoria: 'lanchonetes',
