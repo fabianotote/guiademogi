@@ -38,10 +38,24 @@ const jsonLd = {
     {lista.length > 0 ? (
       <>
         <div style="margin-top:1.5rem"><Busca /></div>
-        <div class="grid" style="margin-top:1rem">{lista.map((n) => <CardNegocio negocio={n} />)}</div>
+        <div class="grid" style="margin-top:1rem" data-embaralhar>{lista.map((n) => <CardNegocio negocio={n} />)}</div>
       </>
     ) : (
       <p style="margin-top:2rem">Ainda não há lugares nesta categoria. <a href="/anuncie/">Cadastre o seu negócio</a>.</p>
     )}
   </div>
 </Base>
+
+<script>
+  // Ordem aleatória a cada visita (empresas Destaque continuam no topo)
+  document.querySelectorAll<HTMLElement>('[data-embaralhar]').forEach((lista) => {
+    const cards = Array.from(lista.children) as HTMLElement[];
+    const destaques = cards.filter((c) => c.dataset.destaque === '1');
+    const outros = cards.filter((c) => c.dataset.destaque !== '1');
+    for (let i = outros.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [outros[i], outros[j]] = [outros[j], outros[i]];
+    }
+    lista.append(...destaques, ...outros);
+  });
+</script>
