@@ -33,11 +33,4 @@ export const banners: Banner[] = [
     chamada: 'Quero ser Destaque',
     icone: 'estrela',
   },
-  {
-    titulo: 'Cadastre sua empresa grátis',
-    texto: 'Seja encontrado por quem procura em Mogi das Cruzes.',
-    link: '/cadastro/',
-    chamada: 'Cadastrar',
-    icone: 'casa',
-  },
 ];
