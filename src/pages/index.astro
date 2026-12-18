@@ -55,8 +55,7 @@ const jsonLd = {
   <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   <section class="hero">
     <div class="container">
-      <p class="kicker">Mogi das Cruzes · SP</p>
-      <h1>Tudo o que Mogi tem,<br />num lugar só.</h1>
+      <h1>Tudo o que Mogi das Cruzes tem,<br />num lugar só.</h1>
       <div class="acoes so-desktop">
         <a class="btn destaque" href="/onde-comer/">Onde comer</a>
         <a class="btn secundario" href="/guia/">Guia comercial</a>
@@ -142,6 +141,7 @@ const jsonLd = {
 
 <style>
   .hero { background: radial-gradient(circle at 85% 20%, #1c2a35 0%, var(--preto) 60%); color: #fff; padding: 4rem 0 3.5rem; }
+  .hero h1 { font-size: clamp(1.6rem, 3.4vw, 2.4rem); }
   .hero .sub { color: #cfd6db; max-width: 52ch; font-size: 1.1rem; }
   .kicker { margin: 0 0 .5rem; color: var(--azul-claro); font-weight: 700; letter-spacing: .05em; text-transform: uppercase; font-size: .85rem; }
   .acoes { display: flex; gap: .75rem; margin-top: 1.5rem; flex-wrap: wrap; }
@@ -159,7 +159,7 @@ const jsonLd = {
     .so-mobile { display: block; }
 
     .hero { background: radial-gradient(circle at 90% 10%, #123a5c 0%, #071a2c 55%, #050f1a 100%); padding: 1.4rem 0 1.3rem; }
-    .hero h1 { font-size: 2rem; margin-bottom: 0; }
+    .hero h1 { font-size: 1.7rem; margin-bottom: 0; }
     .kicker { font-size: .8rem; margin-bottom: .4rem; }
 
     .busca-hero { margin-top: 1.1rem; }
