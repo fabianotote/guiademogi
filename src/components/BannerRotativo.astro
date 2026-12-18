@@ -1,0 +1,106 @@
+---
+// Carrossel de banners (dados em src/data/banners.ts)
+import { banners } from '../data/banners';
+import Icone from './Icone.astro';
+
+const externo = (link: string) => link.startsWith('http');
+---
+{banners.length > 0 && (
+  <section class="banners" aria-label="Anúncios" aria-roledescription="carrossel">
+    <div class="trilho" data-trilho>
+      {banners.map((b, i) => (
+        <a
+          class="banner"
+          href={b.link}
+          target={externo(b.link) ? '_blank' : undefined}
+          rel={externo(b.link) ? 'noopener' : undefined}
+          style={`background: ${b.cor ?? '#123c4f'}`}
+          aria-label={`${i + 1} de ${banners.length}: ${b.titulo}`}
+        >
+          <div class="texto">
+            <strong class="titulo">{b.titulo}</strong>
+            <span class="desc">{b.texto}</span>
+            <span class="cta">{b.chamada ?? 'Saiba mais'} →</span>
+          </div>
+          {b.icone && <span class="ico"><Icone nome={b.icone} tamanho={44} /></span>}
+        </a>
+      ))}
+    </div>
+    {banners.length > 1 && (
+      <div class="pontos" data-pontos>
+        {banners.map((_, i) => (
+          <button type="button" aria-label={`Ver anúncio ${i + 1}`} aria-current={i === 0 ? 'true' : 'false'} />
+        ))}
+      </div>
+    )}
+  </section>
+)}
+
+<script>
+  // Passa sozinho a cada 5 s; arrastar ou tocar nas bolinhas também funciona
+  document.querySelectorAll<HTMLElement>('.banners').forEach((caixa) => {
+    const trilho = caixa.querySelector<HTMLElement>('[data-trilho]');
+    const pontos = Array.from(caixa.querySelectorAll<HTMLButtonElement>('[data-pontos] button'));
+    if (!trilho || pontos.length < 2) return;
+    const total = pontos.length;
+    let atual = 0;
+    let timer = 0;
+    let espera = 0;
+    const reduzido = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const ir = (i: number) => {
+      atual = (i + total) % total;
+      trilho.scrollTo({ left: atual * trilho.clientWidth, behavior: reduzido ? 'auto' : 'smooth' });
+    };
+    const marcar = () => {
+      atual = Math.round(trilho.scrollLeft / trilho.clientWidth);
+      pontos.forEach((p, i) => p.setAttribute('aria-current', i === atual ? 'true' : 'false'));
+    };
+    const reiniciar = () => {
+      window.clearInterval(timer);
+      if (!reduzido) timer = window.setInterval(() => ir(atual + 1), 5000);
+    };
+
+    trilho.addEventListener(
+      'scroll',
+      () => {
+        window.clearTimeout(espera);
+        espera = window.setTimeout(marcar, 80);
+      },
+      { passive: true },
+    );
+    trilho.addEventListener('pointerdown', reiniciar);
+    pontos.forEach((p, i) =>
+      p.addEventListener('click', () => {
+        ir(i);
+        reiniciar();
+      }),
+    );
+    reiniciar();
+  });
+</script>
+
+<style>
+  .banners { margin-top: 1.2rem; }
+  .trilho {
+    display: flex; overflow-x: auto; scroll-snap-type: x mandatory;
+    scrollbar-width: none; border-radius: 16px;
+  }
+  .trilho::-webkit-scrollbar { display: none; }
+  .banner {
+    flex: 0 0 100%; scroll-snap-align: start; display: flex; align-items: center;
+    justify-content: space-between; gap: 1rem; padding: 1.2rem 1.25rem; min-height: 124px;
+    color: #fff; text-decoration: none; border-radius: 16px;
+  }
+  .texto { display: grid; gap: .3rem; min-width: 0; }
+  .titulo { font-size: 1.2rem; line-height: 1.2; }
+  .desc { color: #cfe0e8; font-size: .92rem; line-height: 1.35; }
+  .cta { color: #f2c94c; font-weight: 700; margin-top: .2rem; }
+  .ico { color: #fff; flex-shrink: 0; line-height: 0; }
+  .pontos { display: flex; justify-content: center; gap: .45rem; margin-top: .65rem; }
+  .pontos button {
+    width: 8px; height: 8px; padding: 0; border: 0; border-radius: 50%;
+    background: #c9d1d6; cursor: pointer;
+  }
+  .pontos button[aria-current='true'] { background: var(--azul); }
+</style>
