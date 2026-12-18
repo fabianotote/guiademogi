@@ -7,7 +7,14 @@ const { negocio: n } = Astro.props;
 const cat = categoriaPorSlug(n.categoria);
 const textoBusca = [n.nome, n.bairro, cat?.nome, n.descricao, ...(n.tags ?? [])].join(' ').toLowerCase();
 ---
-<a class="card" href={`/negocio/${n.slug}/`} data-busca={textoBusca}>
+<a
+  class="card"
+  href={`/negocio/${n.slug}/`}
+  data-busca={textoBusca}
+  data-slug={n.slug}
+  data-bairro={n.bairro}
+  data-destaque={n.destaque ? '1' : '0'}
+>
   <div class="topo">
     <span class="chip">{cat?.icone} {cat?.nome}</span>
     {n.destaque && <span class="selo">Destaque</span>}
