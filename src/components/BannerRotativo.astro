@@ -22,7 +22,7 @@ const externo = (link: string) => link.startsWith('http');
             <span class="desc">{b.texto}</span>
             <span class="cta">{b.chamada ?? 'Saiba mais'} →</span>
           </div>
-          {b.icone && <span class="ico"><Icone nome={b.icone} tamanho={44} /></span>}
+          {b.icone && <span class="ico"><Icone nome={b.icone} tamanho={34} /></span>}
         </a>
       ))}
     </div>
@@ -89,13 +89,13 @@ const externo = (link: string) => link.startsWith('http');
   .trilho::-webkit-scrollbar { display: none; }
   .banner {
     flex: 0 0 100%; scroll-snap-align: start; display: flex; align-items: center;
-    justify-content: space-between; gap: 1rem; padding: 1.2rem 1.25rem; min-height: 124px;
+    justify-content: space-between; gap: .8rem; padding: .8rem 1.1rem; min-height: 0;
     color: #fff; text-decoration: none; border-radius: 16px;
   }
-  .texto { display: grid; gap: .3rem; min-width: 0; }
-  .titulo { font-size: 1.2rem; line-height: 1.2; }
-  .desc { color: #cfe0e8; font-size: .92rem; line-height: 1.35; }
-  .cta { color: #f2c94c; font-weight: 700; margin-top: .2rem; }
+  .texto { display: grid; gap: .15rem; min-width: 0; }
+  .titulo { font-size: 1.05rem; line-height: 1.2; }
+  .desc { color: #cfe0e8; font-size: .85rem; line-height: 1.3; }
+  .cta { color: #f2c94c; font-weight: 700; font-size: .9rem; margin-top: .1rem; }
   .ico { color: #fff; flex-shrink: 0; line-height: 0; }
   .pontos { display: flex; justify-content: center; gap: .45rem; margin-top: .65rem; }
   .pontos button {
