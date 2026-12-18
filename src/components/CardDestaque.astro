@@ -24,7 +24,15 @@ const link = n.site ?? (n.instagram ? `https://instagram.com/${n.instagram}` : u
 <article class="destaque-card">
   <a class="corpo" href={`/negocio/${n.slug}/`}>
     {n.logo ? (
-      <img class="logo" src={n.logo} alt={`Logo ${n.nome}`} width="88" height="88" loading="lazy" />
+      <img
+        class="logo"
+        src={n.logo}
+        alt={`Logo ${n.nome}`}
+        width="88"
+        height="88"
+        loading="lazy"
+        style={n.logoFundo ? `background: ${n.logoFundo}; border-color: ${n.logoFundo}` : undefined}
+      />
     ) : (
       <span class="logo iniciais" aria-hidden="true">{iniciais}</span>
     )}
