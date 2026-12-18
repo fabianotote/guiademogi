@@ -15,7 +15,8 @@ const WHATSAPP = '11952501684';
       <fieldset>
         <legend>Sua empresa</legend>
         <label>Nome da empresa *
-          <input name="empresa" required autocomplete="organization" />
+          <input name="empresa" required maxlength="80" autocomplete="organization" />
+          <small class="ajuda" id="contador-empresa" aria-live="polite">0/80 caracteres</small>
         </label>
         <label>Categoria *
           <select name="categoria" required>
@@ -107,14 +108,18 @@ const WHATSAPP = '11952501684';
     responsavel: 'Responsável',
   };
 
-  // Contador de caracteres do "O que a empresa faz?"
-  const descricao = form.elements.namedItem('descricao') as HTMLTextAreaElement;
-  const contador = document.getElementById('contador') as HTMLElement;
-  const atualizarContador = () => {
-    contador.textContent = `${descricao.value.length}/${descricao.maxLength} caracteres`;
+  // Contadores de caracteres (nome da empresa e "O que a empresa faz?")
+  const contar = (campo: string, idContador: string) => {
+    const el = form.elements.namedItem(campo) as HTMLInputElement | HTMLTextAreaElement;
+    const contador = document.getElementById(idContador) as HTMLElement;
+    const atualizar = () => {
+      contador.textContent = `${el.value.length}/${el.maxLength} caracteres`;
+    };
+    el.addEventListener('input', atualizar);
+    atualizar();
   };
-  descricao.addEventListener('input', atualizarContador);
-  atualizarContador();
+  contar('empresa', 'contador-empresa');
+  contar('descricao', 'contador');
 
   // CEP: só Mogi das Cruzes (faixa 08700-000 a 08899-999)
   const cepInput = form.elements.namedItem('cep') as HTMLInputElement;
