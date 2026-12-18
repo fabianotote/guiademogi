@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import CardCategoria from '../components/CardCategoria.astro';
+import { negocios, categoriasComida, categoriasComercio } from '../data/negocios';
+
+const total = (slug: string) => negocios.filter((n) => n.categoria === slug).length;
+---
+<Base title="Categorias" description="Todas as categorias do Guia de Mogi: onde comer, saúde, beleza, serviços e comércio em Mogi das Cruzes.">
+  <div class="container pagina">
+    <nav class="migalha"><a href="/">Início</a> › Categorias</nav>
+    <h1>Categorias</h1>
+    <p class="sub">Tudo o que o Guia de Mogi tem, separado por tipo.</p>
+
+    <h2>Onde comer</h2>
+    <div class="grid-cat">
+      {categoriasComida.map((c) => <CardCategoria categoria={c} base="/onde-comer/" total={total(c.slug)} />)}
+    </div>
+
+    <h2>Guia comercial</h2>
+    <div class="grid-cat">
+      {categoriasComercio.map((c) => <CardCategoria categoria={c} base="/guia/" total={total(c.slug)} />)}
+    </div>
+  </div>
+</Base>
