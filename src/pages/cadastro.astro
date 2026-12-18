@@ -4,6 +4,8 @@ import { categoriasComida, categoriasComercio } from '../data/negocios';
 
 // WhatsApp que recebe os cadastros (com DDD, só números)
 const WHATSAPP = '11952501684';
+// Link de pagamento do plano Destaque (assinatura mensal no Asaas)
+const LINK_ASAAS = 'https://www.asaas.com/000/c/mlkatg34ee3pwipa';
 ---
 <Base title="Cadastre sua empresa grátis" description="Cadastre grátis sua empresa no Guia de Mogi e seja encontrado por quem procura em Mogi das Cruzes.">
   <div class="container pagina">
@@ -86,6 +88,13 @@ const WHATSAPP = '11952501684';
       <button class="btn" type="submit">Enviar cadastro pelo WhatsApp</button>
       <p class="nota" id="nota">Cadastro grátis. Só publicamos empresas reais de Mogi das Cruzes.</p>
     </form>
+
+    <div class="sucesso" id="sucesso" hidden>
+      <h2>Cadastro enviado!</h2>
+      <p>Agora é só ativar o plano Destaque. O pagamento é feito pelo Asaas, por Pix, boleto ou cartão.</p>
+      <a class="btn pagar" href={LINK_ASAAS} target="_blank" rel="noopener">Pagar o Destaque (R$ 29/mês)</a>
+      <p class="nota">O WhatsApp não abriu? <a id="reabrir" href="#" target="_blank" rel="noopener">Toque aqui para enviar o cadastro</a>.</p>
+    </div>
   </div>
 </Base>
 
@@ -204,6 +213,18 @@ const WHATSAPP = '11952501684';
     const numero = form.dataset.whatsapp;
     const url = `https://wa.me/55${numero}?text=${encodeURIComponent(linhas.join('\n'))}`;
     window.open(url, '_blank', 'noopener');
+
+    // Plano Destaque: depois de enviar, mostra o botão de pagamento (Asaas)
+    if (plano) {
+      const sucesso = document.getElementById('sucesso');
+      const reabrir = document.getElementById('reabrir') as HTMLAnchorElement | null;
+      if (reabrir) reabrir.href = url;
+      if (sucesso) {
+        form.style.display = 'none';
+        sucesso.hidden = false;
+        sucesso.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
   });
 </script>
 
@@ -224,4 +245,13 @@ const WHATSAPP = '11952501684';
   .erro { color: #b42318; margin: 0; font-weight: 600; }
   .nota { color: var(--suave); font-size: .9rem; margin: 0; }
   button.btn { justify-self: start; }
+  .sucesso {
+    max-width: 640px; margin-top: 2rem; padding: 1.5rem; background: var(--branco);
+    border: 2px solid var(--azul); border-radius: var(--raio); display: grid; gap: .75rem;
+  }
+  .sucesso[hidden] { display: none; }
+  .sucesso h2 { margin: 0; }
+  .sucesso p { margin: 0; }
+  .pagar { justify-self: start; background: #1f8f3a; }
+  .pagar:hover { background: #18742f; }
 </style>
