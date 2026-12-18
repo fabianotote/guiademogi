@@ -2,12 +2,29 @@
 import Base from '../layouts/Base.astro';
 import CardNegocio from '../components/CardNegocio.astro';
 import CardCategoria from '../components/CardCategoria.astro';
+import CardDestaque from '../components/CardDestaque.astro';
 import Busca from '../components/Busca.astro';
+import Icone from '../components/Icone.astro';
 import { negocios, categoriasComida, categoriasComercio, ordenar } from '../data/negocios';
 
 const total = (slug: string) => negocios.filter((n) => n.categoria === slug).length;
 const destaques = ordenar(negocios.filter((n) => n.destaque));
+const bairros = [...new Set(negocios.map((n) => n.bairro))].sort((a, b) => a.localeCompare(b, 'pt-BR'));
 const site = new URL('/', Astro.site).toString();
+
+// Atalhos do "Explore Mogi" (celular)
+const atalhos = [
+  { nome: 'Onde comer', href: '/onde-comer/', icone: 'comer' },
+  { nome: 'Saúde', href: '/guia/saude/', icone: 'saude' },
+  { nome: 'Odontologia', href: '/guia/odontologia/', icone: 'dente' },
+  { nome: 'Beleza', href: '/guia/beleza/', icone: 'tesoura' },
+  { nome: 'Academias', href: '/guia/pilates-academias/', icone: 'haltere' },
+  { nome: 'Pets', href: '/guia/pets/', icone: 'pata' },
+  { nome: 'Automotivo', href: '/guia/automotivo/', icone: 'carro' },
+  { nome: 'Serviços', href: '/guia/servicos/', icone: 'chave' },
+  { nome: 'Comércio', href: '/guia/compras/', icone: 'sacola' },
+  { nome: 'Ver todas', href: '/categorias/', icone: 'grade' },
+];
 
 // Dados do site para Google e assistentes de IA
 const jsonLd = {
@@ -40,14 +57,56 @@ const jsonLd = {
     <div class="container">
       <p class="kicker">Mogi das Cruzes · SP</p>
       <h1>Tudo o que Mogi tem,<br />num lugar só.</h1>
-      <div class="acoes">
+      <div class="acoes so-desktop">
         <a class="btn destaque" href="/onde-comer/">Onde comer</a>
         <a class="btn secundario" href="/guia/">Guia comercial</a>
       </div>
+      <form class="busca-hero so-mobile" action="/buscar/" method="get" role="search">
+        <label class="campo">
+          <Icone nome="lupa" tamanho={24} />
+          <input name="q" type="search" placeholder="O que você procura em Mogi?" aria-label="O que você procura em Mogi?" enterkeyhint="search" />
+        </label>
+        <label class="bairro-sel">
+          <Icone nome="pino" tamanho={20} />
+          <select name="bairro" aria-label="Bairro">
+            <option value="">Todos os bairros</option>
+            {bairros.map((b) => <option>{b}</option>)}
+          </select>
+          <Icone nome="chevron-baixo" tamanho={18} />
+        </label>
+        <button class="sr" type="submit">Buscar</button>
+      </form>
     </div>
   </section>
 
-  <div class="container">
+  <!-- Celular -->
+  <div class="container so-mobile">
+    <div class="titulo-secao">
+      <h2>Explore Mogi</h2>
+      <a href="/categorias/">Ver todas <Icone nome="chevron" tamanho={18} /></a>
+    </div>
+    <div class="atalhos">
+      {atalhos.map((a) => (
+        <a href={a.href}>
+          <Icone nome={a.icone} tamanho={32} />
+          <span>{a.nome}</span>
+        </a>
+      ))}
+    </div>
+
+    {destaques.length > 0 && (
+      <>
+        <div class="titulo-secao">
+          <h2>Empresas em destaque</h2>
+          <a href="/buscar/?destaque=1">Ver todas <Icone nome="chevron" tamanho={18} /></a>
+        </div>
+        <div class="lista-destaques">{destaques.map((n) => <CardDestaque negocio={n} />)}</div>
+      </>
+    )}
+  </div>
+
+  <!-- Computador -->
+  <div class="container so-desktop">
     <h2>Busque no guia</h2>
     <div><Busca /></div>
     <div class="grid" style="margin-top:1rem">
@@ -90,4 +149,51 @@ const jsonLd = {
     display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
   .cta h2 { margin: 0 0 .25rem; }
   .cta p { margin: 0; color: var(--suave); }
+
+  .so-mobile { display: none; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  /* ---------- Celular ---------- */
+  @media (max-width: 720px) {
+    .so-desktop { display: none; }
+    .so-mobile { display: block; }
+
+    .hero { background: radial-gradient(circle at 90% 10%, #123a5c 0%, #071a2c 55%, #050f1a 100%); padding: 1.4rem 0 1.3rem; }
+    .hero h1 { font-size: 2rem; margin-bottom: 0; }
+    .kicker { font-size: .8rem; margin-bottom: .4rem; }
+
+    .busca-hero { margin-top: 1.1rem; }
+    .campo {
+      display: flex; align-items: center; gap: .6rem; background: #fff; color: var(--texto);
+      border-radius: 14px; padding: .85rem 1rem; box-shadow: 0 4px 14px rgba(0, 0, 0, .25);
+    }
+    .campo input {
+      border: 0; outline: 0; font: inherit; font-size: 1rem; width: 100%;
+      background: transparent; color: var(--texto); min-width: 0;
+    }
+    .bairro-sel { display: inline-flex; align-items: center; gap: .4rem; margin: .85rem 0 0 .6rem; color: #fff; }
+    .bairro-sel select {
+      appearance: none; -webkit-appearance: none; background: transparent; color: #fff; border: 0;
+      font: inherit; font-weight: 600; font-size: 1rem; max-width: 62vw; cursor: pointer;
+    }
+    .bairro-sel select option { color: #111; }
+
+    .titulo-secao { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin: 1.6rem 0 .9rem; }
+    .titulo-secao h2 { margin: 0; font-size: 1.45rem; }
+    .titulo-secao a {
+      display: inline-flex; align-items: center; gap: .15rem; color: var(--azul);
+      text-decoration: none; font-weight: 600; font-size: .95rem; white-space: nowrap;
+    }
+
+    .atalhos { display: grid; grid-template-columns: repeat(5, 1fr); gap: .45rem; }
+    .atalhos a {
+      display: grid; justify-items: center; align-content: center; gap: .35rem; padding: .75rem .15rem;
+      background: var(--branco); border: 1px solid var(--borda); border-radius: 14px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, .06); text-decoration: none; color: var(--texto);
+      font-size: clamp(.6rem, 2.6vw, .8rem); font-weight: 600; text-align: center; line-height: 1.15;
+    }
+    .atalhos a :global(.icone) { color: #12395f; }
+
+    .lista-destaques { display: grid; gap: 1rem; }
+  }
 </style>
