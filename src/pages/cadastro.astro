@@ -30,7 +30,8 @@ const WHATSAPP = '11952501684';
           </select>
         </label>
         <label>O que a empresa faz? *
-          <textarea name="descricao" rows="3" required placeholder="Ex.: Pizzaria com forno a lenha e delivery."></textarea>
+          <textarea name="descricao" rows="3" required maxlength="150" placeholder="Ex.: Pizzaria com forno a lenha e delivery."></textarea>
+          <small class="ajuda" id="contador" aria-live="polite">0/150 caracteres</small>
         </label>
       </fieldset>
 
@@ -105,6 +106,15 @@ const WHATSAPP = '11952501684';
     horario: 'Horário',
     responsavel: 'Responsável',
   };
+
+  // Contador de caracteres do "O que a empresa faz?"
+  const descricao = form.elements.namedItem('descricao') as HTMLTextAreaElement;
+  const contador = document.getElementById('contador') as HTMLElement;
+  const atualizarContador = () => {
+    contador.textContent = `${descricao.value.length}/${descricao.maxLength} caracteres`;
+  };
+  descricao.addEventListener('input', atualizarContador);
+  atualizarContador();
 
   // CEP: só Mogi das Cruzes (faixa 08700-000 a 08899-999)
   const cepInput = form.elements.namedItem('cep') as HTMLInputElement;
