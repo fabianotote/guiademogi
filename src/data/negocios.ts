@@ -2401,6 +2401,7 @@ export const negocios: Negocio[] = [
     bairro: 'Jundiapeba',
     endereco: 'Av. Lourenço de Souza Franco, 2291 - Jundiapeba',
     telefone: '(11) 4729-4972',
+    whatsapp: '1147294972',
     site: 'https://instagram.com/restaurantemineirin',
     descricao: 'Churrascaria em Jundiapeba, Mogi das Cruzes.',
     tags: ['churrascaria'],
