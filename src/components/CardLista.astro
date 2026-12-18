@@ -1,7 +1,7 @@
 ---
 // Cartão em formato de lista (páginas de categoria)
 import type { Negocio } from '../data/negocios';
-import { categoriaPorSlug } from '../data/negocios';
+import { categoriaPorSlug, whatsappAtivo } from '../data/negocios';
 import Icone from './Icone.astro';
 
 interface Props {
@@ -12,6 +12,8 @@ const cat = categoriaPorSlug(n.categoria);
 const pagina = `/negocio/${n.slug}/`;
 const mapa = n.mapa ?? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${n.endereco}, Mogi das Cruzes - SP`)}`;
 // Imagem só para empresas Destaque que têm logo
+// Selo de WhatsApp verificado (só status ativo)
+const verificado = n.verificacao?.status === 'ativo' ? n.verificacao.data.split('-').reverse().join('/') : '';
 const comImagem = Boolean(n.destaque && n.logo);
 const msg = encodeURIComponent(`Olá! Vi a ${n.nome} no Guia de Mogi.`);
 const textoBusca = [n.nome, n.bairro, cat?.nome, n.descricao, ...(n.tags ?? [])].join(' ').toLowerCase();
@@ -41,6 +43,7 @@ const textoBusca = [n.nome, n.bairro, cat?.nome, n.descricao, ...(n.tags ?? [])]
       <h3><a href={pagina}>{n.nome}</a></h3>
       <p class="desc">{n.descricao}</p>
       <p class="bairro"><Icone nome="pino" tamanho={14} /> {n.bairro}</p>
+      {verificado && <p class="verificado" title={`WhatsApp verificado em ${verificado} pela equipe do Guia de Mogi`}>✓ WhatsApp verificado</p>}
     </div>
     <button class="coracao" type="button" data-coracao={n.slug} aria-pressed="false" aria-label="Salvar">
       <Icone nome="coracao" tamanho={22} />
@@ -52,7 +55,7 @@ const textoBusca = [n.nome, n.bairro, cat?.nome, n.descricao, ...(n.tags ?? [])]
   )}
 
   <div class="acoes">
-    {n.whatsapp ? (
+    {whatsappAtivo(n) ? (
       <a class="zap" href={`https://wa.me/55${n.whatsapp}?text=${msg}`} target="_blank" rel="noopener">
         <Icone nome="conversa" tamanho={16} /> WhatsApp
       </a>
@@ -126,6 +129,7 @@ const textoBusca = [n.nome, n.bairro, cat?.nome, n.descricao, ...(n.tags ?? [])]
   h3 a:hover { text-decoration: underline; }
   .desc { margin: .2rem 0 0; color: var(--suave); font-size: .92rem; }
   .bairro { margin: .3rem 0 0; display: flex; align-items: center; gap: .25rem; font-size: .8rem; color: var(--suave); }
+  .verificado { margin: .3rem 0 0; font-size: .78rem; font-weight: 600; color: #1f8f3a; }
   .coracao { background: none; border: 0; padding: .1rem; color: #5b6670; cursor: pointer; line-height: 0; }
   .coracao[aria-pressed='true'] { color: #d93a4a; }
   .coracao[aria-pressed='true'] :global(.icone) { fill: currentColor; }
