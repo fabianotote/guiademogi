@@ -1,0 +1,125 @@
+---
+import Base from '../layouts/Base.astro';
+import { negocios } from '../data/negocios';
+
+// Números calculados do cadastro a cada publicação do site
+const hoje = new Date();
+const ano = hoje.getFullYear();
+const DIA = 24 * 60 * 60 * 1000;
+const dataBR = (iso: string) => iso.split('-').reverse().join('/');
+
+const comWhatsapp = negocios.filter((n) => n.whatsapp);
+const verificados = negocios.filter((n) => n.verificacao);
+const recentes = verificados.filter(
+  (n) => (hoje.getTime() - new Date(`${n.verificacao!.data}T12:00:00-03:00`).getTime()) / DIA <= 90,
+);
+const ativos = verificados.filter((n) => n.verificacao!.status === 'ativo');
+const semResposta = verificados.filter((n) => n.verificacao!.status === 'nao-respondeu');
+const desativadosNoAno = verificados.filter(
+  (n) => n.verificacao!.status === 'desativado' && n.verificacao!.data.startsWith(String(ano)),
+);
+const pct = comWhatsapp.length ? Math.round((recentes.length / comWhatsapp.length) * 100) : 0;
+const ultima = verificados.map((n) => n.verificacao!.data).sort().at(-1);
+const lista = [...ativos].sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
+
+const site = new URL('/', Astro.site).toString();
+const pagina = new URL('/como-verificamos/', Astro.site).toString();
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'AboutPage',
+  '@id': pagina,
+  url: pagina,
+  name: 'Como verificamos os contatos de WhatsApp',
+  inLanguage: 'pt-BR',
+  ...(ultima && { dateModified: ultima }),
+  publisher: { '@type': 'Organization', name: 'Guia de Mogi', url: site },
+};
+---
+<Base
+  title="Como verificamos os contatos de WhatsApp"
+  description="Como a equipe do Guia de Mogi verifica se os números de WhatsApp das empresas de Mogi das Cruzes existem e funcionam."
+>
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  <div class="container pagina texto">
+    <nav class="migalha"><a href="/">Início</a> › Como verificamos</nav>
+    <h1>Como verificamos os contatos de WhatsApp</h1>
+    <p class="intro">
+      O Guia de Mogi faz a curadoria dos contatos de WhatsApp das empresas de Mogi das Cruzes que aparecem no Google
+      e confere se cada número existe e funciona. Cada empresa verificada mostra, na própria página, a data da última
+      verificação feita pela nossa equipe.
+    </p>
+
+    <section class="numeros" aria-labelledby="t-numeros">
+      <h2 id="t-numeros">Os números do guia</h2>
+      <p>
+        Dos <strong>{comWhatsapp.length}</strong> contatos de WhatsApp do guia, <strong>{recentes.length} ({pct}%)</strong>
+        foram verificados nos últimos 90 dias{ultima && (
+          <> (última verificação em <time datetime={ultima}>{dataBR(ultima)}</time>)</>
+        )}.
+      </p>
+      <ul>
+        <li>✅ {ativos.length} {ativos.length === 1 ? 'número ativo' : 'números ativos'}</li>
+        <li>⚠️ {semResposta.length} sem resposta na última verificação</li>
+        <li>❌ {desativadosNoAno.length} {desativadosNoAno.length === 1 ? 'número desativado' : 'números desativados'} em {ano}</li>
+      </ul>
+      <p class="nota">Calculado automaticamente a partir do cadastro do guia.</p>
+    </section>
+
+    <section>
+      <h2>Método de verificação</h2>
+      <p class="preencher">[PREENCHER: como a equipe confere cada número. Por exemplo: de onde vem o contato (perfil da empresa no Google), como testamos se o WhatsApp existe e se a empresa responde.]</p>
+    </section>
+
+    <section>
+      <h2>De quanto em quanto tempo reverificamos</h2>
+      <p class="preencher">[PREENCHER: frequência de reverificação. Por exemplo: a cada 90 dias.]</p>
+    </section>
+
+    <section>
+      <h2>Números desativados ou sem resposta</h2>
+      <p>
+        Quando um número não responde, a página da empresa mostra o aviso “não respondeu na última verificação”, com a
+        data. Quando o número está desativado, o link do WhatsApp sai da página.
+      </p>
+      <p class="preencher">[PREENCHER: o que mais acontece nesses casos. Por exemplo: quantas tentativas fazemos antes de marcar como desativado e se a empresa é avisada.]</p>
+    </section>
+
+    <section>
+      <h2>Como pedir uma correção</h2>
+      <p class="preencher">[PREENCHER: como a empresa pede para corrigir ou atualizar o WhatsApp e em quanto tempo a correção aparece no guia.]</p>
+      <p><a class="btn" href="https://wa.me/5511952501684" target="_blank" rel="noopener">Falar com o Guia de Mogi no WhatsApp</a></p>
+    </section>
+
+    {lista.length > 0 && (
+      <section>
+        <h2>Empresas com WhatsApp verificado</h2>
+        <ul class="lista">
+          {lista.map((n) => (
+            <li>
+              <a href={`/negocio/${n.slug}/`}>{n.nome}</a> — {n.bairro} · verificado em{' '}
+              <time datetime={n.verificacao!.data}>{dataBR(n.verificacao!.data)}</time>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+  </div>
+</Base>
+
+<style>
+  .texto { max-width: 760px; }
+  h1 { margin-top: .75rem; }
+  .intro { font-size: 1.05rem; line-height: 1.6; }
+  section { margin-top: 2rem; }
+  p, li { line-height: 1.6; }
+  .numeros {
+    background: #eef8f0; border: 1px solid #bfe3c8; border-radius: 12px; padding: 1rem 1.25rem;
+  }
+  .numeros h2 { margin-top: 0; }
+  .numeros ul { padding-left: 1.1rem; }
+  .nota { color: var(--suave); font-size: .85rem; margin-bottom: 0; }
+  .preencher {
+    background: #fff8e6; border: 1px dashed #e0b84f; border-radius: 8px; padding: .6rem .8rem; color: #7a5a00;
+  }
+  .lista { padding-left: 1.1rem; }
+</style>
