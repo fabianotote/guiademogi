@@ -8,7 +8,7 @@ const WHATSAPP = '11952501684';
 <Base title="Cadastre sua empresa grátis" description="Cadastre grátis sua empresa no Guia de Mogi e seja encontrado por quem procura em Mogi das Cruzes.">
   <div class="container pagina">
     <nav class="migalha"><a href="/">Início</a> › <a href="/anuncie/">Anuncie</a> › Cadastro grátis</nav>
-    <h1>Cadastre sua empresa grátis</h1>
+    <h1 id="titulo">Cadastre sua empresa grátis</h1>
     <p class="sub">Preencha os dados abaixo. Ao enviar, abrimos o WhatsApp com tudo pronto: é só tocar em enviar. Conferimos as informações e publicamos sua empresa no guia.</p>
 
     <form id="cadastro" class="form" data-whatsapp={WHATSAPP} novalidate>
@@ -76,7 +76,7 @@ const WHATSAPP = '11952501684';
         <label>Seu nome *
           <input name="responsavel" required autocomplete="name" />
         </label>
-        <label class="check">
+        <label class="check" id="opcao-destaque">
           <input type="checkbox" name="destaque" />
           Também quero saber do plano Destaque (R$ 29/mês)
         </label>
@@ -84,7 +84,7 @@ const WHATSAPP = '11952501684';
 
       <p class="erro" id="erro" role="alert" hidden>Preencha os campos com *.</p>
       <button class="btn" type="submit">Enviar cadastro pelo WhatsApp</button>
-      <p class="nota">Cadastro grátis. Só publicamos empresas reais de Mogi das Cruzes.</p>
+      <p class="nota" id="nota">Cadastro grátis. Só publicamos empresas reais de Mogi das Cruzes.</p>
     </form>
   </div>
 </Base>
@@ -92,6 +92,18 @@ const WHATSAPP = '11952501684';
 <script>
   const form = document.getElementById('cadastro') as HTMLFormElement;
   const erro = document.getElementById('erro') as HTMLElement;
+
+  // Plano Destaque: /cadastro/?plano=destaque (vem do cartão Destaque da página Anuncie)
+  const plano = new URLSearchParams(location.search).get('plano') === 'destaque';
+  if (plano) {
+    const titulo = document.getElementById('titulo');
+    if (titulo) titulo.textContent = 'Cadastre sua empresa no plano Destaque';
+    const nota = document.getElementById('nota');
+    if (nota) nota.textContent = 'Plano Destaque: R$ 29/mês. Depois de enviar, mande a logo da empresa pelo WhatsApp.';
+    const opcao = document.getElementById('opcao-destaque');
+    if (opcao) opcao.style.display = 'none';
+    document.title = 'Cadastro no plano Destaque | Guia de Mogi';
+  }
 
   const rotulos: Record<string, string> = {
     empresa: 'Empresa',
@@ -176,12 +188,18 @@ const WHATSAPP = '11952501684';
     erro.hidden = true;
 
     const dados = new FormData(form);
-    const linhas = ['Olá! Quero cadastrar minha empresa grátis no Guia de Mogi.', ''];
+    const linhas = [
+      plano
+        ? 'Olá! Quero cadastrar minha empresa no plano Destaque (R$ 29/mês) do Guia de Mogi.'
+        : 'Olá! Quero cadastrar minha empresa grátis no Guia de Mogi.',
+      '',
+    ];
     for (const [campo, rotulo] of Object.entries(rotulos)) {
       const valor = String(dados.get(campo) ?? '').trim();
       if (valor) linhas.push(`*${rotulo}:* ${valor}`);
     }
-    if (dados.get('destaque')) linhas.push('', 'Também quero saber do plano Destaque (R$ 29/mês).');
+    if (plano) linhas.push('', 'Vou enviar a logo da empresa por aqui.');
+    else if (dados.get('destaque')) linhas.push('', 'Também quero saber do plano Destaque (R$ 29/mês).');
 
     const numero = form.dataset.whatsapp;
     const url = `https://wa.me/55${numero}?text=${encodeURIComponent(linhas.join('\n'))}`;
