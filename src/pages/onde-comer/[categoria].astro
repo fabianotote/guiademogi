@@ -1,6 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
-import CardNegocio from '../../components/CardNegocio.astro';
+import CardLista from '../../components/CardLista.astro';
 import Busca from '../../components/Busca.astro';
 import { negocios, categoriasComida, ordenar, type Categoria } from '../../data/negocios';
 
@@ -38,7 +38,7 @@ const jsonLd = {
     {lista.length > 0 ? (
       <>
         <div style="margin-top:1.5rem"><Busca /></div>
-        <div class="grid" style="margin-top:1rem" data-embaralhar>{lista.map((n) => <CardNegocio negocio={n} />)}</div>
+        <div class="lista" style="margin-top:1rem" data-embaralhar>{lista.map((n) => <CardLista negocio={n} />)}</div>
       </>
     ) : (
       <p style="margin-top:2rem">Ainda não há lugares nesta categoria. <a href="/anuncie/">Cadastre o seu negócio</a>.</p>
@@ -59,3 +59,7 @@ const jsonLd = {
     lista.append(...destaques, ...outros);
   });
 </script>
+
+<style>
+  .lista { display: grid; gap: .9rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr)); }
+</style>
