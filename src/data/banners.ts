@@ -17,13 +17,13 @@ export const banners: Banner[] = [
   {
     titulo: 'Atendimento com IA no WhatsApp',
     texto: 'Negócio Automatizado: inteligência artificial para a sua empresa.',
-    link: '/negocio/negocio-automatizado/',
+    link: 'https://negocioautomatizado.com.br',
     icone: 'celular',
   },
   {
     titulo: 'Cestas básicas com compra online',
     texto: 'Parceiro CVS Cesta Básica: cestas de alimentos pelo site.',
-    link: '/negocio/parceiro-cvs-cesta-basica/',
+    link: 'https://lojacvscesta.com.br/?afiliado=8756799406179',
     icone: 'sacola',
   },
   {
