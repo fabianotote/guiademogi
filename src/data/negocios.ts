@@ -2461,17 +2461,6 @@ export const negocios: Negocio[] = [
     tags: ['restaurante'],
   },
   {
-    slug: 'acaraje-da-tia-ana',
-    nome: 'Acarajé da Tia Ana',
-    categoria: 'restaurantes',
-    bairro: 'Jundiapeba',
-    endereco: 'Av. João de Souza Franco, 996 - Jundiapeba',
-    telefone: '(11) 96838-0771',
-    whatsapp: '11968380771',
-    descricao: 'Restaurante de acarajé em Jundiapeba, Mogi das Cruzes.',
-    tags: ['restaurante de acarajé'],
-  },
-  {
     slug: 'bom-sabor-mineiro',
     nome: 'Bom Sabor Mineiro',
     categoria: 'restaurantes',
