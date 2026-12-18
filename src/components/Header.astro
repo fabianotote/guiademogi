@@ -1,46 +1,105 @@
 ---
+import Icone from './Icone.astro';
+
 const path = Astro.url.pathname;
 const links = [
   { href: '/onde-comer/', label: 'Onde comer' },
   { href: '/guia/', label: 'Guia comercial' },
 ];
+// Barra fixa de atalhos (só no celular)
+const abas = [
+  { href: '/', label: 'Início', icone: 'casa' },
+  { href: '/buscar/', label: 'Buscar', icone: 'lupa' },
+  { href: '/categorias/', label: 'Categorias', icone: 'grade' },
+  { href: '/salvos/', label: 'Salvos', icone: 'coracao' },
+];
+const ativa = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
 ---
 <header>
   <div class="container barra">
     <a href="/" class="logo">
       <img src="/logo.png" alt="Guia de Mogi" width="86" height="48" />
     </a>
-    <nav aria-label="Principal">
+    <nav class="principal" aria-label="Principal">
       {links.map((l) => (
-        <a href={l.href} aria-current={path.startsWith(l.href) ? 'page' : undefined}>{l.label}</a>
+        <a class="link" href={l.href} aria-current={path.startsWith(l.href) ? 'page' : undefined}>{l.label}</a>
       ))}
       <a href="/cadastro/" class="btn destaque">Anuncie grátis</a>
+      <button class="menu-btn" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu-mobile">
+        <Icone nome="menu" tamanho={30} />
+      </button>
     </nav>
   </div>
+  <div class="menu-mobile" id="menu-mobile" hidden>
+    <div class="container">
+      <a href="/onde-comer/">Onde comer</a>
+      <a href="/guia/">Guia comercial</a>
+      <a href="/categorias/">Todas as categorias</a>
+      <a href="/cadastro/">Cadastre sua empresa grátis</a>
+      <a href="/anuncie/">Planos para anunciantes</a>
+    </div>
+  </div>
 </header>
+
+<nav class="abas" aria-label="Atalhos">
+  {abas.map((a) => (
+    <a href={a.href} aria-current={ativa(a.href) ? 'page' : undefined}>
+      <Icone nome={a.icone} tamanho={26} />
+      <span>{a.label}</span>
+    </a>
+  ))}
+</nav>
+
+<script>
+  const botao = document.querySelector<HTMLButtonElement>('.menu-btn');
+  const menu = document.getElementById('menu-mobile');
+  botao?.addEventListener('click', () => {
+    const aberto = botao.getAttribute('aria-expanded') === 'true';
+    botao.setAttribute('aria-expanded', String(!aberto));
+    botao.setAttribute('aria-label', aberto ? 'Abrir menu' : 'Fechar menu');
+    if (menu) menu.hidden = aberto;
+  });
+</script>
 
 <style>
   header { background: var(--branco); border-bottom: 1px solid var(--borda); position: sticky; top: 0; z-index: 10; }
   .barra { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .75rem 0; flex-wrap: wrap; }
-  .logo { display: flex; align-items: center; }
+  .logo { display: flex; align-items: center; flex-shrink: 0; }
   .logo img { height: 48px; width: auto; }
-  nav { display: flex; align-items: center; gap: 1.1rem; flex-wrap: wrap; }
-  nav a:not(.btn) { text-decoration: none; color: var(--texto); font-weight: 500; }
-  nav a[aria-current='page'] { color: var(--principal); text-decoration: underline; text-underline-offset: 6px; }
+  .principal { display: flex; align-items: center; gap: 1.1rem; flex-wrap: wrap; }
+  .principal a:not(.btn) { text-decoration: none; color: var(--texto); font-weight: 500; }
+  .principal a[aria-current='page'] { color: var(--principal); text-decoration: underline; text-underline-offset: 6px; }
   .btn { padding: .45rem 1rem; }
+  .menu-btn, .menu-mobile, .abas { display: none; }
 
-  /* Celular: logo e menu na mesma linha */
-  @media (max-width: 560px) {
-    .barra { flex-wrap: nowrap; gap: .4rem; padding: .5rem 0; width: calc(100% - 1rem); }
-    .logo { flex-shrink: 0; }
-    .logo img { height: 32px; }
-    nav { flex-wrap: nowrap; gap: .45rem; font-size: clamp(.64rem, 3.2vw, .9rem); }
-    nav a { white-space: nowrap; }
-    .btn { padding: .3rem .55rem; font-size: inherit; }
-  }
-  @media (max-width: 340px) {
-    .barra { gap: .3rem; }
-    nav { gap: .35rem; }
-    .btn { padding: .3rem .45rem; }
+  /* Celular: logo, Anuncie grátis e menu ☰; atalhos fixos embaixo */
+  @media (max-width: 720px) {
+    .barra { flex-wrap: nowrap; padding: .6rem 0; }
+    .logo img { height: 44px; }
+    .principal { flex-wrap: nowrap; gap: .6rem; }
+    .link { display: none; }
+    .btn { padding: .55rem 1.1rem; font-size: .95rem; white-space: nowrap; }
+    .menu-btn {
+      display: grid; place-items: center; background: none; border: 0;
+      padding: .25rem; color: var(--texto); cursor: pointer;
+    }
+    .menu-mobile:not([hidden]) { display: block; border-top: 1px solid var(--borda); background: var(--branco); }
+    .menu-mobile .container { display: grid; padding: .25rem 0 .75rem; }
+    .menu-mobile a {
+      padding: .85rem 0; color: var(--texto); text-decoration: none;
+      font-weight: 600; border-bottom: 1px solid var(--borda);
+    }
+    .menu-mobile a:last-child { border-bottom: 0; }
+    .abas {
+      display: grid; grid-template-columns: repeat(4, 1fr); position: fixed; left: 0; right: 0; bottom: 0; z-index: 20;
+      background: var(--branco); border-top: 1px solid var(--borda);
+      padding: .45rem 0 calc(.45rem + env(safe-area-inset-bottom));
+    }
+    .abas a {
+      display: grid; justify-items: center; gap: .15rem; text-decoration: none;
+      color: #3b4650; font-size: .8rem; font-weight: 500;
+    }
+    .abas a[aria-current='page'] { color: var(--azul); font-weight: 700; }
+    :global(body) { padding-bottom: 76px; }
   }
 </style>
