@@ -1,7 +1,7 @@
 ---
 // Cartão grande de empresa em destaque (usado na home do celular)
 import type { Negocio } from '../data/negocios';
-import { categoriaPorSlug } from '../data/negocios';
+import { categoriaPorSlug, whatsappAtivo } from '../data/negocios';
 import Icone from './Icone.astro';
 
 interface Props {
@@ -47,7 +47,7 @@ const link = n.site ?? (n.instagram ? `https://instagram.com/${n.instagram}` : u
     </div>
   </a>
   <div class="acoes">
-    {n.whatsapp && (
+    {whatsappAtivo(n) && (
       <a class="zap" href={`https://wa.me/55${n.whatsapp}?text=${msg}`} target="_blank" rel="noopener">
         <Icone nome="conversa" tamanho={16} /> WhatsApp
       </a>
