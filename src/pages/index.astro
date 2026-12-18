@@ -183,7 +183,7 @@ const jsonLd = {
 
     .titulo-secao { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin: 1.6rem 0 .9rem; }
     .titulo-secao h2 { margin: 0; font-size: 1.25rem; }
-    :global(.banners) + .titulo-secao { margin-top: .7rem; }
+    :global(.banners) ~ .titulo-secao { margin-top: .7rem; }
     .titulo-secao a {
       display: inline-flex; align-items: center; gap: .15rem; color: var(--azul);
       text-decoration: none; font-weight: 600; font-size: .95rem; white-space: nowrap;
