@@ -2729,18 +2729,6 @@ export const negocios: Negocio[] = [
     tags: ['restaurante'],
   },
   {
-    slug: 'big-z-dog',
-    nome: 'Big Z Dog',
-    categoria: 'lanchonetes',
-    bairro: 'Jundiapeba',
-    endereco: 'Av. Lourenço de Souza Franco, 2138 - Jundiapeba',
-    telefone: '(11) 99793-3352',
-    whatsapp: '11997933352',
-    site: 'https://www.instagram.com/bigzdogoficial',
-    descricao: 'Lanchonete em Jundiapeba, Mogi das Cruzes.',
-    tags: ['lanchonete'],
-  },
-  {
     slug: 'point-altas-horas',
     nome: 'Point Altas Horas',
     categoria: 'restaurantes',
