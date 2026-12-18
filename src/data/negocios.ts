@@ -2544,17 +2544,6 @@ export const negocios: Negocio[] = [
     tags: ['restaurante'],
   },
   {
-    slug: 'tempero-do-dia',
-    nome: 'Tempero do Dia',
-    categoria: 'restaurantes',
-    bairro: 'Jundiapeba',
-    endereco: 'Av. João de Souza Franco, 601 - Jundiapeba',
-    telefone: '(11) 95383-2178',
-    whatsapp: '11953832178',
-    descricao: 'Restaurante em Jundiapeba, Mogi das Cruzes.',
-    tags: ['restaurante'],
-  },
-  {
     slug: 'madri-lanches',
     nome: 'MaDri Lanches',
     categoria: 'lanchonetes',
