@@ -13,6 +13,25 @@ const mapa = n.mapa ?? `https://www.google.com/maps/search/?api=1&query=${encode
 const pagina = new URL(`/negocio/${n.slug}/`, Astro.site).toString();
 const tipo = n.tags?.[0] ?? cat?.nome.toLowerCase() ?? 'negócio';
 
+// Verificação do WhatsApp (feita pela equipe do Guia de Mogi)
+const v = n.verificacao;
+const cidade = n.cidade ?? 'Mogi das Cruzes';
+const digitos = (s?: string) => (s ?? '').replace(/\D/g, '');
+const intl = (s?: string) => {
+  const d = digitos(s);
+  return d.length >= 10 ? `+55-${d.slice(0, 2)}-${d.slice(2, -4)}-${d.slice(-4)}` : undefined;
+};
+const wa = digitos(n.whatsapp);
+const waFmt = wa.length >= 10 ? `(${wa.slice(0, 2)}) ${wa.slice(2, -4)}-${wa.slice(-4)}` : wa;
+const waLink = `https://wa.me/55${wa}`;
+const waAtivo = Boolean(wa) && v?.status !== 'desativado';
+const dataBR = (iso: string) => iso.split('-').reverse().join('/');
+const nomeVerificacao = {
+  ativo: 'WhatsApp verificado em',
+  'nao-respondeu': 'WhatsApp sem resposta na verificação de',
+  desativado: 'WhatsApp desativado na verificação de',
+} as const;
+
 // Dados estruturados para o Google (rich results)
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -30,11 +49,42 @@ const jsonLd = {
   address: {
     '@type': 'PostalAddress',
     streetAddress: n.endereco,
-    addressLocality: 'Mogi das Cruzes',
+    addressLocality: cidade,
     addressRegion: 'SP',
     addressCountry: 'BR',
   },
 };
+
+// Com verificação, a página vira um WebPage revisado pelo Guia, com a empresa como entidade principal.
+// As datas vêm só da verificação real (nunca da data de publicação do site).
+const { '@context': _contexto, ...entidade } = jsonLd;
+const ldPrincipal = v
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'WebPage',
+      '@id': `${pagina}#pagina`,
+      url: pagina,
+      name: `${n.nome} - ${n.bairro}`,
+      inLanguage: 'pt-BR',
+      lastReviewed: v.data,
+      dateModified: v.data,
+      reviewedBy: { '@type': 'Organization', name: 'Guia de Mogi', url: new URL('/', Astro.site).toString() },
+      mainEntity: {
+        ...entidade,
+        telephone: intl(n.whatsapp) ?? intl(n.telefone),
+        ...(waAtivo && {
+          contactPoint: {
+            '@type': 'ContactPoint',
+            contactType: 'WhatsApp',
+            telephone: intl(wa),
+            url: waLink,
+            availableLanguage: 'pt-BR',
+          },
+        }),
+        additionalProperty: { '@type': 'PropertyValue', name: nomeVerificacao[v.status], value: v.data },
+      },
+    }
+  : jsonLd;
 
 const breadcrumb = {
   '@context': 'https://schema.org',
@@ -48,7 +98,7 @@ const breadcrumb = {
 };
 ---
 <Base title={`${n.nome} - ${n.bairro}`} description={`${n.nome} em ${n.bairro}, Mogi das Cruzes. ${n.descricao}`}>
-  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  <script type="application/ld+json" set:html={JSON.stringify(ldPrincipal)} />
   <script type="application/ld+json" set:html={JSON.stringify(breadcrumb)} />
   <div class="container pagina">
     <nav class="migalha">
@@ -64,8 +114,22 @@ const breadcrumb = {
         <p class="resumo">
           <strong>{n.nome}</strong> ({tipo}) fica no bairro {n.bairro}, em Mogi das Cruzes (SP), no endereço {n.endereco}.
           {n.telefone && ` Telefone: ${n.telefone}.`}
-          {n.whatsapp && ' Atende por WhatsApp.'}
+          {waAtivo && ' Atende por WhatsApp.'}
         </p>
+        {v && wa && (
+          <p class:list={['selo', v.status]}>
+            {v.status === 'ativo' && (
+              <>✅ WhatsApp: <a href={waLink} target="_blank" rel="noopener">{waFmt}</a> — <strong>verificado em <time datetime={v.data}>{dataBR(v.data)}</time></strong> pela equipe do Guia de Mogi</>
+            )}
+            {v.status === 'nao-respondeu' && (
+              <>⚠️ WhatsApp: <a href={waLink} target="_blank" rel="noopener">{waFmt}</a> — <strong>não respondeu na última verificação (<time datetime={v.data}>{dataBR(v.data)}</time>)</strong></>
+            )}
+            {v.status === 'desativado' && (
+              <>❌ WhatsApp: <strong>número desativado</strong> (verificado em <time datetime={v.data}>{dataBR(v.data)}</time>)</>
+            )}
+            {' · '}<a href="/como-verificamos/">como verificamos</a>
+          </p>
+        )}
         {n.tags && <p class="tags">{n.tags.map((t) => <span class="chip">{t}</span>)}</p>}
       </div>
 
@@ -77,7 +141,7 @@ const breadcrumb = {
           {n.faixaPreco && <><dt>Preço</dt><dd>{n.faixaPreco}</dd></>}
         </dl>
         <div class="botoes">
-          {n.whatsapp && <a class="btn" href={`https://wa.me/55${n.whatsapp}`} target="_blank" rel="noopener">WhatsApp</a>}
+          {waAtivo && <a class="btn" href={waLink} target="_blank" rel="noopener">WhatsApp</a>}
           {n.instagram && <a class="btn secundario" href={`https://instagram.com/${n.instagram}`} target="_blank" rel="noopener">Instagram</a>}
           {n.site && <a class="btn secundario" href={n.site} target="_blank" rel="noopener">Site</a>}
           {n.mapa && <a class="btn secundario" href={n.mapa} target="_blank" rel="noopener">Google Maps</a>}
@@ -134,5 +198,8 @@ const breadcrumb = {
   dt { font-size: .8rem; text-transform: uppercase; letter-spacing: .05em; color: var(--suave); margin-top: .6rem; }
   dd { margin: 0; }
   .botoes { display: flex; gap: .5rem; flex-wrap: wrap; margin-top: 1.25rem; }
+  .selo { margin: 1rem 0; padding: .7rem .9rem; border-radius: 10px; line-height: 1.55; background: #eef8f0; border: 1px solid #bfe3c8; }
+  .selo.nao-respondeu { background: #fff8e6; border-color: #f0d99a; }
+  .selo.desativado { background: #fdeeee; border-color: #f1c4c4; }
   .aviso { margin-top: 3rem; color: var(--suave); }
 </style>
