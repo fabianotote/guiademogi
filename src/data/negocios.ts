@@ -20,6 +20,7 @@ export type Negocio = {
   whatsapp?: string; // só números, com DDD: 11999999999
   site?: string;
   mapa?: string; // link do Google Maps
+  logo?: string; // imagem da logo, ex.: '/logos/cvs.png' (arquivo em public/logos)
   instagram?: string; // sem @
   horario?: string;
   descricao: string;
