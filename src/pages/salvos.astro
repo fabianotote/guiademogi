@@ -1,0 +1,40 @@
+---
+import Base from '../layouts/Base.astro';
+import CardNegocio from '../components/CardNegocio.astro';
+import { negocios, ordenar } from '../data/negocios';
+---
+<Base title="Salvos" description="Empresas que você salvou no Guia de Mogi.">
+  <div class="container pagina">
+    <nav class="migalha"><a href="/">Início</a> › Salvos</nav>
+    <h1>Salvos</h1>
+    <p class="sub">As empresas que você salvar aparecem aqui. Elas ficam guardadas neste aparelho.</p>
+    <p class="nada" id="nada" hidden>
+      Você ainda não salvou nenhuma empresa. Abra a página de uma empresa e toque em <strong>♡ Salvar</strong>.
+    </p>
+    <div class="grid lista-salvos">{ordenar(negocios).map((n) => <CardNegocio negocio={n} />)}</div>
+  </div>
+</Base>
+
+<script>
+  let salvos: string[] = [];
+  try {
+    salvos = JSON.parse(localStorage.getItem('guiademogi:salvos') ?? '[]');
+  } catch {
+    salvos = [];
+  }
+  let total = 0;
+  document.querySelectorAll<HTMLElement>('.lista-salvos [data-slug]').forEach((card) => {
+    if (salvos.includes(card.dataset.slug ?? '')) {
+      card.style.display = 'flex';
+      total++;
+    }
+  });
+  const nada = document.getElementById('nada');
+  if (nada) nada.hidden = total > 0;
+</script>
+
+<style>
+  .lista-salvos { margin-top: 1.5rem; }
+  .lista-salvos :global([data-slug]) { display: none; }
+  .nada { margin-top: 1.5rem; padding: 1.25rem; background: var(--branco); border: 1px solid var(--borda); border-radius: var(--raio); }
+</style>
