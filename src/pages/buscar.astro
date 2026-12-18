@@ -1,0 +1,84 @@
+---
+import Base from '../layouts/Base.astro';
+import CardNegocio from '../components/CardNegocio.astro';
+import { negocios, ordenar } from '../data/negocios';
+
+const lista = ordenar(negocios);
+const bairros = [...new Set(negocios.map((n) => n.bairro))].sort((a, b) => a.localeCompare(b, 'pt-BR'));
+---
+<Base title="Buscar" description="Busque empresas, restaurantes e serviços de Mogi das Cruzes por nome, tipo ou bairro.">
+  <div class="container pagina">
+    <nav class="migalha"><a href="/">Início</a> › Buscar</nav>
+    <h1>Buscar no guia</h1>
+
+    <form class="filtros" id="filtros" role="search">
+      <input class="busca" name="q" type="search" placeholder="O que você procura em Mogi?" aria-label="O que você procura em Mogi?" enterkeyhint="search" />
+      <select class="busca" name="bairro" aria-label="Bairro">
+        <option value="">Todos os bairros</option>
+        {bairros.map((b) => <option>{b}</option>)}
+      </select>
+      <label class="so-destaque"><input type="checkbox" name="destaque" /> Só empresas em destaque</label>
+    </form>
+
+    <p class="contagem" id="contagem" aria-live="polite"></p>
+    <div class="grid">{lista.map((n) => <CardNegocio negocio={n} />)}</div>
+    <p class="vazio" id="vazio">Nada encontrado. Tente outra palavra ou outro bairro.</p>
+  </div>
+</Base>
+
+<script>
+  const form = document.getElementById('filtros') as HTMLFormElement;
+  const q = form.elements.namedItem('q') as HTMLInputElement;
+  const bairro = form.elements.namedItem('bairro') as HTMLSelectElement;
+  const destaque = form.elements.namedItem('destaque') as HTMLInputElement;
+  const contagem = document.getElementById('contagem') as HTMLElement;
+  const vazio = document.getElementById('vazio') as HTMLElement;
+  const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-busca]'));
+  const normalizar = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+
+  // Lê a busca vinda da home (?q=...&bairro=...&destaque=1)
+  const params = new URLSearchParams(location.search);
+  q.value = params.get('q') ?? '';
+  bairro.value = params.get('bairro') ?? '';
+  destaque.checked = params.get('destaque') === '1';
+
+  const filtrar = () => {
+    const termo = normalizar(q.value.trim());
+    let total = 0;
+    for (const card of cards) {
+      const ok =
+        (!termo || normalizar(card.dataset.busca ?? '').includes(termo)) &&
+        (!bairro.value || card.dataset.bairro === bairro.value) &&
+        (!destaque.checked || card.dataset.destaque === '1');
+      card.style.display = ok ? '' : 'none';
+      if (ok) total++;
+    }
+    contagem.textContent = total === 1 ? '1 resultado' : `${total} resultados`;
+    vazio.style.display = total ? 'none' : 'block';
+
+    const novos = new URLSearchParams();
+    if (q.value.trim()) novos.set('q', q.value.trim());
+    if (bairro.value) novos.set('bairro', bairro.value);
+    if (destaque.checked) novos.set('destaque', '1');
+    const busca = novos.toString();
+    history.replaceState(null, '', busca ? `?${busca}` : location.pathname);
+  };
+
+  form.addEventListener('input', filtrar);
+  form.addEventListener('change', filtrar);
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    q.blur();
+  });
+  filtrar();
+</script>
+
+<style>
+  .filtros { display: grid; gap: .6rem; margin: 1rem 0 .5rem; grid-template-columns: 2fr 1fr; }
+  .filtros select { cursor: pointer; }
+  .so-destaque { grid-column: 1 / -1; display: flex; gap: .5rem; align-items: center; }
+  .contagem { color: var(--suave); margin: .5rem 0 1rem; }
+  @media (max-width: 720px) {
+    .filtros { grid-template-columns: 1fr; }
+  }
+</style>
