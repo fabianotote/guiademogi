@@ -2578,17 +2578,6 @@ export const negocios: Negocio[] = [
     tags: ['restaurante brasileiro'],
   },
   {
-    slug: 'trem-bao-marmitaria',
-    nome: 'Trem Bão Marmitaria',
-    categoria: 'restaurantes',
-    bairro: 'Jundiapeba',
-    endereco: 'R. Benedicto dos Santos, 1162 - Jundiapeba',
-    telefone: '(11) 93462-3724',
-    whatsapp: '11934623724',
-    descricao: 'Restaurante em Jundiapeba, Mogi das Cruzes.',
-    tags: ['restaurante'],
-  },
-  {
     slug: 'horacio-lanchonete-restaurante',
     nome: 'Horácio Lanchonete & Restaurante',
     categoria: 'restaurantes',
