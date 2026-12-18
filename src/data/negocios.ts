@@ -2652,17 +2652,6 @@ export const negocios: Negocio[] = [
     tags: ['pizzaria'],
   },
   {
-    slug: 'casarini-hamburgueria',
-    nome: 'Casarini Hamburgueria',
-    categoria: 'lanchonetes',
-    bairro: 'Jundiapeba',
-    endereco: 'R. Dr. Francisco Soares Marialva, 1563 - Jundiapeba',
-    telefone: '(11) 91416-3913',
-    whatsapp: '11914163913',
-    descricao: 'Lanchonete em Jundiapeba, Mogi das Cruzes.',
-    tags: ['lanchonete'],
-  },
-  {
     slug: 'hamburgueria-israel',
     nome: 'Hamburgueria Israel',
     categoria: 'lanchonetes',
