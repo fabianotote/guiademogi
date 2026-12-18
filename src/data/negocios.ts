@@ -28,6 +28,12 @@ export type Negocio = {
   tags?: string[];
   faixaPreco?: '$' | '$$' | '$$$';
   destaque?: boolean; // aparece primeiro e com selo (plano pago)
+  cidade?: string; // padrão: 'Mogi das Cruzes'
+  // Verificação do WhatsApp pela equipe do Guia. Só mude a data quando houver uma verificação real.
+  verificacao?: {
+    data: string; // AAAA-MM-DD da última verificação
+    status: 'ativo' | 'nao-respondeu' | 'desativado';
+  };
 };
 
 // Categorias de "Onde comer"
@@ -2348,6 +2354,7 @@ export const negocios: Negocio[] = [
     site: 'https://www.instagram.com/klbuurguer',
     descricao: 'Lanchonete em Jundiapeba, Mogi das Cruzes.',
     tags: ['lanchonete'],
+    verificacao: { data: '2026-12-18', status: 'ativo' },
   },
   {
     slug: 'arena-restaurante-e-lanchonete',
@@ -2405,6 +2412,7 @@ export const negocios: Negocio[] = [
     site: 'https://instagram.com/restaurantemineirin',
     descricao: 'Churrascaria em Jundiapeba, Mogi das Cruzes.',
     tags: ['churrascaria'],
+    verificacao: { data: '2026-12-18', status: 'ativo' },
   },
   {
     slug: 'burguer-central-hamburgueria',
@@ -2450,6 +2458,7 @@ export const negocios: Negocio[] = [
     site: 'http://latinosmogi.com.br/',
     descricao: 'Restaurante argentino em Jundiapeba, Mogi das Cruzes.',
     tags: ['restaurante argentino'],
+    verificacao: { data: '2026-12-18', status: 'ativo' },
   },
   {
     slug: 'restaurante-e-lanchonete-nakayoshi',
@@ -2543,6 +2552,7 @@ export const negocios: Negocio[] = [
     whatsapp: '11980414843',
     descricao: 'Restaurante em Jundiapeba, Mogi das Cruzes.',
     tags: ['restaurante'],
+    verificacao: { data: '2026-12-18', status: 'ativo' },
   },
   {
     slug: 'madri-lanches',
@@ -2555,6 +2565,7 @@ export const negocios: Negocio[] = [
     site: 'https://www.ifood.com.br/delivery/mogi-das-cruzes-sp/madri-lanches-jundiapeba/fa89b290-66fe-492c-a450-3c1fbeee54e0',
     descricao: 'Restaurante fast-food em Jundiapeba, Mogi das Cruzes.',
     tags: ['restaurante fast-food'],
+    verificacao: { data: '2026-12-18', status: 'ativo' },
   },
   {
     slug: 'horacio-lanchonete-restaurante',
@@ -2618,6 +2629,7 @@ export const negocios: Negocio[] = [
     whatsapp: '11996299458',
     descricao: 'Hamburgueria em Jundiapeba, Mogi das Cruzes.',
     tags: ['hamburgueria'],
+    verificacao: { data: '2026-12-18', status: 'ativo' },
   },
   {
     slug: 'marmitaria-bom-bocado',
@@ -2651,6 +2663,7 @@ export const negocios: Negocio[] = [
     whatsapp: '11985641098',
     descricao: 'Restaurante brasileiro em Jundiapeba, Mogi das Cruzes.',
     tags: ['restaurante brasileiro'],
+    verificacao: { data: '2026-12-18', status: 'ativo' },
   },
   {
     slug: 'stillu-s-massas-e-assados',
@@ -2672,6 +2685,7 @@ export const negocios: Negocio[] = [
     whatsapp: '11942981739',
     descricao: 'Lanchonete em Jundiapeba, Mogi das Cruzes.',
     tags: ['lanchonete'],
+    verificacao: { data: '2026-12-18', status: 'ativo' },
   },
   {
     slug: 'quintal-da-beth',
@@ -2684,6 +2698,7 @@ export const negocios: Negocio[] = [
     site: 'https://www.ifood.com.br/delivery/mogi-das-cruzes-sp/quintal-da-beth-jundiapeba/ee4b67a0-cee8-4bd1-9687-f0dfe2a46d56',
     descricao: 'Restaurante em Jundiapeba, Mogi das Cruzes.',
     tags: ['restaurante'],
+    verificacao: { data: '2026-12-18', status: 'ativo' },
   },
   {
     slug: 'point-altas-horas',
@@ -2716,6 +2731,7 @@ export const negocios: Negocio[] = [
     whatsapp: '11951757860',
     descricao: 'Lanchonete em Jundiapeba, Mogi das Cruzes.',
     tags: ['lanchonete'],
+    verificacao: { data: '2026-12-18', status: 'ativo' },
   },
   {
     slug: 'teka-cia-restaurante',
@@ -2727,6 +2743,7 @@ export const negocios: Negocio[] = [
     whatsapp: '11996487744',
     descricao: 'Restaurante em Jundiapeba, Mogi das Cruzes.',
     tags: ['restaurante'],
+    verificacao: { data: '2026-12-18', status: 'ativo' },
   },
   {
     slug: 'restaurante-comida-boa',
@@ -2757,3 +2774,6 @@ export const ordenar = (lista: Negocio[]) =>
   [...lista].sort((a, b) => Number(!!b.destaque) - Number(!!a.destaque) || a.nome.localeCompare(b.nome, 'pt-BR'));
 
 export const isComida = (n: Negocio) => categoriasComida.some((c) => c.slug === n.categoria);
+
+// WhatsApp só conta como contato se não estiver marcado como desativado na verificação
+export const whatsappAtivo = (n: Negocio) => Boolean(n.whatsapp) && n.verificacao?.status !== 'desativado';
