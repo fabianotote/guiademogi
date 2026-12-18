@@ -2567,17 +2567,6 @@ export const negocios: Negocio[] = [
     tags: ['restaurante fast-food'],
   },
   {
-    slug: 'opcao-restaurante-e-cafeteria',
-    nome: 'Opção Restaurante e Cafeteria',
-    categoria: 'restaurantes',
-    bairro: 'Jundiapeba',
-    endereco: 'R. Manoel de Freitas García, 1959 - Jundiapeba',
-    telefone: '(11) 2668-8979',
-    site: 'https://pt-br.facebook.com/pages/category/Pizza-Place/Op%C3%A7%C3%A3o-Restaurante-e-Pizzaria-254910771352336',
-    descricao: 'Restaurante brasileiro em Jundiapeba, Mogi das Cruzes.',
-    tags: ['restaurante brasileiro'],
-  },
-  {
     slug: 'horacio-lanchonete-restaurante',
     nome: 'Horácio Lanchonete & Restaurante',
     categoria: 'restaurantes',
