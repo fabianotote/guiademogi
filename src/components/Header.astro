@@ -28,4 +28,19 @@ const links = [
   nav a:not(.btn) { text-decoration: none; color: var(--texto); font-weight: 500; }
   nav a[aria-current='page'] { color: var(--principal); text-decoration: underline; text-underline-offset: 6px; }
   .btn { padding: .45rem 1rem; }
+
+  /* Celular: logo e menu na mesma linha */
+  @media (max-width: 560px) {
+    .barra { flex-wrap: nowrap; gap: .4rem; padding: .5rem 0; width: calc(100% - 1rem); }
+    .logo { flex-shrink: 0; }
+    .logo img { height: 32px; }
+    nav { flex-wrap: nowrap; gap: .45rem; font-size: clamp(.64rem, 3.2vw, .9rem); }
+    nav a { white-space: nowrap; }
+    .btn { padding: .3rem .55rem; font-size: inherit; }
+  }
+  @media (max-width: 340px) {
+    .barra { gap: .3rem; }
+    nav { gap: .35rem; }
+    .btn { padding: .3rem .45rem; }
+  }
 </style>
