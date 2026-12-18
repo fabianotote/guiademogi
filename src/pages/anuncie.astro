@@ -22,7 +22,7 @@ const planos = [
     <div class="planos">
       {planos.map((p) =>
         p.destaque ? (
-          <a class="plano destaque" href={linkDestaque} target="_blank" rel="noopener">
+          <a class="plano destaque" href="/cadastro/?plano=destaque">
             <h2>{p.nome}</h2>
             <p class="preco">{p.preco}</p>
             <ul>{p.itens.map((i) => <li>✓ {i}</li>)}</ul>
