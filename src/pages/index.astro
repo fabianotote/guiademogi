@@ -174,23 +174,23 @@ const jsonLd = {
     .bairro-sel { display: inline-flex; align-items: center; gap: .4rem; margin: .85rem 0 0 .6rem; color: #fff; }
     .bairro-sel select {
       appearance: none; -webkit-appearance: none; background: transparent; color: #fff; border: 0;
-      font: inherit; font-weight: 600; font-size: 1rem; max-width: 62vw; cursor: pointer;
+      font: inherit; font-weight: 600; font-size: 1rem; max-width: 62vw; cursor: pointer; field-sizing: content;
     }
     .bairro-sel select option { color: #111; }
 
     .titulo-secao { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin: 1.6rem 0 .9rem; }
-    .titulo-secao h2 { margin: 0; font-size: 1.45rem; }
+    .titulo-secao h2 { margin: 0; font-size: 1.25rem; }
     .titulo-secao a {
       display: inline-flex; align-items: center; gap: .15rem; color: var(--azul);
       text-decoration: none; font-weight: 600; font-size: .95rem; white-space: nowrap;
     }
 
-    .atalhos { display: grid; grid-template-columns: repeat(5, 1fr); gap: .45rem; }
+    .atalhos { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .45rem; }
     .atalhos a {
       display: grid; justify-items: center; align-content: center; gap: .35rem; padding: .75rem .15rem;
       background: var(--branco); border: 1px solid var(--borda); border-radius: 14px;
       box-shadow: 0 1px 3px rgba(0, 0, 0, .06); text-decoration: none; color: var(--texto);
-      font-size: clamp(.6rem, 2.6vw, .8rem); font-weight: 600; text-align: center; line-height: 1.15;
+      font-size: clamp(.6rem, 2.75vw, .82rem); font-weight: 600; text-align: center; line-height: 1.15;
     }
     .atalhos a :global(.icone) { color: #12395f; }
 
