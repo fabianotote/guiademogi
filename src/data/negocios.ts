@@ -21,6 +21,7 @@ export type Negocio = {
   site?: string;
   mapa?: string; // link do Google Maps
   logo?: string; // imagem da logo, ex.: '/logos/cvs.png' (arquivo em public/logos)
+  logoFundo?: string; // cor de fundo atrás da logo (para logos brancas), ex.: '#0f2f57'
   instagram?: string; // sem @
   horario?: string;
   descricao: string;
@@ -2320,6 +2321,21 @@ export const negocios: Negocio[] = [
     mapa: 'https://www.google.com/maps/search/?api=1&query=Vitall%20Odontologia%20%26%20Sa%C3%BAde%20Integrativa%20%7C%20Dentista%20Mogi%20das%20Cruzes&query_place_id=ChIJa5cFGIbZzZQRcmhWy6aOVQk',
     descricao: 'Dentista em Centro, Mogi das Cruzes.',
     tags: ['dentista'],
+  },
+  {
+    slug: 'negocio-automatizado',
+    nome: 'Negócio Automatizado',
+    categoria: 'servicos',
+    bairro: 'Real Park Tietê (Jundiapeba)',
+    endereco: 'R. Evangelina Pinho Ferreira, 112 - Real Park Tietê (Jundiapeba)',
+    telefone: '(11) 95250-1684',
+    whatsapp: '11952501684',
+    site: 'https://negocioautomatizado.com.br',
+    logo: '/logos/NegocioAutomatizadoLogo_40.png',
+    logoFundo: '#0f2f57',
+    descricao: 'Atendimento do WhatsApp com Inteligência Artificial.',
+    tags: ['inteligência artificial', 'whatsapp', 'automação'],
+    destaque: true,
   },
 ];
 
