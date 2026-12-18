@@ -37,7 +37,7 @@ const externo = (link: string) => link.startsWith('http');
 )}
 
 <script>
-  // Passa sozinho a cada 5 s; arrastar ou tocar nas bolinhas também funciona
+  // Passa sozinho a cada 10 s; arrastar ou tocar nas bolinhas também funciona
   document.querySelectorAll<HTMLElement>('.banners').forEach((caixa) => {
     const trilho = caixa.querySelector<HTMLElement>('[data-trilho]');
     const pontos = Array.from(caixa.querySelectorAll<HTMLButtonElement>('[data-pontos] button'));
@@ -58,7 +58,7 @@ const externo = (link: string) => link.startsWith('http');
     };
     const reiniciar = () => {
       window.clearInterval(timer);
-      if (!reduzido) timer = window.setInterval(() => ir(atual + 1), 5000);
+      if (!reduzido) timer = window.setInterval(() => ir(atual + 1), 10000);
     };
 
     trilho.addEventListener(
