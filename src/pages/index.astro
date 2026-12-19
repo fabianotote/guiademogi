@@ -6,6 +6,7 @@ import CardDestaque from '../components/CardDestaque.astro';
 import Busca from '../components/Busca.astro';
 import Icone from '../components/Icone.astro';
 import BannerRotativo from '../components/BannerRotativo.astro';
+import FaixaOfertas from '../components/FaixaOfertas.astro';
 import { negocios, categoriasComida, categoriasComercio, ordenar } from '../data/negocios';
 
 const total = (slug: string) => negocios.filter((n) => n.categoria === slug).length;
@@ -90,6 +91,7 @@ const jsonLd = {
     </div>
 
     <BannerRotativo />
+    <FaixaOfertas />
 
     {destaques.length > 0 && (
       <>
@@ -104,6 +106,8 @@ const jsonLd = {
 
   <!-- Computador -->
   <div class="container so-desktop">
+    <FaixaOfertas />
+
     <h2>Busque no guia</h2>
     <div><Busca /></div>
     <div class="grid" style="margin-top:1rem">
