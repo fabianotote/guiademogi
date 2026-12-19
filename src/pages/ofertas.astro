@@ -1,0 +1,97 @@
+---
+import Base from '../layouts/Base.astro';
+import CardOferta from '../components/CardOferta.astro';
+import { ofertasValidas } from '../data/ofertas';
+import { negocios } from '../data/negocios';
+
+const lista = ofertasValidas()
+  .map((o) => ({ o, n: negocios.find((x) => x.slug === o.empresa) }))
+  .filter((x) => x.n);
+const pagina = new URL('/ofertas/', Astro.site).toString();
+const ultima = lista.map(({ o }) => o.publicadaEm).sort().at(-1);
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  '@id': pagina,
+  url: pagina,
+  name: 'Ofertas em Mogi das Cruzes',
+  inLanguage: 'pt-BR',
+  ...(ultima && { dateModified: ultima }),
+  publisher: { '@type': 'Organization', name: 'Guia de Mogi', url: new URL('/', Astro.site).toString() },
+  mainEntity: {
+    '@type': 'ItemList',
+    itemListElement: lista.map(({ o, n }, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      item: {
+        '@type': 'Offer',
+        name: o.titulo,
+        url: `${pagina}#${o.id}`,
+        image: new URL(o.imagem, Astro.site).toString(),
+        ...(o.preco && { price: o.preco.toFixed(2), priceCurrency: 'BRL' }),
+        priceValidUntil: o.validade,
+        validFrom: o.publicadaEm,
+        availability: 'https://schema.org/InStock',
+        itemOffered: { '@type': 'Product', name: o.titulo, image: new URL(o.imagem, Astro.site).toString() },
+        seller: {
+          '@type': 'LocalBusiness',
+          name: n!.nome,
+          url: new URL(`/negocio/${n!.slug}/`, Astro.site).toString(),
+          address: {
+            '@type': 'PostalAddress',
+            streetAddress: n!.endereco,
+            addressLocality: n!.cidade ?? 'Mogi das Cruzes',
+            addressRegion: 'SP',
+            addressCountry: 'BR',
+          },
+        },
+      },
+    })),
+  },
+};
+
+const msgEnviar = encodeURIComponent(
+  'Olá! Quero publicar uma oferta no Guia de Mogi.\nEmpresa: \nVálida até: \nSegue a arte da oferta (imagem quadrada, com preço e condições).',
+);
+---
+<Base
+  title="Ofertas em Mogi das Cruzes"
+  description="Ofertas e promoções de empresas de Mogi das Cruzes, com validade e contato direto pelo WhatsApp."
+>
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  <div class="container pagina">
+    <nav class="migalha"><a href="/">Início</a> › Ofertas</nav>
+    <h1>Ofertas em Mogi das Cruzes</h1>
+    <p class="sub">
+      Promoções das empresas do Guia de Mogi. Cada oferta mostra até quando vale e sai do ar sozinha quando vence.
+    </p>
+
+    {lista.length > 0 ? (
+      <div class="grade">{lista.map(({ o, n }) => <CardOferta oferta={o} negocio={n!} />)}</div>
+    ) : (
+      <p class="vazio">Nenhuma oferta no momento. Volte em breve!</p>
+    )}
+
+    <section class="enviar">
+      <h2>Tem uma empresa em Mogi?</h2>
+      <p>Mande a arte da sua oferta (imagem quadrada, com preço e condições escritos nela) e até quando ela vale.</p>
+      <a class="btn" href={`https://wa.me/5511952501684?text=${msgEnviar}`} target="_blank" rel="noopener">Enviar oferta pelo WhatsApp</a>
+    </section>
+  </div>
+</Base>
+
+<style>
+  h1 { margin-top: .75rem; }
+  .sub { color: var(--suave); max-width: 640px; }
+  .grade {
+    display: grid; gap: .9rem; margin-top: 1.25rem;
+    grid-template-columns: repeat(auto-fill, minmax(min(46%, 220px), 1fr));
+  }
+  .vazio { margin-top: 2rem; color: var(--suave); }
+  .enviar {
+    margin-top: 2.5rem; background: var(--branco); border: 1px solid var(--borda);
+    border-radius: var(--raio); padding: 1.25rem 1.4rem; max-width: 640px;
+  }
+  .enviar h2 { margin-top: 0; }
+</style>
