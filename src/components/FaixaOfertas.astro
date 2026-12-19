@@ -10,14 +10,14 @@ const lista = ofertasValidas()
   .filter((x) => x.n);
 ---
 {lista.length > 0 && (
-  <section class="ofertas" aria-labelledby="t-ofertas">
+  <section class="ofertas" aria-label="Ofertas em Mogi">
     <div class="cab">
-      <h2 id="t-ofertas"><span aria-hidden="true">🔥</span> Ofertas em Mogi</h2>
+      <h2><span aria-hidden="true">🔥</span> Ofertas em Mogi</h2>
       <a href="/ofertas/">Ver todas <Icone nome="chevron" tamanho={18} /></a>
     </div>
     <div class="faixa" data-faixa>
       <div class="trilho" data-trilho>
-        {lista.map(({ o, n }) => <CardOferta oferta={o} negocio={n!} />)}
+        {lista.map(({ o, n }) => <CardOferta oferta={o} negocio={n!} ancora={false} />)}
       </div>
     </div>
   </section>
