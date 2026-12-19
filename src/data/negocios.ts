@@ -2765,6 +2765,17 @@ export const negocios: Negocio[] = [
     descricao: 'Lanchonete em Jundiapeba, Mogi das Cruzes.',
     tags: ['lanchonete'],
   },
+  {
+    slug: 'solysombra',
+    nome: 'SolYSombra',
+    categoria: 'compras',
+    bairro: 'Real Park Tietê (Jundiapeba)',
+    endereco: 'R. Evangelina Pinho Ferreira, 112 - Real Park Tietê (Jundiapeba)',
+    telefone: '(11) 95250-1684',
+    whatsapp: '11952501684',
+    descricao: 'Atacado de roupas.',
+    tags: ['atacado', 'roupas', 'moda'],
+  },
 ];
 
 // Helpers
