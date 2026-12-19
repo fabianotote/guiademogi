@@ -17,7 +17,7 @@ const lista = ofertasValidas()
     </div>
     <div class="faixa" data-faixa>
       <div class="trilho" data-trilho>
-        {lista.map(({ o, n }) => <CardOferta oferta={o} negocio={n!} ancora={false} />)}
+        {lista.map(({ o, n }) => <CardOferta oferta={o} negocio={n!} ancora={false} compacto />)}
       </div>
     </div>
   </section>
