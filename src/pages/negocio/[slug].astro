@@ -1,6 +1,8 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { negocios, categoriaPorSlug, isComida, type Negocio } from '../../data/negocios';
+import CardOferta from '../../components/CardOferta.astro';
+import { ofertasValidas } from '../../data/ofertas';
 
 export function getStaticPaths() {
   return negocios.map((negocio) => ({ params: { slug: negocio.slug }, props: { negocio } }));
@@ -15,6 +17,7 @@ const tipo = n.tags?.[0] ?? cat?.nome.toLowerCase() ?? 'negócio';
 
 // Verificação do WhatsApp (feita pela equipe do Guia de Mogi)
 const v = n.verificacao;
+const ofertasDaEmpresa = ofertasValidas().filter((o) => o.empresa === n.slug);
 const cidade = n.cidade ?? 'Mogi das Cruzes';
 const digitos = (s?: string) => (s ?? '').replace(/\D/g, '');
 const intl = (s?: string) => {
@@ -150,6 +153,13 @@ const breadcrumb = {
       </aside>
     </div>
 
+    {ofertasDaEmpresa.length > 0 && (
+      <section class="ofertas-empresa">
+        <h2>Ofertas de {n.nome}</h2>
+        <div class="grade-ofertas">{ofertasDaEmpresa.map((o) => <CardOferta oferta={o} negocio={n} />)}</div>
+      </section>
+    )}
+
     <p class="aviso">É o dono deste negócio? <a href="/anuncie/">Atualize as informações ou destaque sua empresa</a>.</p>
   </div>
 </Base>
@@ -201,5 +211,7 @@ const breadcrumb = {
   .selo { margin: 1rem 0; padding: .7rem .9rem; border-radius: 10px; line-height: 1.55; background: #eef8f0; border: 1px solid #bfe3c8; }
   .selo.nao-respondeu { background: #fff8e6; border-color: #f0d99a; }
   .selo.desativado { background: #fdeeee; border-color: #f1c4c4; }
+  .ofertas-empresa { margin-top: 2.5rem; }
+  .grade-ofertas { display: grid; gap: .9rem; max-width: 760px; grid-template-columns: repeat(auto-fill, minmax(min(46%, 200px), 1fr)); }
   .aviso { margin-top: 3rem; color: var(--suave); }
 </style>
