@@ -9,11 +9,10 @@ import Icone from './Icone.astro';
 interface Props {
   oferta: Oferta;
   negocio: Negocio;
-  compacto?: boolean; // versão baixa para a faixa da home
+  compacto?: boolean; // imagem mais baixa (faixa da home)
   ancora?: boolean; // id para link direto (desligar quando a oferta aparece duas vezes na página)
 }
 const { oferta: o, negocio: n, ancora = true, compacto = false } = Astro.props;
-const ate = `${o.validade.slice(8, 10)}/${o.validade.slice(5, 7)}`;
 const pagina = `/negocio/${n.slug}/`;
 const d = desconto(o);
 const validade = o.validade.split('-').reverse().join('/');
@@ -26,21 +25,12 @@ const msg = encodeURIComponent(`Olá! Vi a oferta "${o.titulo}" no Guia de Mogi.
   </a>
   <div class="corpo">
     <h3 class="titulo" title={o.titulo}>{o.titulo}</h3>
-    {compacto ? (
-      <p class="linha">
-        {o.preco ? <span class="preco">{reais(o.preco)}</span> : <span />}
-        <span class="ate">até <time datetime={o.validade}>{ate}</time></span>
-      </p>
-    ) : (
-      <>
-        {d && <s class="de">{reais(o.precoDe!)}</s>}
-        {o.preco && <p class="preco">{reais(o.preco)}</p>}
-      </>
-    )}
+    {d && <s class="de">{reais(o.precoDe!)}</s>}
+    {o.preco && <p class="preco">{reais(o.preco)}</p>}
     <p class="empresa"><Icone nome="pino" tamanho={13} /> <a href={pagina}>{n.nome}</a></p>
-    {!compacto && d && <p class="economia">✓ Você economiza {reais(d.valor)}</p>}
-    {!compacto && <p class="validade">Válida até <time datetime={o.validade}>{validade}</time></p>}
-    {!compacto && whatsappAtivo(n) && (
+    {d && <p class="economia">✓ Você economiza {reais(d.valor)}</p>}
+    <p class="validade">Válida até <time datetime={o.validade}>{validade}</time></p>
+    {whatsappAtivo(n) && (
       <a class="zap" href={`https://wa.me/55${n.whatsapp}?text=${msg}`} target="_blank" rel="noopener">
         <Icone nome="conversa" tamanho={15} /> Quero a oferta
       </a>
@@ -86,11 +76,6 @@ const msg = encodeURIComponent(`Olá! Vi a oferta "${o.titulo}" no Guia de Mogi.
     margin-top: auto; padding-top: .5rem; display: flex; align-items: center; gap: .3rem;
     color: #1f8f3a; font-weight: 700; font-size: .85rem; text-decoration: none;
   }
-  /* Versão compacta (faixa da home) */
-  .compacto .foto { aspect-ratio: 16 / 10; }
-  .compacto .corpo { padding: .45rem .6rem .55rem; gap: .1rem; }
-  .compacto .titulo { -webkit-line-clamp: 1; font-size: .86rem; }
-  .linha { margin: 0; display: flex; align-items: baseline; justify-content: space-between; gap: .4rem; }
-  .linha .preco { font-size: 1.05rem; }
-  .ate { font-size: .7rem; color: var(--suave); white-space: nowrap; }
+  /* Faixa da home: imagem mais baixa */
+  .compacto .foto { aspect-ratio: 2 / 1; }
 </style>
