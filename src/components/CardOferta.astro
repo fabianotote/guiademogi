@@ -9,14 +9,15 @@ import Icone from './Icone.astro';
 interface Props {
   oferta: Oferta;
   negocio: Negocio;
+  ancora?: boolean; // id para link direto (desligar quando a oferta aparece duas vezes na página)
 }
-const { oferta: o, negocio: n } = Astro.props;
+const { oferta: o, negocio: n, ancora = true } = Astro.props;
 const pagina = `/negocio/${n.slug}/`;
 const d = desconto(o);
 const validade = o.validade.split('-').reverse().join('/');
 const msg = encodeURIComponent(`Olá! Vi a oferta "${o.titulo}" no Guia de Mogi.`);
 ---
-<article class="oferta" id={o.id} data-validade={o.validade}>
+<article class="oferta" id={ancora ? o.id : undefined} data-validade={o.validade}>
   <a class="foto" href={pagina} tabindex="-1" aria-hidden="true">
     <img src={o.imagem} alt="" width="300" height="300" loading="lazy" />
     {d && <span class="selo">-{d.pct}%</span>}
