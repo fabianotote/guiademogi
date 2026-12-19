@@ -14,6 +14,15 @@ export type Oferta = {
 
 export const ofertas: Oferta[] = [
   {
+    id: 'cesta-alimentos-araucaria-cvs',
+    empresa: 'parceiro-cvs-cesta-basica',
+    titulo: 'Cestas de Alimentos Araucária (18 itens)',
+    imagem: '/ofertas/Screenshot_20261219_003257_Instagram.jpg',
+    preco: 122.36,
+    validade: '2027-01-18',
+    publicadaEm: '2026-12-19',
+  },
+  {
     id: 'kit-5-bermudas-tactel-solysombra',
     empresa: 'solysombra',
     titulo: 'Kit com 5 Bermudas de Tactel Elastano',
