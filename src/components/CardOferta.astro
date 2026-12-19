@@ -1,0 +1,77 @@
+---
+// Cartão de oferta (faixa da home, página /ofertas e página da empresa)
+import type { Negocio } from '../data/negocios';
+import { whatsappAtivo } from '../data/negocios';
+import type { Oferta } from '../data/ofertas';
+import { reais, desconto } from '../data/ofertas';
+import Icone from './Icone.astro';
+
+interface Props {
+  oferta: Oferta;
+  negocio: Negocio;
+}
+const { oferta: o, negocio: n } = Astro.props;
+const pagina = `/negocio/${n.slug}/`;
+const d = desconto(o);
+const validade = o.validade.split('-').reverse().join('/');
+const msg = encodeURIComponent(`Olá! Vi a oferta "${o.titulo}" no Guia de Mogi.`);
+---
+<article class="oferta" id={o.id} data-validade={o.validade}>
+  <a class="foto" href={pagina} tabindex="-1" aria-hidden="true">
+    <img src={o.imagem} alt="" width="300" height="300" loading="lazy" />
+    {d && <span class="selo">-{d.pct}%</span>}
+  </a>
+  <div class="corpo">
+    <h3 class="titulo" title={o.titulo}>{o.titulo}</h3>
+    {d && <s class="de">{reais(o.precoDe!)}</s>}
+    {o.preco && <p class="preco">{reais(o.preco)}</p>}
+    <p class="empresa"><Icone nome="pino" tamanho={13} /> <a href={pagina}>{n.nome}</a></p>
+    {d && <p class="economia">✓ Você economiza {reais(d.valor)}</p>}
+    <p class="validade">Válida até <time datetime={o.validade}>{validade}</time></p>
+    {whatsappAtivo(n) && (
+      <a class="zap" href={`https://wa.me/55${n.whatsapp}?text=${msg}`} target="_blank" rel="noopener">
+        <Icone nome="conversa" tamanho={15} /> Quero a oferta
+      </a>
+    )}
+  </div>
+</article>
+
+<script>
+  // Esconde ofertas vencidas mesmo antes da próxima publicação do site
+  const hoje = new Date().toLocaleDateString('sv-SE', { timeZone: 'America/Sao_Paulo' });
+  document.querySelectorAll<HTMLElement>('.oferta[data-validade]').forEach((el) => {
+    if ((el.dataset.validade ?? '') < hoje) el.remove();
+  });
+</script>
+
+<style>
+  .oferta {
+    background: var(--branco); border: 1px solid var(--borda); border-radius: 14px; overflow: hidden;
+    display: flex; flex-direction: column; min-width: 0;
+  }
+  .foto { position: relative; display: block; aspect-ratio: 1; background: #f3f5f7; }
+  .foto img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .selo {
+    position: absolute; top: .5rem; left: .5rem; background: #e03131; color: #fff;
+    font-weight: 700; font-size: .8rem; padding: .15rem .5rem; border-radius: 999px;
+  }
+  .corpo { padding: .6rem .7rem .7rem; display: flex; flex-direction: column; gap: .15rem; flex: 1; }
+  .titulo {
+    margin: 0; font-size: .92rem; line-height: 1.3; font-weight: 700;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .de { color: var(--suave); font-size: .8rem; }
+  .preco { margin: 0; color: #e03131; font-weight: 800; font-size: 1.2rem; }
+  .empresa { margin: .1rem 0 0; display: flex; align-items: center; gap: .25rem; font-size: .8rem; color: var(--suave); min-width: 0; }
+  .empresa a { color: inherit; text-decoration: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .empresa a:hover { text-decoration: underline; }
+  .economia {
+    margin: .25rem 0 0; background: #e9f7ee; color: #1f6f35; font-weight: 600; font-size: .75rem;
+    border-radius: 999px; padding: .2rem .55rem; align-self: flex-start;
+  }
+  .validade { margin: .15rem 0 0; font-size: .75rem; color: var(--suave); }
+  .zap {
+    margin-top: auto; padding-top: .5rem; display: flex; align-items: center; gap: .3rem;
+    color: #1f8f3a; font-weight: 700; font-size: .85rem; text-decoration: none;
+  }
+</style>
