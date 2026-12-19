@@ -29,7 +29,6 @@ const msg = encodeURIComponent(`Olá! Vi a oferta "${o.titulo}" no Guia de Mogi.
     {o.preco && <p class="preco">{reais(o.preco)}</p>}
     <p class="empresa"><Icone nome="pino" tamanho={13} /> <a href={pagina}>{n.nome}</a></p>
     {d && <p class="economia">✓ Você economiza {reais(d.valor)}</p>}
-    <p class="validade">Válida até <time datetime={o.validade}>{validade}</time></p>
     {whatsappAtivo(n) && (
       <a class="zap" href={`https://wa.me/55${n.whatsapp}?text=${msg}`} target="_blank" rel="noopener">
         <Icone nome="conversa" tamanho={15} /> Quero a oferta
