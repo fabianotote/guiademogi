@@ -52,7 +52,7 @@ const msg = encodeURIComponent(`Olá! Vi a oferta "${o.titulo}" no Guia de Mogi.
     display: flex; flex-direction: column; min-width: 0;
   }
   .foto { position: relative; display: block; aspect-ratio: 1; background: #f3f5f7; }
-  .foto img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block; }
   .selo {
     position: absolute; top: .5rem; left: .5rem; background: #e03131; color: #fff;
     font-weight: 700; font-size: .8rem; padding: .15rem .5rem; border-radius: 999px;
