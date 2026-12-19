@@ -1,0 +1,110 @@
+---
+// Faixa de ofertas que rola sozinha (home)
+import CardOferta from './CardOferta.astro';
+import Icone from './Icone.astro';
+import { ofertasValidas } from '../data/ofertas';
+import { negocios } from '../data/negocios';
+
+const lista = ofertasValidas()
+  .map((o) => ({ o, n: negocios.find((x) => x.slug === o.empresa) }))
+  .filter((x) => x.n);
+---
+{lista.length > 0 && (
+  <section class="ofertas" aria-labelledby="t-ofertas">
+    <div class="cab">
+      <h2 id="t-ofertas"><span aria-hidden="true">🔥</span> Ofertas em Mogi</h2>
+      <a href="/ofertas/">Ver todas <Icone nome="chevron" tamanho={18} /></a>
+    </div>
+    <div class="faixa" data-faixa>
+      <div class="trilho" data-trilho>
+        {lista.map(({ o, n }) => <CardOferta oferta={o} negocio={n!} />)}
+      </div>
+    </div>
+  </section>
+)}
+
+<script>
+  // Rolagem suave e contínua. Para ao tocar/passar o mouse e volta depois de 3 s.
+  // Só anda quando as ofertas não cabem na tela; respeita "reduzir movimento".
+  const VELOCIDADE = 28; // pixels por segundo
+  document.querySelectorAll<HTMLElement>('[data-faixa]').forEach((faixa) => {
+    const trilho = faixa.querySelector<HTMLElement>('[data-trilho]');
+    if (!trilho) return;
+    const hoje = new Date().toLocaleDateString('sv-SE', { timeZone: 'America/Sao_Paulo' });
+    trilho.querySelectorAll<HTMLElement>('.oferta[data-validade]').forEach((el) => {
+      if ((el.dataset.validade ?? '') < hoje) el.remove();
+    });
+    if (!trilho.children.length) {
+      faixa.closest('section')?.remove();
+      return;
+    }
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (trilho.scrollWidth <= faixa.clientWidth + 8) return;
+
+    // Cópia só visual para o loop (escondida de leitores de tela)
+    const gap = parseFloat(getComputedStyle(trilho).columnGap) || 0;
+    const largura = trilho.scrollWidth + gap;
+    [...trilho.children].forEach((card) => {
+      const copia = card.cloneNode(true) as HTMLElement;
+      copia.removeAttribute('id');
+      copia.setAttribute('aria-hidden', 'true');
+      copia.setAttribute('inert', '');
+      trilho.appendChild(copia);
+    });
+
+    let pos = faixa.scrollLeft;
+    let pausado = false;
+    let retomar = 0;
+    let anterior = performance.now();
+    const pausar = () => {
+      pausado = true;
+      clearTimeout(retomar);
+    };
+    const soltar = () => {
+      clearTimeout(retomar);
+      retomar = window.setTimeout(() => {
+        pos = faixa.scrollLeft;
+        pausado = false;
+      }, 3000);
+    };
+    faixa.addEventListener('pointerenter', pausar);
+    faixa.addEventListener('pointerleave', soltar);
+    faixa.addEventListener('touchstart', pausar, { passive: true });
+    faixa.addEventListener('touchend', soltar);
+    faixa.addEventListener('focusin', pausar);
+    faixa.addEventListener('focusout', soltar);
+
+    const passo = (agora: number) => {
+      const dt = Math.min(agora - anterior, 100) / 1000;
+      anterior = agora;
+      if (!pausado && !document.hidden) {
+        if (Math.abs(faixa.scrollLeft - pos) > 3) pos = faixa.scrollLeft; // a pessoa arrastou
+        pos += VELOCIDADE * dt;
+        if (pos >= largura) pos -= largura;
+        faixa.scrollLeft = pos;
+      } else if (faixa.scrollLeft >= largura) {
+        faixa.scrollLeft -= largura;
+      }
+      requestAnimationFrame(passo);
+    };
+    requestAnimationFrame(passo);
+  });
+</script>
+
+<style>
+  .ofertas { margin-top: 1.1rem; }
+  .cab { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: .6rem; }
+  .cab h2 { margin: 0; font-size: 1.25rem; }
+  .cab a { display: inline-flex; align-items: center; gap: .1rem; font-weight: 600; text-decoration: none; white-space: nowrap; }
+  .faixa {
+    overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+    margin: 0 calc(var(--respiro, 1rem) * -1); padding: 0 var(--respiro, 1rem) .3rem;
+  }
+  .faixa::-webkit-scrollbar { display: none; }
+  .trilho { display: flex; gap: .7rem; width: max-content; }
+  .trilho > :global(.oferta) { width: 168px; flex: none; }
+  @media (min-width: 720px) {
+    .trilho { gap: 1rem; }
+    .trilho > :global(.oferta) { width: 230px; }
+  }
+</style>
