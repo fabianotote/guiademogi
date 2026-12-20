@@ -412,6 +412,26 @@ export const dicas: Dica[] = [
     ],
     atualizado: '2026-12-20',
   },
+  {
+    slug: 'tanabata-matsuri',
+    nome: 'Tanabata Matsuri — Festival das Estrelas',
+    categoria: 'eventos',
+    bairro: 'Porteira Preta',
+    endereco: 'Avenida Japão, 5919',
+    resumo: 'Festival de cultura japonesa no Centro Esportivo Bunkyo, em Porteira Preta, com tanzakus, apresentações e comidas típicas.',
+    texto: [
+      'O Tanabata Matsuri, conhecido como Festival das Estrelas, reúne tradições japonesas no Centro Esportivo Bunkyo, em Porteira Preta, Mogi das Cruzes. Nas edições de 2025 e 2026, a festa foi anunciada para o inverno, entre julho e agosto. É uma sugestão de passeio para famílias e amigos que gostam de apresentações culturais e querem conhecer costumes japoneses em um evento aberto à visitação.',
+      'Uma das práticas da festa é escrever desejos nos tanzakus, pequenas tiras de papel colorido penduradas em bambus. O costume está ligado à lenda de Orihime e Hikoboshi, representados pelas estrelas Vega e Altair: na narrativa japonesa, o casal separado pode se reencontrar uma vez por ano. Conhecer essa história ajuda a entender o significado dos papéis que fazem parte da celebração.',
+      'As programações divulgadas incluem taikô, os tambores japoneses, comidas típicas, bazaristas e atividades culturais. A edição de 2026 também anunciou origami, cerimônia do chá e Tooro Nagashi, com barquinhos iluminados no lago. Como as atrações e datas pertencem a cada edição, consulte o anúncio do Bunkyo antes de organizar o passeio e confira a programação que deseja acompanhar.',
+    ],
+    site: 'https://bunkyo.com.br/tanabata/',
+    tags: ['cultura japonesa', 'família', 'festival'],
+    fontes: [
+      { titulo: 'Bunkyo de Mogi das Cruzes - Tanabata Matsuri', url: 'https://bunkyo.com.br/tanabata/' },
+      { titulo: 'Bunkyo na Sympla - Tanabata Matsuri 2025', url: 'https://www.sympla.com.br/evento/tanabata-matsuri-2025/3017425' },
+    ],
+    atualizado: '2026-12-20',
+  },
 ];
 
 export const categoriaDicaPorSlug = (slug: string) => categoriasDicas.find((c) => c.slug === slug);
