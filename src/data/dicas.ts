@@ -432,6 +432,27 @@ export const dicas: Dica[] = [
     ],
     atualizado: '2026-12-20',
   },
+  {
+    slug: 'roteiro-um-dia-no-centro-historico',
+    nome: 'Roteiro: um dia no Centro Histórico',
+    categoria: 'roteiros',
+    bairro: 'Centro',
+    resumo: 'Sugestão de passeio pelo Centro de Mogi das Cruzes, reunindo Museu Mogiano, Mercado Municipal e Catedral de Sant\'Ana.',
+    texto: [
+      'Para dedicar um dia à história e ao cotidiano do Centro de Mogi das Cruzes, a sugestão é combinar três lugares que já têm dica no guia: Museu Mogiano, Mercado Municipal e Catedral de Sant\'Ana. A sequência abaixo é uma proposta de passeio por conta própria, que você pode adaptar conforme seu interesse por memória, gastronomia ou espaços religiosos.',
+      'Comece pelo Museu Mogiano, na Rua José Bonifácio, 516, junto ao Largo do Carmo. O acervo reúne peças relacionadas à história da população de Mogi e da região, oferecendo um ponto de partida para conhecer a cidade. A Prefeitura informa atendimento de terça a sexta-feira, das 9h às 17h, e aos sábados, das 9h às 13h. Por isso, reservar a manhã para essa etapa ajuda especialmente quem escolhe o sábado. Grupos devem agendar a visita.',
+      'Depois, inclua uma parada no Mercado Municipal, na Rua Coronel Souza Franco, 440. Fundado em 1858, o Mercadão combina comércio e convivência: há frutas e hortaliças produzidas na cidade, doces, castanhas e outros alimentos. A sugestão é percorrer os corredores e fazer uma pausa para um café ou pastel, aproveitando essa parte do passeio para observar o movimento e escolher produtos que despertem sua curiosidade.',
+      'Para completar o roteiro, passe pela Catedral de Sant\'Ana, na Praça Coronel Benedito de Almeida. A paróquia foi criada em 1611 e mantém missas durante a semana e aos fins de semana. Consulte a programação da Diocese e confirme com a secretaria a possibilidade de conhecer o interior no período escolhido. Ajustar essa última parada às celebrações permite organizar o passeio respeitando o uso religioso do espaço.',
+    ],
+    dicaDeVisita: 'Se escolher o sábado, visite o Museu Mogiano pela manhã: o atendimento informado pela Prefeitura termina às 13h.',
+    tags: ['história', 'gastronomia', 'cultura'],
+    fontes: [
+      { titulo: 'Prefeitura de Mogi das Cruzes - Museu Mogiano', url: 'https://www.mogidascruzes.sp.gov.br/ponto-turistico/cultural/museu-mogiano' },
+      { titulo: 'Prefeitura de Mogi das Cruzes - 165 anos de história e tradição do Mercado Municipal', url: 'https://www.mogidascruzes.sp.gov.br/pagina/secretaria-de-assistencia-social/noticia/mercado-municipal-de-mogi-das-cruzes-165-anos-de-historia-e-tradicao?imprimir=1' },
+      { titulo: 'Diocese de Mogi das Cruzes - Paróquia Sant’Ana, Catedral Diocesana', url: 'https://diocesedemogi.org.br/paroquias_pagina.php?id=15' },
+    ],
+    atualizado: '2026-12-20',
+  },
 ];
 
 export const categoriaDicaPorSlug = (slug: string) => categoriasDicas.find((c) => c.slug === slug);
