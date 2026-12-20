@@ -333,6 +333,29 @@ export const dicas: Dica[] = [
     ],
     atualizado: '2026-12-20',
   },
+  {
+    slug: 'museu-mogiano',
+    nome: 'Museu Mogiano — Casarão do Carmo',
+    categoria: 'cultura',
+    bairro: 'Centro',
+    endereco: 'Rua José Bonifácio, 516',
+    resumo: 'Museu no Casarão do Carmo, no Centro de Mogi das Cruzes, com objetos, mobiliário e registros da história local.',
+    texto: [
+      'O Museu Mogiano funciona no Casarão do Carmo, no Centro Histórico de Mogi das Cruzes, junto ao Largo do Carmo. Seu acervo reúne peças ligadas à população da cidade e da região, oferecendo uma maneira de conhecer o passado por meio dos objetos. É uma sugestão para quem gosta de história e quer observar como utensílios, móveis e outros registros ajudam a contar a vida de uma comunidade.',
+      'Criada em 1948 pela Lei Municipal nº 30, a instituição passou por diferentes endereços antes de chegar à sede atual. O acervo inclui utensílios domésticos e mobiliário dos séculos XVIII e XIX, relacionados aos costumes e modos de vida de outros tempos. O espaço também abriga a Bandeira da Câmara Municipal do século XVIII, a Bandeira Imperial, uma mostra de peças arqueológicas do município e a Sala Historiador Isaac Grinberg.',
+      'Além das coleções históricas, o museu recebe exposições itinerantes. A visita pode interessar tanto a moradores curiosos sobre a memória mogiana quanto a estudantes que estejam conhecendo a história local. A entrada é gratuita, e a Prefeitura orienta que visitas de grupos e turmas escolares sejam agendadas por e-mail. O Theatro Vasques fica próximo ao museu, outra referência cultural dessa parte do Centro.',
+    ],
+    entrada: 'Gratuita',
+    dicaDeVisita: 'Para visitas de grupos ou turmas escolares, agende pelo e-mail educativo.museus@mogidascruzes.sp.gov.br.',
+    telefone: '(11) 4725-3448',
+    site: 'https://www.mogidascruzes.sp.gov.br/unidade-e-equipamento/cultura-e-turismo/museu-mogiano',
+    tags: ['história', 'museu', 'patrimônio'],
+    fontes: [
+      { titulo: 'Prefeitura de Mogi das Cruzes - Museu Mogiano', url: 'https://www.mogidascruzes.sp.gov.br/unidade-e-equipamento/cultura-e-turismo/museu-mogiano' },
+      { titulo: 'Prefeitura de Mogi das Cruzes - Roteiros do Patrimônio, edição Museus', url: 'https://www.mogidascruzes.sp.gov.br/noticia/mogi-abre-inscricoes-para-passeio-noturno-guiado-pelo-roteiros-do-patrimonio-edicao-museus' },
+    ],
+    atualizado: '2026-12-20',
+  },
 ];
 
 export const categoriaDicaPorSlug = (slug: string) => categoriasDicas.find((c) => c.slug === slug);
