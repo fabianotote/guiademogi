@@ -280,6 +280,23 @@ export const dicas: Dica[] = [
     ],
     atualizado: '2026-12-20',
   },
+  {
+    slug: 'distrito-de-taiacupeba',
+    nome: 'Distrito de Taiaçupeba',
+    categoria: 'rural',
+    resumo: 'Distrito de Mogi das Cruzes que reúne áreas de preservação ambiental, igrejas históricas e o ponto de partida do Caminho do Sal.',
+    texto: [
+      'Taiaçupeba é um distrito de Mogi das Cruzes conhecido como Distrito Natureza: grande parte de seu território está em área de preservação ambiental. Para quem quer conhecer esse lado do município, o interesse do passeio está na combinação entre paisagens naturais e patrimônio cultural. O guia Visite Mogi relaciona entre seus atrativos o Parque das Neblinas, a Capela de São Sebastião e a represa do Rio Jundiaí, mostrando diferentes possibilidades para planejar uma visita à região.',
+      'Quem gosta de história também encontra motivos para conhecer Taiaçupeba. Segundo a Prefeitura, o distrito conserva construções que remontam ao século XIX. As igrejas de Santa Cruz e de São Sebastião receberam pinturas e trabalhos em madeira de José Benedito da Cruz, conhecido como JBC. Artista autodidata ligado à arte sacra popular, ele deixou obras em capelas rurais da região e do Vale do Paraíba. Esse patrimônio já foi tema de visitas guiadas do programa municipal Roteiro do Patrimônio.',
+      'O distrito também é ponto de partida do Caminho do Sal, rota de cicloturismo que o liga a Paranapiacaba. Assim, Taiaçupeba pode interessar tanto a quem aprecia patrimônio religioso quanto a quem procura referências para passeios de bicicleta e contato com a natureza. Para chegar à região, o Visite Mogi indica as rodovias Mogi-Bertioga e Mogi-Taiaçupeba como vias de acesso.',
+    ],
+    tags: ['natureza', 'história', 'cicloturismo'],
+    fontes: [
+      { titulo: 'Visite Mogi - Distrito de Taiaçupeba', url: 'https://visitemogi.com.br/places/pontos_de_interesse/taiacupeba/' },
+      { titulo: 'Prefeitura de Mogi das Cruzes - Visita histórica pelas igrejas de Taiaçupeba', url: 'https://www.mogidascruzes.sp.gov.br/noticia/roteiro-do-patrimonio-oferece-visita-historica-pelas-igrejas-de-taiacupeba-neste-fim-de-semana' },
+    ],
+    atualizado: '2026-12-20',
+  },
 ];
 
 export const categoriaDicaPorSlug = (slug: string) => categoriasDicas.find((c) => c.slug === slug);
