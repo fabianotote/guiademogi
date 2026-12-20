@@ -195,6 +195,27 @@ export const dicas: Dica[] = [
     ],
     atualizado: '2026-12-20',
   },
+  {
+    slug: 'festa-do-divino-espirito-santo',
+    nome: 'Festa do Divino Espírito Santo',
+    categoria: 'eventos',
+    resumo: 'Celebração tradicional de Mogi das Cruzes, com cortejos no Centro, manifestações populares e gastronomia na época de Pentecostes.',
+    texto: [
+      'A Festa do Divino Espírito Santo reúne devoção católica, cultura popular e trabalho voluntário em Mogi das Cruzes. Realizada na época de Pentecostes, tem uma história que atravessa gerações: segundo a organização, a primeira referência à celebração aparece em uma ata da Câmara Municipal de 1613. Para quem gosta de conhecer os costumes da cidade, acompanhar a festa é uma maneira de se aproximar dessa memória e das pessoas que a mantêm viva.',
+      'Entre suas tradições está o Império do Divino, uma estrutura montada diante da Catedral de Sant’Ana e aberta à visitação durante a festa. A Entrada dos Palmitos acontece na véspera de Pentecostes e reúne carros de boi, cavalos e grupos de cultura popular, como congadas, moçambiques e marujadas. Já a Alvorada leva cânticos e orações às ruas centrais. A celebração de Pentecostes inclui uma procissão e a missa que integra o encerramento dos festejos.',
+      'A quermesse acrescenta ao passeio comidas tradicionais e apresentações musicais, com vendas realizadas por entidades beneficiadas pela festa. Tortinho, afogado e doce de abóbora estão entre os sabores apresentados pela organização. É uma sugestão para quem se interessa por religiosidade, manifestações populares ou culinária mogiana, inclusive em um passeio em família. Antes de escolher o dia da visita, consulte a programação da edição desejada no site oficial e confira o local e o horário de cada atividade.',
+    ],
+    dicaDeVisita: 'Consulte a programação da edição desejada no site oficial para conferir o local e o horário de cada atividade.',
+    site: 'https://festadodivino.org.br/a-festa/',
+    tags: ['tradição', 'religiosidade', 'gastronomia', 'cultura popular'],
+    fontes: [
+      { titulo: 'Festa do Divino de Mogi das Cruzes - A Festa', url: 'https://festadodivino.org.br/a-festa/' },
+      { titulo: 'Festa do Divino de Mogi das Cruzes - Destaques', url: 'https://festadodivino.org.br/destaques/' },
+      { titulo: 'Festa do Divino de Mogi das Cruzes - Programação', url: 'https://festadodivino.org.br/programacao/' },
+      { titulo: 'Mogi Turismo - Festa do Divino Espírito Santo', url: 'https://turismo.mogidascruzes.sp.gov.br/destination-listing/festa-do-divino-espirito-santo/' },
+    ],
+    atualizado: '2026-12-20',
+  },
 ];
 
 export const categoriaDicaPorSlug = (slug: string) => categoriasDicas.find((c) => c.slug === slug);
