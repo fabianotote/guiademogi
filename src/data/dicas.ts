@@ -238,6 +238,26 @@ export const dicas: Dica[] = [
     ],
     atualizado: '2026-12-20',
   },
+  {
+    slug: 'parque-da-cidade',
+    nome: 'Parque da Cidade',
+    categoria: 'parques',
+    bairro: 'Parque Santana',
+    endereco: 'Rua Jardelina de Almeida Lopes, 451',
+    resumo: 'Parque no Parque Santana, em Mogi das Cruzes, com espaços para caminhada, brincadeiras e convivência entre diferentes gerações.',
+    texto: [
+      'O Parque da Cidade fica no Parque Santana, em Mogi das Cruzes, e reúne espaços de lazer e atividade física em uma área de 85 mil metros quadrados. O projeto é do arquiteto Ruy Ohtake e inclui um espelho de água cercado por palmeiras. É uma sugestão para quem quer passear em família e conhecer um espaço urbano pensado para aproximar pessoas de diferentes idades.',
+      'A praça de integração reúne playground e Academia da Terceira Idade, combinando brincadeiras e exercícios no mesmo conjunto. O parque também conta com pista de caminhada e teatro de arena. Assim, a visita pode ter o ritmo de uma caminhada ou de um passeio com as crianças, aproveitando os espaços de convivência conforme o interesse de cada pessoa.',
+      'Para quem procura exercícios de musculação, há a Academia do Jovem. Segundo a Prefeitura, seus equipamentos podem ser utilizados gratuitamente mediante cadastramento ou em aulas. Essa condição merece atenção ao planejar uma visita com esse objetivo: o uso da academia tem uma orientação específica, além do passeio pelos demais espaços do parque.',
+    ],
+    dicaDeVisita: 'Para utilizar a Academia do Jovem, observe a exigência de cadastramento ou participação em aulas informada pela Prefeitura.',
+    tags: ['família', 'caminhada', 'lazer'],
+    fontes: [
+      { titulo: 'Prefeitura de Mogi das Cruzes - Parque da Cidade e atividades para idosos', url: 'https://www.mogidascruzes.sp.gov.br/noticia/parque-da-cidade-reune-diversas-atividades-gratuitas-voltadas-aos-idosos' },
+      { titulo: 'Prefeitura de Mogi das Cruzes - Ampliação do funcionamento e melhorias no Parque da Cidade', url: 'https://www.mogidascruzes.sp.gov.br/pagina/secretaria-de-assistencia-social/noticia/parque-da-cidade-tera-horario-de-funcionamento-ampliado-a-partir-desta-segunda-feira-1201' },
+    ],
+    atualizado: '2026-12-20',
+  },
 ];
 
 export const categoriaDicaPorSlug = (slug: string) => categoriasDicas.find((c) => c.slug === slug);
