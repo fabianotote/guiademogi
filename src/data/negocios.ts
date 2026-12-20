@@ -6179,6 +6179,19 @@ export const negocios: Negocio[] = [
     descricao: 'Loja de calçados no Jardim Armênia.',
     tags: ['calçados'],
   },
+  {
+    slug: 'studio-veronica-fernandes',
+    nome: 'Studio Veronica Fernandes',
+    categoria: 'beleza',
+    bairro: 'Vila Oliveira',
+    endereco: 'R. João Cardoso Pereira, 215 - Vila Oliveira',
+    telefone: '(11) 99537-2960',
+    instagram: 'studioveronicafernandess',
+    mapa: 'https://www.google.com/maps/search/?api=1&query=Studio%20Veronica%20Fernandes&query_place_id=ChIJN2uVp9LZzZQRBkOT36E3mVQ',
+    horario: 'Seg a sáb 10h–20h; fecha dom',
+    descricao: 'Salão de beleza na Vila Oliveira.',
+    tags: ['salão de beleza', 'cabelo'],
+  },
 ];
 
 // Helpers
