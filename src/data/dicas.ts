@@ -356,6 +356,25 @@ export const dicas: Dica[] = [
     ],
     atualizado: '2026-12-20',
   },
+  {
+    slug: 'centro-historico-de-mogi',
+    nome: 'Centro Histórico e casarões tombados',
+    categoria: 'pontos-turisticos',
+    bairro: 'Centro',
+    resumo: 'Área central de Mogi das Cruzes com praças, edifícios históricos e o Casarão do Carmo, patrimônio tombado que abriga o Museu Mogiano.',
+    texto: [
+      'O Centro Histórico de Mogi das Cruzes reúne referências da formação da cidade que podem ser conhecidas em uma caminhada pelas ruas e praças. A Praça Coronel Benedito de Almeida, em frente à Catedral de Santana, abriga o marco zero e já foi escolhida pela Prefeitura como ponto de partida de passeios culturais. É uma sugestão para quem gosta de história e quer prestar atenção aos edifícios que fazem parte da paisagem cotidiana do Centro.',
+      'Entre os imóveis preservados está o Casarão do Carmo, construído no século XIX como residência da família Bourroul. A edificação de estilo colonial utiliza taipa de mão e taipa de pilão e é tombada pelo conselho municipal de patrimônio desde 2012. Sua conservação incluiu trabalhos para recuperar características do piso e das paredes, respeitando as técnicas e os materiais originais. Esses detalhes ajudam a olhar o casarão também como um registro das formas de construir de outros tempos.',
+      'O casarão abriga o Museu Mogiano, na Rua José Bonifácio, 516, junto ao Largo do Carmo e próximo ao Theatro Vasques. O museu reúne objetos relacionados à história da população local e da região. Para famílias e estudantes, a combinação entre observar os edifícios e conhecer um acervo pode render conversas sobre a memória da cidade. A Prefeitura também já realizou caminhadas guiadas pelo Centro Histórico; consulte novos anúncios se quiser acompanhar uma atividade com explicações sobre o patrimônio.',
+    ],
+    tags: ['história', 'arquitetura', 'patrimônio'],
+    fontes: [
+      { titulo: 'Prefeitura de Mogi das Cruzes - Roteiros do Patrimônio, edição Centro Histórico', url: 'https://www.mogidascruzes.sp.gov.br/noticia/roteiros-do-patrimonio-edicao-centro-historico-abre-inscricoes-para-passeio-noturno-na-segunda-16' },
+      { titulo: 'Prefeitura de Mogi das Cruzes - Reforma e conservação do Casarão do Carmo', url: 'https://www.mogidascruzes.sp.gov.br/noticia/casarao-do-carmo-e-reinaugurado-apos-obras-de-reforma-e-conservacao?imprimir=1' },
+      { titulo: 'Secretaria de Turismo e Viagens de São Paulo - Atrativos de Mogi das Cruzes', url: 'https://plataforma.turismo.sp.gov.br/publico/noticia.php?codigo=5143' },
+    ],
+    atualizado: '2026-12-20',
+  },
 ];
 
 export const categoriaDicaPorSlug = (slug: string) => categoriasDicas.find((c) => c.slug === slug);
