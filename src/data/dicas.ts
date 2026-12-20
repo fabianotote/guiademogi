@@ -474,6 +474,26 @@ export const dicas: Dica[] = [
     ],
     atualizado: '2026-12-20',
   },
+  {
+    slug: 'roteiro-natureza-na-serra-do-itapety',
+    nome: 'Roteiro: natureza na Serra do Itapety',
+    categoria: 'roteiros',
+    resumo: 'Sugestão de passeio pela Serra do Itapety, em Mogi das Cruzes, combinando visita monitorada ao Chiquinho Veríssimo e paisagens do Pico do Urubu.',
+    texto: [
+      'Para conhecer a natureza da Serra do Itapety, em Mogi das Cruzes, a sugestão é combinar dois lugares que já têm dica no guia: o Parque Natural Municipal Francisco Affonso de Mello, conhecido como Chiquinho Veríssimo, e o Pico do Urubu. A proposta reúne uma visita voltada ao conhecimento da Mata Atlântica e uma parada para observar a cidade do alto. Organize a sequência a partir do agendamento do parque e, se preferir, distribua as etapas por dias diferentes.',
+      'Comece o planejamento pelo Chiquinho Veríssimo. A Prefeitura informa que a visitação depende de agendamento por e-mail e que o parque recebe visitas monitoradas. Com Centro de Visitantes e trilhas interpretativas, o espaço permite conhecer uma área de vegetação e fauna nativas da Mata Atlântica. É uma sugestão para quem gosta de aprender sobre a natureza com acompanhamento. O acesso indicado pelo município é pela Via Benedito Ferreira Lopes, na Ponte Grande.',
+      'Para a outra etapa, inclua o Pico do Urubu, na Estrada da Cruz do Século. A cerca de 1.160 metros de altitude, o mirante oferece uma visão ampla de Mogi das Cruzes e também é frequentado por praticantes de parapente e asa-delta. Neste roteiro, a sugestão é reservar essa parada para contemplar a paisagem, completando a experiência de observar a mata com uma vista da cidade e das colinas da serra.',
+      'Ao organizar a ida ao pico, considere a restrição registrada pelo Hoje Diário em março de 2026: o deck estava isolado por tapumes para obras, enquanto o restante do local continuava recebendo público. Confirme as condições de acesso antes do passeio e respeite os isolamentos encontrados. Para o parque, tenha o agendamento confirmado antes de sair; essa etapa é o ponto de partida para definir a ordem e o ritmo das duas visitas.',
+    ],
+    dicaDeVisita: 'Agende primeiro a visita monitorada ao Chiquinho Veríssimo e organize a outra etapa a partir dessa confirmação.',
+    tags: ['natureza', 'mata atlântica', 'mirante'],
+    fontes: [
+      { titulo: 'Prefeitura de Mogi das Cruzes - Parque Natural Municipal Francisco Affonso de Mello', url: 'https://www.mogidascruzes.sp.gov.br/unidade-e-equipamento/agricultura-e-meio-ambiente/parque-natural-municipal-francisco-affonso-de-mello' },
+      { titulo: 'Prefeitura de Mogi das Cruzes - Mirante Pico do Urubu', url: 'https://www.mogidascruzes.sp.gov.br/unidade-e-equipamento/cultura-e-turismo/mirante-pico-do-urubu' },
+      { titulo: 'Hoje Diário - Bora Ali: conheça o Pico do Urubu', url: 'https://hojediario.com/2026/03/13/bora-ali-conheca-o-pico-do-urubu-que-se-destaca-como-destino-de-natureza-e-esporte-na-serra-do-itapety-em-mogi-das-cruzes-assista/' },
+    ],
+    atualizado: '2026-12-20',
+  },
 ];
 
 export const categoriaDicaPorSlug = (slug: string) => categoriasDicas.find((c) => c.slug === slug);
