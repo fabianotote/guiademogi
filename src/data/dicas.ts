@@ -174,6 +174,27 @@ export const dicas: Dica[] = [
     ],
     atualizado: '2026-12-20',
   },
+  {
+    slug: 'mercado-municipal-de-mogi-das-cruzes',
+    nome: 'Mercado Municipal de Mogi das Cruzes',
+    categoria: 'pontos-turisticos',
+    bairro: 'Centro',
+    endereco: 'Rua Coronel Souza Franco, 440',
+    resumo: 'Mercado tradicional no Centro de Mogi das Cruzes, com alimentos, lojas e opções para uma pausa entre as compras.',
+    texto: [
+      'O Mercado Municipal de Mogi das Cruzes, conhecido como Mercadão, fica na Rua Coronel Souza Franco, no Centro. Sua história começou em 1858, no Largo da Matriz, antes da mudança para o endereço onde funciona hoje. Para quem gosta de conhecer a cidade pelos seus espaços de comércio e convivência, a visita aproxima a história mogiana das compras do dia a dia.',
+      'Nos boxes, é possível encontrar frutas e hortaliças produzidas em Mogi, além de peixes, carnes, doces e castanhas. A variedade também inclui artigos de pesca e produtos para a casa. O passeio pode ser feito percorrendo os corredores, olhando as mercadorias e escolhendo o que levar. Entre uma compra e outra, há espaço para uma pausa para o café ou para comer um pastel, hábitos lembrados pela Prefeitura ao contar a trajetória do mercado.',
+      'É uma sugestão de passeio para quem se interessa por alimentos e pelo cotidiano do Centro, seja sozinho ou em companhia da família. As pastelarias, lanchonetes e docerias acrescentam opções à visita pelas lojas. Se a intenção for passar por lá em um feriado, confira antes os comunicados de funcionamento: o Mercado Municipal pode adotar expediente especial nessas datas, como já ocorreu no feriado de Sant’Ana.',
+    ],
+    dicaDeVisita: 'Antes de visitar em um feriado, confira os comunicados da Prefeitura sobre o funcionamento do Mercado Municipal.',
+    tags: ['gastronomia', 'história', 'compras'],
+    fontes: [
+      { titulo: 'Prefeitura de Mogi das Cruzes - 165 anos de história e tradição do Mercado Municipal', url: 'https://www.mogidascruzes.sp.gov.br/pagina/secretaria-de-assistencia-social/noticia/mercado-municipal-de-mogi-das-cruzes-165-anos-de-historia-e-tradicao?imprimir=1' },
+      { titulo: 'Prefeitura de Mogi das Cruzes - Mapa turístico Sinta-se Mogiano', url: 'https://dados.mogidascruzes.sp.gov.br/dataset/06b2bb48-d990-4dbf-9e60-0a68786b7c73/resource/0204029b-6fa7-4489-b3aa-dd9df3340c4d/download/mapa-sinta-se-mogiano.pdf' },
+      { titulo: 'Prefeitura de Mogi das Cruzes - Funcionamento do Mercado Municipal no feriado de Sant’Ana', url: 'https://www.mogidascruzes.sp.gov.br/noticia/mercado-municipal-de-mogi-das-cruzes-abrira-ate-as-14horas-neste-sabado-feriado-de-santana?imprimir=1' },
+    ],
+    atualizado: '2026-12-20',
+  },
 ];
 
 export const categoriaDicaPorSlug = (slug: string) => categoriasDicas.find((c) => c.slug === slug);
