@@ -453,6 +453,27 @@ export const dicas: Dica[] = [
     ],
     atualizado: '2026-12-20',
   },
+  {
+    slug: 'roteiro-mogi-com-criancas',
+    nome: 'Roteiro: Mogi com crianças',
+    categoria: 'roteiros',
+    resumo: 'Sugestão de passeio em família pelo Parque da Cidade e pelo Parque Leon Feffer, em Mogi das Cruzes, com brincadeiras e contato com a natureza.',
+    texto: [
+      'Para passear com crianças em Mogi das Cruzes, a sugestão é combinar o Parque da Cidade e o Parque Leon Feffer, dois lugares que já têm dicas no guia. O roteiro reúne espaços para brincar, caminhar e observar a paisagem. A ordem proposta pode ser adaptada ao ritmo da família: reserve tempo para cada parada e, se preferir, distribua as visitas por dois dias.',
+      'Comece pelo Parque da Cidade, no Parque Santana. A praça de integração reúne playground e Academia da Terceira Idade, aproximando os espaços de lazer de crianças e adultos. O parque também tem pista de caminhada e um espelho de água cercado por palmeiras. A ideia é alternar as brincadeiras com uma volta pelo espaço, deixando que a curiosidade dos pequenos ajude a definir o ritmo do passeio.',
+      'Na segunda etapa, siga para o Parque Leon Feffer, no distrito de Braz Cubas. Há playgrounds, lago, trilha para caminhada e quadras esportivas. Inaugurado em 2004, o parque fica na Área de Proteção Ambiental da Várzea do Rio Tietê e reúne vegetação junto ao rio. É uma oportunidade para combinar as brincadeiras com a observação das árvores e conversar com as crianças sobre a paisagem que acompanha o Tietê.',
+      'Ao escolher o dia, considere o funcionamento do Leon Feffer: a Prefeitura informa abertura de terça-feira a domingo, das 8h às 17h, com fechamento às segundas para manutenção e zeladoria. Se fizer as duas etapas no mesmo dia, organize a primeira visita e o deslocamento para chegar ao segundo parque antes do encerramento. A proposta é aproveitar os dois lugares sem transformar o passeio em uma corrida entre atrações.',
+    ],
+    dicaDeVisita: 'Escolha um dia entre terça e domingo para incluir o Leon Feffer, que fecha às segundas-feiras para manutenção.',
+    tags: ['família', 'crianças', 'parques', 'natureza'],
+    fontes: [
+      { titulo: 'Prefeitura de Mogi das Cruzes - Parque da Cidade e convivência entre gerações', url: 'https://www.mogidascruzes.sp.gov.br/noticia/parque-da-cidade-reune-diversas-atividades-gratuitas-voltadas-aos-idosos' },
+      { titulo: 'Prefeitura de Mogi das Cruzes - Melhorias e funcionamento do Parque da Cidade', url: 'https://www.mogidascruzes.sp.gov.br/pagina/secretaria-de-assistencia-social/noticia/parque-da-cidade-tera-horario-de-funcionamento-ampliado-a-partir-desta-segunda-feira-1201' },
+      { titulo: 'Visite Mogi - Parque Leon Feffer', url: 'https://visitemogi.com.br/places/ecologico/parque-leon-feffer/' },
+      { titulo: 'Prefeitura de Mogi das Cruzes - Funcionamento dos parques municipais', url: 'https://www.mogidascruzes.sp.gov.br/noticia/consulta-publica-ouvira-frequentadores-sobre-melhorias-para-o-parque-centenario-da-imigracao-japonesa?imprimir=1' },
+    ],
+    atualizado: '2026-12-20',
+  },
 ];
 
 export const categoriaDicaPorSlug = (slug: string) => categoriasDicas.find((c) => c.slug === slug);
