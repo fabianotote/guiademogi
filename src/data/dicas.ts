@@ -132,6 +132,27 @@ export const dicas: Dica[] = [
     ],
     atualizado: '2026-12-20',
   },
+  {
+    slug: 'catedral-de-santana',
+    nome: 'Catedral de Sant\'Ana',
+    categoria: 'religioso',
+    bairro: 'Centro',
+    endereco: 'Praça Coronel Benedito de Almeida, s/nº',
+    resumo: 'Catedral diocesana na Praça Coronel Benedito de Almeida, no Centro de Mogi das Cruzes, com arquitetura neoclássica e história ligada à formação da cidade.',
+    texto: [
+      'Na Praça Coronel Benedito de Almeida, no Centro de Mogi das Cruzes, a Catedral de Sant\'Ana reúne a vida religiosa da paróquia e parte da história da cidade. A paróquia foi criada em 1º de setembro de 1611. Já o título de catedral veio em 1962, quando a criação da Diocese de Mogi das Cruzes transformou a antiga igreja matriz em sua sede. É uma parada para quem se interessa pela memória mogiana e pelos espaços de devoção.',
+      'O templo atual segue o estilo neoclássico. No interior, a nave e a área onde fica o altar-mor têm formato de abóboda, com referências às basílicas romanas. Observar essas formas é uma maneira de conhecer a arquitetura religiosa presente no Centro. A inauguração da catedral aconteceu em 1968, ainda com obras por terminar, segundo o relato histórico publicado pela Diocese.',
+      'A igreja mantém celebrações ao longo da semana, incluindo sábados e domingos. Quem deseja participar de uma missa pode consultar a programação na página da paróquia mantida pela Diocese. Para organizar uma visita voltada à arquitetura, confirme com a secretaria quando é possível conhecer o interior e leve em conta as celebrações ao planejar sua ida.',
+    ],
+    telefone: '(11) 2312-6007',
+    site: 'https://diocesedemogi.org.br/paroquias_pagina.php?id=15',
+    tags: ['história', 'arquitetura', 'religião'],
+    fontes: [
+      { titulo: 'Diocese de Mogi das Cruzes - Paróquia Sant’Ana, Catedral Diocesana', url: 'https://diocesedemogi.org.br/paroquias_pagina.php?id=15' },
+      { titulo: 'Diocese de Mogi das Cruzes - A Catedral e a Arquitetura da Cidade', url: 'https://www.diocesedemogi.org.br/palavra_do_bispo_noticia.php?id=38' },
+    ],
+    atualizado: '2026-12-20',
+  },
 ];
 
 export const categoriaDicaPorSlug = (slug: string) => categoriasDicas.find((c) => c.slug === slug);
