@@ -5285,6 +5285,17 @@ export const negocios: Negocio[] = [
     descricao: 'Clínica veterinária no Conjunto Residencial do Bosque.',
     tags: ['veterinário'],
   },
+  {
+    slug: 'yu-izakaya',
+    nome: 'Yu Izakaya - Okinawan Food & Bar',
+    categoria: 'japonesa',
+    bairro: 'Centro',
+    endereco: 'R. Santana, 37 - Centro',
+    mapa: 'https://www.google.com/maps/search/?api=1&query=Yu%20Izakaya%20-%20Okinawan%20Food%20%26%20Bar&query_place_id=ChIJmZ6mXVLZzZQRrtgZ4oBo0MM',
+    horario: 'Seg 18h30–22h; ter a qui 11h30–15h e 18h30–22h; sex 11h30–15h e 18h30–22h30; sáb 12h–16h e 18h30–22h30; fecha dom',
+    descricao: 'Izakaya com comida okinawana no Centro.',
+    tags: ['izakaya', 'japonesa'],
+  },
 ];
 
 // Helpers
