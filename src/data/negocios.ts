@@ -5424,6 +5424,19 @@ export const negocios: Negocio[] = [
     descricao: 'Loja de móveis no Centro.',
     tags: ['móveis'],
   },
+  {
+    slug: 'mn-lamen',
+    nome: 'MN Lamen',
+    categoria: 'japonesa',
+    bairro: 'Centro',
+    endereco: 'R. Cel. Souza Franco, 813 - Centro',
+    telefone: '(11) 4726-2786',
+    site: 'http://www.mnlamen.com.br/',
+    mapa: 'https://www.google.com/maps/search/?api=1&query=MN%20Lamen&query_place_id=ChIJV-JIBT7YzZQRLAo9vgS7Be4',
+    horario: 'Sex 11h30–15h e 18h–21h10; dom 11h30–15h; demais dias fechado',
+    descricao: 'Restaurante japonês especializado em lámen no Centro.',
+    tags: ['lamen', 'japonesa'],
+  },
 ];
 
 // Helpers
