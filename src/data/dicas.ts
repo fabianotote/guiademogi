@@ -153,6 +153,27 @@ export const dicas: Dica[] = [
     ],
     atualizado: '2026-12-20',
   },
+  {
+    slug: 'theatro-vasques',
+    nome: 'Theatro Vasques',
+    categoria: 'cultura',
+    bairro: 'Centro',
+    endereco: 'Rua Doutor Corrêa, 515',
+    resumo: 'Teatro inaugurado em 1902, junto ao Largo do Carmo, no Centro Histórico de Mogi das Cruzes, com programação de música, teatro, dança e cinema.',
+    texto: [
+      'O Theatro Vasques fica junto ao Largo do Carmo, no Centro Histórico de Mogi das Cruzes. Inaugurado em 1902 para receber operetas e teatro de revista, o edifício aproxima o passeio cultural da história da cidade. O projeto original ficou a cargo do ator Roque de Castillhos, que também cuidou da organização interna dos espaços, incluindo os camarins. É uma opção para quem gosta de conhecer lugares ligados às artes e à memória mogiana.',
+      'A trajetória do prédio teve mudanças de uso e de nome. Fechado durante o Estado Novo, na década de 1930, ele reabriu em 1948 para receber a Câmara Municipal. Depois de uma reforma, foi reinaugurado em 1980 como Teatro Municipal Paschoal Carlos Magno. O nome Theatro Vasques voltou em 2002, e uma nova restauração foi concluída em 2009.',
+      'Hoje, a programação reúne música, teatro, dança e cinema, conforme informa a Secretaria Municipal de Cultura. Para conhecer o espaço como espectador, a sugestão é escolher uma apresentação e conferir previamente os detalhes de acesso divulgados para ela. Assim, você pode combinar o interesse pelo prédio histórico com uma atividade artística. Consulte a programação da Cultura para planejar sua ida e verificar qual espetáculo combina com o passeio que deseja fazer.',
+    ],
+    dicaDeVisita: 'Consulte a programação da Secretaria Municipal de Cultura e confirme os detalhes da apresentação escolhida antes de ir.',
+    site: 'https://site.mogidascruzes.sp.gov.br/unidade-e-equipamento/cultura-e-turismo/theatro-vasques',
+    tags: ['história', 'teatro', 'música', 'cultura'],
+    fontes: [
+      { titulo: 'Prefeitura de Mogi das Cruzes - Theatro Vasques', url: 'https://site.mogidascruzes.sp.gov.br/unidade-e-equipamento/cultura-e-turismo/theatro-vasques' },
+      { titulo: 'Prefeitura de Mogi das Cruzes - Ocupação do Theatro Vasques no segundo semestre de 2026', url: 'https://www.mogidascruzes.sp.gov.br/noticia/prefeitura-de-mogi-abre-inscricoes-para-ocupacao-do-theatro-vasques-durante-o-2-semestre-de-2026?imprimir=1' },
+    ],
+    atualizado: '2026-12-20',
+  },
 ];
 
 export const categoriaDicaPorSlug = (slug: string) => categoriasDicas.find((c) => c.slug === slug);
