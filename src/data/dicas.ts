@@ -297,6 +297,23 @@ export const dicas: Dica[] = [
     ],
     atualizado: '2026-12-20',
   },
+  {
+    slug: 'distrito-de-sabauna',
+    nome: 'Distrito de Sabaúna',
+    categoria: 'rural',
+    resumo: 'Distrito de Mogi das Cruzes, a cerca de 15 km do Centro, que reúne memória ferroviária, turismo rural e uma vila gastronômica.',
+    texto: [
+      'Sabaúna fica a cerca de 15 quilômetros do Centro de Mogi das Cruzes e reúne referências de turismo rural e patrimônio histórico. O guia Visite Mogi destaca as fazendas entre os atrativos da região. Para quem gosta de conhecer a cidade por suas antigas construções e histórias, o distrito também oferece um encontro com a memória da ferrovia e com a formação das comunidades que cresceram ao seu redor.',
+      'A estação é uma das referências desse passado. Seu primeiro prédio foi inaugurado em 1º de janeiro de 1893, e o conjunto preserva moradias ligadas aos antigos trabalhadores ferroviários, incluindo a residência do chefe da estação. O Museu Ferroviário, inaugurado em 2014, reúne bandeiras, placas e objetos utilizados nas locomotivas. É uma sugestão de visita para quem tem curiosidade sobre os trens e quer entender melhor a presença da Estrada de Ferro Central do Brasil na região.',
+      'Na região central do distrito, a Vila Gastronômica fica próxima à estação e à Paróquia Nossa Senhora do Carmo. Segundo a Prefeitura, o espaço reúne opções como pratos brasileiros, pizzas e pastéis. Essa proximidade permite pensar em um passeio que combine interesse pela história local e uma pausa para comer. A paróquia também integra o patrimônio de Sabaúna e tem sua trajetória ligada à presença dos Carmelitas na formação da localidade.',
+    ],
+    tags: ['história', 'ferrovia', 'gastronomia', 'turismo rural'],
+    fontes: [
+      { titulo: 'Visite Mogi - Distrito de Sabaúna', url: 'https://visitemogi.com.br/places/bairros_e_distritos/sabauna/' },
+      { titulo: 'Prefeitura de Mogi das Cruzes - Passeio em Sabaúna pelo programa Roteiros do Patrimônio', url: 'https://www.mogidascruzes.sp.gov.br/pagina/secretaria-de-habitacao-social-e-regularizacao-fundiaria/noticia/prefeitura-de-mogi-promove-passeio-guiado-em-sabauna-pelo-programa-roteiros-do-patrimonio?imprimir=1' },
+    ],
+    atualizado: '2026-12-20',
+  },
 ];
 
 export const categoriaDicaPorSlug = (slug: string) => categoriasDicas.find((c) => c.slug === slug);
