@@ -2,10 +2,12 @@
 import Base from '../layouts/Base.astro';
 import CardCategoria from '../components/CardCategoria.astro';
 import { negocios, categoriasComida, categoriasComercio } from '../data/negocios';
+import { dicas, categoriasDicas } from '../data/dicas';
 
 const total = (slug: string) => negocios.filter((n) => n.categoria === slug).length;
+const totalDicas = (slug: string) => dicas.filter((d) => d.categoria === slug).length;
 ---
-<Base title="Categorias" description="Todas as categorias do Guia de Mogi: onde comer, saúde, beleza, serviços e comércio em Mogi das Cruzes.">
+<Base title="Categorias" description="Todas as categorias do Guia de Mogi: onde comer, saúde, beleza, serviços, comércio e dicas de passeio em Mogi das Cruzes.">
   <div class="container pagina">
     <nav class="migalha"><a href="/">Início</a> › Categorias</nav>
     <h1>Categorias</h1>
@@ -20,5 +22,14 @@ const total = (slug: string) => negocios.filter((n) => n.categoria === slug).len
     <div class="grid-cat">
       {categoriasComercio.map((c) => <CardCategoria categoria={c} base="/guia/" total={total(c.slug)} />)}
     </div>
+
+    {dicas.length > 0 && (
+      <>
+        <h2>Dicas de Mogi</h2>
+        <div class="grid-cat">
+          {categoriasDicas.map((c) => <CardCategoria categoria={c} base="/dicas/" total={totalDicas(c.slug)} singular="dica" plural="dicas" />)}
+        </div>
+      </>
+    )}
   </div>
 </Base>

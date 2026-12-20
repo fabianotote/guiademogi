@@ -1,11 +1,11 @@
 ---
 import type { Categoria } from '../data/negocios';
-interface Props { categoria: Categoria; base: string; total: number }
-const { categoria: c, base, total } = Astro.props;
+interface Props { categoria: Categoria; base: string; total: number; singular?: string; plural?: string }
+const { categoria: c, base, total, singular = 'lugar', plural = 'lugares' } = Astro.props;
 ---
 <a class="cat" href={`${base}${c.slug}/`}>
   <span class="ico" aria-hidden="true">{c.icone}</span>
-  <span><strong>{c.nome}</strong><small>{total} {total === 1 ? 'lugar' : 'lugares'}</small></span>
+  <span><strong>{c.nome}</strong><small>{total} {total === 1 ? singular : plural}</small></span>
 </a>
 
 <style>
