@@ -69,6 +69,26 @@ export const dicas: Dica[] = [
     ],
     atualizado: '2026-12-19',
   },
+  {
+    slug: 'parque-natural-municipal-chiquinho-verissimo',
+    nome: 'Parque Natural Municipal Francisco Affonso de Mello — Chiquinho Veríssimo',
+    categoria: 'natureza',
+    bairro: 'Ponte Grande',
+    resumo: 'Área de Mata Atlântica na Serra do Itapeti, em Mogi das Cruzes, com trilhas interpretativas e visitas monitoradas mediante agendamento.',
+    texto: [
+      'Na Serra do Itapeti, em Mogi das Cruzes, o Parque Natural Municipal Francisco Affonso de Mello é conhecido como Chiquinho Veríssimo. Seus 352,3 hectares abrigam vegetação e animais da Mata Atlântica. O espaço tem Centro de Visitantes e trilhas interpretativas, reunindo conservação e atividades de educação ambiental. É uma opção para quem gosta de conhecer a natureza com acompanhamento e entender a importância da mata para a cidade.',
+      'A história do parque começou em 1970, quando ele foi criado para oferecer lazer à população. A abertura aos visitantes aconteceu em 1971. Segundo a Prefeitura, o movimento intenso dos anos seguintes ultrapassou a capacidade da estrutura e prejudicou o ambiente, levando à adoção de visitas monitoradas. Essa mudança ajuda a explicar por que o passeio hoje depende de organização prévia e de limites de público.',
+      'As visitas são feitas em grupos, acompanhados pela equipe de Educação Ambiental, e incluem uma palestra. O percurso pelas trilhas depende das características de cada grupo. Para planejar a ida, consulte a Prefeitura e faça o agendamento antes de se deslocar. O acesso informado pelo município é pela Via Benedito Ferreira Lopes, na Ponte Grande; combine os detalhes da visita ao organizar o grupo.',
+    ],
+    dicaDeVisita: 'Agende a visita previamente com a Prefeitura e confirme o percurso adequado ao seu grupo.',
+    site: 'https://www.mogidascruzes.sp.gov.br/unidade-e-equipamento/agricultura-e-meio-ambiente/parque-natural-municipal-francisco-affonso-de-mello',
+    tags: ['natureza', 'mata atlântica', 'educação ambiental'],
+    fontes: [
+      { titulo: 'Prefeitura de Mogi das Cruzes - Parque Natural Municipal Francisco Affonso de Mello', url: 'https://www.mogidascruzes.sp.gov.br/unidade-e-equipamento/agricultura-e-meio-ambiente/parque-natural-municipal-francisco-affonso-de-mello' },
+      { titulo: 'Prefeitura de Mogi das Cruzes - Secretaria de Meio Ambiente promove visitas monitoradas ao Parque Municipal', url: 'https://www.mogidascruzes.sp.gov.br/pagina/conselho-da-cidade/noticia/secretaria-de-meio-ambiente-promove-visitas-monitoradas-ao-parque-municipal' },
+    ],
+    atualizado: '2026-12-20',
+  },
 ];
 
 export const categoriaDicaPorSlug = (slug: string) => categoriasDicas.find((c) => c.slug === slug);
