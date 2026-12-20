@@ -113,6 +113,25 @@ export const dicas: Dica[] = [
     ],
     atualizado: '2026-12-20',
   },
+  {
+    slug: 'parque-leon-feffer',
+    nome: 'Parque Leon Feffer',
+    categoria: 'parques',
+    resumo: 'Parque com lago, trilha de caminhada e espaços esportivos no distrito de Braz Cubas, em Mogi das Cruzes.',
+    texto: [
+      'No distrito de Braz Cubas, em Mogi das Cruzes, o Parque Leon Feffer reúne natureza e espaços para brincar e praticar esportes. Inaugurado em 2004, ocupa cerca de 26 hectares na Área de Proteção Ambiental da Várzea do Rio Tietê. A recuperação da área incluiu o plantio de seis mil mudas, fazendo da vegetação uma parte importante da história do lugar.',
+      'O passeio pode combinar uma caminhada pela trilha com a observação do lago e da mata que acompanha o Tietê. Para as famílias, há playgrounds; quem procura atividade física encontra quadras, campos de futebol e pista de skate. Essa variedade permite escolher entre uma visita voltada ao esporte e um tempo dedicado a observar a paisagem. O parque também tem quiosques.',
+      'Ao organizar a visita, leve em conta os dias de abertura: segundo a Prefeitura, o Leon Feffer funciona de terça-feira a domingo, das 8h às 17h. As segundas-feiras são reservadas aos serviços de manutenção e zeladoria, por isso vale programar o passeio para outro dia da semana.',
+    ],
+    horario: 'De terça a domingo, das 8h às 17h; fechado às segundas-feiras para manutenção',
+    dicaDeVisita: 'Programe a visita entre terça e domingo, pois o parque fecha às segundas-feiras para manutenção.',
+    tags: ['caminhada', 'lago', 'esporte', 'família'],
+    fontes: [
+      { titulo: 'Visite Mogi - Parque Leon Feffer', url: 'https://visitemogi.com.br/places/ecologico/parque-leon-feffer/' },
+      { titulo: 'Prefeitura de Mogi das Cruzes - Consulta pública e funcionamento dos parques municipais', url: 'https://www.mogidascruzes.sp.gov.br/noticia/consulta-publica-ouvira-frequentadores-sobre-melhorias-para-o-parque-centenario-da-imigracao-japonesa?imprimir=1' },
+    ],
+    atualizado: '2026-12-20',
+  },
 ];
 
 export const categoriaDicaPorSlug = (slug: string) => categoriasDicas.find((c) => c.slug === slug);
