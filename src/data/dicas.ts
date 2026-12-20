@@ -314,6 +314,25 @@ export const dicas: Dica[] = [
     ],
     atualizado: '2026-12-20',
   },
+  {
+    slug: 'distrito-de-biritiba-ussu',
+    nome: 'Distrito de Biritiba Ussu',
+    categoria: 'rural',
+    resumo: 'Distrito de Mogi das Cruzes na divisa com Bertioga, com paisagem rural e tradições religiosas ao longo da Mogi-Bertioga.',
+    texto: [
+      'Biritiba Ussu é um distrito de Mogi das Cruzes criado em 1981, na divisa com Bertioga. A Rodovia Mogi-Bertioga atravessa a região e é a via de acesso indicada pelo guia Visite Mogi. Com uma extensa área rural e parte da Serra do Mar em seu extremo sul, o distrito é uma sugestão para quem quer conhecer a paisagem e as tradições das comunidades fora do Centro mogiano.',
+      'As igrejas fazem parte dessa identidade. Segundo o Visite Mogi, muitas foram erguidas em agradecimento por graças recebidas e tiveram sua conservação transmitida entre gerações das famílias. Uma referência religiosa para conhecer é a Paróquia Santa Cruz, instalada em setembro de 2015. A Diocese informa que sua matriz fica na Rua Maestro João Manoel do Nascimento, sem número, em Biritiba Ussu. Para quem se interessa pela religiosidade local, ela pode ser um ponto de partida para a visita.',
+      'Também é possível organizar a chegada de transporte coletivo: a linha municipal E393 liga o Terminal Estudantes a Biritiba Ussu, via Boa Vista, com atendimento em dias úteis, sábados, domingos e feriados. Consulte a tabela oficial ao planejar a ida e a volta, observando as diferentes indicações de atendimento. Assim, o passeio pode começar pela região atendida pelo ônibus e pela referência da matriz, conforme seu interesse pela vida e pela história do distrito.',
+    ],
+    dicaDeVisita: 'Para ir de ônibus, consulte os horários e as indicações de atendimento da linha E393 no portal municipal de Mobilidade Urbana.',
+    tags: ['turismo rural', 'história', 'igrejas'],
+    fontes: [
+      { titulo: 'Visite Mogi - Distrito de Biritiba Ussu', url: 'https://visitemogi.com.br/places/pontos_de_interesse/13381/' },
+      { titulo: 'Diocese de Mogi das Cruzes - Paróquia Santa Cruz de Biritiba Ussu', url: 'https://www.diocesedemogi.org.br/paroquias_pagina.php?id=76' },
+      { titulo: 'Mobilidade Urbana de Mogi das Cruzes - Linha E393', url: 'https://mobilidadeservicos.mogidascruzes.sp.gov.br/site/transportes/linha_detalhada/E393' },
+    ],
+    atualizado: '2026-12-20',
+  },
 ];
 
 export const categoriaDicaPorSlug = (slug: string) => categoriasDicas.find((c) => c.slug === slug);
