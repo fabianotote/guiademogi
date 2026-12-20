@@ -393,6 +393,25 @@ export const dicas: Dica[] = [
     ],
     atualizado: '2026-12-20',
   },
+  {
+    slug: 'sitio-nakahara',
+    nome: 'Sítio Nakahara',
+    categoria: 'rural',
+    resumo: 'Propriedade rural na Estrada Fujitaro Nagao, em Mogi das Cruzes, com pomar, estufas de orquídeas e visitação agendada.',
+    texto: [
+      'O Sítio Nakahara, na Estrada Fujitaro Nagao, em Mogi das Cruzes, recebe visitantes interessados em conhecer a produção rural. O passeio permite observar estufas de orquídeas, as etapas do cultivo de tomates e as frutas do pomar. É uma sugestão para quem tem curiosidade sobre o caminho dos alimentos antes de chegarem à mesa e para famílias que querem incluir esse contato com o campo em um passeio pela cidade.',
+      'Entre as frutas cultivadas estão caquis, lichias, ameixas, atemoias e mexericas. As orquídeas acrescentam outro assunto à visita: além da fruticultura, o sítio permite conhecer o cultivo de flores. O guia Visite Mogi também relaciona tanques de criação de carpas, pesca esportiva, passeio de carreta pelo pomar e venda de produtos entre os atrativos da propriedade.',
+      'A visita precisa ser agendada, conforme informa o Sindicato Rural de Mogi das Cruzes. Ao organizar o passeio, vale perguntar quais atividades estarão disponíveis e quais frutas poderão ser encontradas na data escolhida. Assim, quem vai pela primeira vez pode planejar a experiência de acordo com seu interesse, seja observar as plantações, conhecer as orquídeas ou passear pelo pomar.',
+    ],
+    dicaDeVisita: 'Agende a visita previamente e confirme as atividades disponíveis para a data escolhida.',
+    telefone: '(11) 99476-3307',
+    tags: ['pomar', 'orquídeas', 'turismo rural'],
+    fontes: [
+      { titulo: 'Visite Mogi - Sítio Nakahara', url: 'https://visitemogi.com.br/places/rural/sitio-nakahara/' },
+      { titulo: 'Sindicato Rural de Mogi das Cruzes - Turismo Rural', url: 'https://sindicatoruralmc.com.br/turismo-rural' },
+    ],
+    atualizado: '2026-12-20',
+  },
 ];
 
 export const categoriaDicaPorSlug = (slug: string) => categoriasDicas.find((c) => c.slug === slug);
