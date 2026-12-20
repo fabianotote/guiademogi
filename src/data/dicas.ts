@@ -375,6 +375,24 @@ export const dicas: Dica[] = [
     ],
     atualizado: '2026-12-20',
   },
+  {
+    slug: 'estacao-ferroviaria-de-mogi-das-cruzes',
+    nome: 'Estação ferroviária de Mogi das Cruzes',
+    categoria: 'pontos-turisticos',
+    bairro: 'Centro',
+    resumo: 'Estação da Linha 11-Coral na Praça Sacadura Cabral, no Centro de Mogi das Cruzes, com história iniciada em 1875.',
+    texto: [
+      'A Estação de Mogi das Cruzes fica na Praça Sacadura Cabral, no Centro, e integra a Linha 11-Coral. Além de servir aos deslocamentos pela cidade e pela região, ela pode ser um ponto de partida para quem chega de trem para conhecer Mogi. A Prefeitura destaca o acesso ao Terminal Central, uma referência útil para organizar a continuação do passeio de transporte público.',
+      'Sua história começou em 6 de novembro de 1875, com a inauguração pela Estrada de Ferro do Norte. O crescimento da cidade levou à construção de outro prédio, aberto em setembro de 1929 pela Estrada de Ferro Central do Brasil. A estação passou por nova ampliação na década de 1950, com reinauguração em março de 1958. Já a construção atual é de agosto de 1984, realizada pela Rede Ferroviária Federal.',
+      'Para quem gosta de trens e história urbana, a sugestão é observar a estação tendo em mente essas diferentes etapas. A data de origem da ferrovia e a idade do edifício que se vê hoje pertencem a momentos distintos. Conhecer essa sequência ajuda a perceber como o transporte acompanhou as mudanças de Mogi, acrescentando contexto a uma chegada ou partida pelo Centro.',
+    ],
+    tags: ['história', 'ferrovia'],
+    fontes: [
+      { titulo: 'Visite Mogi - Estação Mogi das Cruzes CPTM', url: 'https://visitemogi.com.br/places/ferroviario/estacao-mogi-das-cruzes-cptm/' },
+      { titulo: 'Prefeitura de Mogi das Cruzes - Como chegar', url: 'https://www.mogidascruzes.sp.gov.br/mogi-das-cruzes/como-chegar' },
+    ],
+    atualizado: '2026-12-20',
+  },
 ];
 
 export const categoriaDicaPorSlug = (slug: string) => categoriasDicas.find((c) => c.slug === slug);
