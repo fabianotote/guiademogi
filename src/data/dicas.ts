@@ -89,6 +89,30 @@ export const dicas: Dica[] = [
     ],
     atualizado: '2026-12-20',
   },
+  {
+    slug: 'casarao-do-cha',
+    nome: 'Casarão do Chá',
+    categoria: 'pontos-turisticos',
+    bairro: 'Cocuera',
+    resumo: 'Antiga fábrica de chá transformada em centro cultural no bairro Cocuera, em Mogi das Cruzes, com arquitetura ligada à imigração japonesa.',
+    texto: [
+      'No bairro Cocuera, em Mogi das Cruzes, o Casarão do Chá aproxima o visitante da história da imigração japonesa e da produção agrícola da região. Construído em 1942 pelo arquiteto e carpinteiro Kazuo Hanaoka, o prédio foi usado para processar e embalar folhas de chá até 1968. Hoje, funciona como centro cultural mantido pela Associação Casarão do Chá, com visitação e atividades artísticas.',
+      'A própria construção merece atenção durante o passeio. Hanaoka combinou técnicas tradicionais japonesas com materiais disponíveis na região: a estrutura de madeira utiliza encaixes, enquanto as paredes foram feitas com bambu e barro. Para quem gosta de história e arquitetura, observar esses detalhes é uma forma de conhecer a relação entre o trabalho dos imigrantes e o lugar onde se estabeleceram.',
+      'A visita também pode interessar às famílias: a associação informa que oferece brinquedos tradicionais, como peteca, piões e dominó, para uso do público. O espaço recebe exposições e mantém uma oficina com cursos periódicos de cerâmica; consulte a programação para saber quais atividades coincidem com sua ida. A visitação pública é gratuita aos domingos, das 9h às 17h. Em outros dias, é preciso agendar, e as visitas monitoradas para grupos turísticos têm cobrança. O acesso passa pela Estrada Fujitaro Nagao e pela Estrada do Chá, que tem trecho de terra.',
+    ],
+    horario: 'Domingos, das 9h às 17h; outros dias mediante agendamento',
+    entrada: 'Gratuita na visitação pública aos domingos; visitas monitoradas para grupos turísticos são cobradas',
+    dicaDeVisita: 'Se for de carro por aplicativo, combine antes o horário e o ponto de retorno, pois o site oficial informa ausência de sinal de celular próximo ao Casarão.',
+    telefone: '(11) 4792-2164',
+    site: 'https://casaraodocha.org.br/wp/?page_id=20',
+    tags: ['história', 'arquitetura', 'cultura japonesa', 'família'],
+    fontes: [
+      { titulo: 'Associação Casarão do Chá - História', url: 'https://casaraodocha.org.br/wp/?page_id=14' },
+      { titulo: 'Associação Casarão do Chá - Serviços', url: 'https://casaraodocha.org.br/wp/?page_id=20' },
+      { titulo: 'Associação Casarão do Chá - Como chegar', url: 'https://casaraodocha.org.br/wp/?page_id=24' },
+    ],
+    atualizado: '2026-12-20',
+  },
 ];
 
 export const categoriaDicaPorSlug = (slug: string) => categoriasDicas.find((c) => c.slug === slug);
