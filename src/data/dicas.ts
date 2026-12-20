@@ -258,6 +258,28 @@ export const dicas: Dica[] = [
     ],
     atualizado: '2026-12-20',
   },
+  {
+    slug: 'parque-das-neblinas',
+    nome: 'Parque das Neblinas',
+    categoria: 'natureza',
+    endereco: 'Rodovia Prefeito Francisco Ribeiro Nogueira, km 85, s/nº',
+    resumo: 'Reserva de Mata Atlântica entre Mogi das Cruzes e Bertioga, com acesso por Taiaçupeba e atividades de contato com a natureza.',
+    texto: [
+      'O Parque das Neblinas é uma reserva ambiental de Mata Atlântica localizada entre Mogi das Cruzes e Bertioga, no alto da Serra do Mar. Gerido pelo Instituto Ecofuturo e mantido pela Suzano, tem a conservação da biodiversidade como parte central de sua proposta. O acesso acontece pelo distrito de Taiaçupeba, em Mogi, e o passeio é uma sugestão para quem gosta de caminhar na floresta e conhecer ambientes naturais da região.',
+      'As trilhas estão entre as possibilidades de visita, com opções autoguiadas e acompanhadas por monitores. O rio Itatinga atravessa a reserva e integra a paisagem do passeio. Para famílias e pessoas interessadas em natureza, a escolha do percurso pode partir do tempo disponível e do tipo de experiência desejada. Quem prefere caminhar com acompanhamento pode consultar as opções de trilhas monitoradas antes de organizar a saída.',
+      'O site oficial também apresenta atividades de cicloturismo e camping, ampliando as possibilidades para quem quer pedalar ou passar a noite na reserva. Planeje a visita com antecedência e consulte a disponibilidade da atividade escolhida na página de ingressos. Assim, você consegue organizar o passeio conforme seu interesse, seja uma caminhada, uma experiência de bicicleta ou uma estadia no camping.',
+    ],
+    horario: 'Terça a domingo, das 8h30 às 17h',
+    dicaDeVisita: 'Consulte antecipadamente a disponibilidade da atividade desejada na página oficial de ingressos.',
+    site: 'https://www.parquedasneblinas.org.br/',
+    tags: ['mata atlântica', 'trilhas', 'cicloturismo', 'camping'],
+    fontes: [
+      { titulo: 'Parque das Neblinas - Site oficial', url: 'https://www.parquedasneblinas.org.br/' },
+      { titulo: 'Parque das Neblinas - Ingressos e atividades', url: 'https://www.parquedasneblinas.org.br/ingressos' },
+      { titulo: 'Guarulhos Hoje - Parque das Neblinas é opção para se conectar a natureza', url: 'https://www.guarulhoshoje.com.br/2023/07/04/parque-das-neblinas-e-opcao-para-se-conectar-a-natureza/' },
+    ],
+    atualizado: '2026-12-20',
+  },
 ];
 
 export const categoriaDicaPorSlug = (slug: string) => categoriasDicas.find((c) => c.slug === slug);
