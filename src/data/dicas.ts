@@ -216,6 +216,28 @@ export const dicas: Dica[] = [
     ],
     atualizado: '2026-12-20',
   },
+  {
+    slug: 'akimatsuri-festival-de-outono',
+    nome: 'Akimatsuri — Festival de Outono',
+    categoria: 'eventos',
+    endereco: 'Avenida Japão, 5919',
+    resumo: 'Festival de cultura japonesa realizado tradicionalmente em abril no Centro Esportivo do Bunkyo, em Mogi das Cruzes.',
+    texto: [
+      'O Akimatsuri é o Festival de Outono de Mogi das Cruzes, realizado pelo Bunkyo desde 1986 e tradicionalmente celebrado em abril. O encontro acontece no Centro Esportivo da associação, na Avenida Japão, e reúne manifestações culturais, gastronomia e produção agrícola da região. Mantido com a participação de voluntários, é uma sugestão de passeio para famílias e para quem quer conhecer costumes ligados à comunidade japonesa da cidade.',
+      'A visita combina diferentes interesses. A programação cultural inclui música, dança e apresentações de taikô, os tambores japoneses, enquanto a praça de alimentação oferece pratos como yakisoba e tempurá. No Pavilhão Agrícola, a produção rural ganha espaço em exposições de flores e alimentos. Na edição de 2026, a Vila Cultural também recebeu atividades de origami, cerimônia do chá, mangá e aquarela, aproximando o público de diferentes formas de expressão japonesa.',
+      'Entre as tradições está o Tooro Nagashi, uma homenagem aos antepassados feita com barquinhos iluminados no lago. Para organizar o passeio, consulte a programação da edição desejada e escolha as atividades que mais combinam com você. A edição de 2026 já foi encerrada; suas datas e condições de acesso não devem ser usadas para planejar a próxima visita. Confira no site oficial o novo calendário, os ingressos e os horários antes de sair de casa.',
+    ],
+    dicaDeVisita: 'Confira no site oficial a programação e as condições de acesso da edição desejada antes de planejar a visita.',
+    site: 'https://akimatsuri.com.br/o-akimatsuri/',
+    tags: ['cultura japonesa', 'gastronomia', 'tradição', 'família'],
+    fontes: [
+      { titulo: 'Akimatsuri - O Festival de Outono', url: 'https://akimatsuri.com.br/o-akimatsuri/' },
+      { titulo: 'Akimatsuri - Cultura japonesa em dois fins de semana em 2026', url: 'https://akimatsuri.com.br/akimatsuri-2026-celebra-cultura-japonesa-em-dois-fins-de-semana-em-mogi-das-cruzes/' },
+      { titulo: 'Akimatsuri - Balanço da edição de 2026', url: 'https://akimatsuri.com.br/akimatsuri-bate-recorde-e-reune-161-mil-pessoas-em-mogi-das-cruzes/' },
+      { titulo: 'Akimatsuri - Como chegar', url: 'https://akimatsuri.com.br/como-chegar/' },
+    ],
+    atualizado: '2026-12-20',
+  },
 ];
 
 export const categoriaDicaPorSlug = (slug: string) => categoriasDicas.find((c) => c.slug === slug);
