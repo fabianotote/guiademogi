@@ -1,0 +1,28 @@
+---
+import type { Dica } from '../data/dicas';
+import { categoriaDicaPorSlug } from '../data/dicas';
+
+interface Props { dica: Dica }
+const { dica: d } = Astro.props;
+const cat = categoriaDicaPorSlug(d.categoria);
+const textoBusca = [d.nome, d.bairro, cat?.nome, d.resumo, ...(d.tags ?? [])].join(' ').toLowerCase();
+---
+<a class="card" href={`/dica/${d.slug}/`} data-busca={textoBusca} data-slug={d.slug}>
+  <span class="chip">{cat?.icone} {cat?.nome}</span>
+  <h3>{d.nome}</h3>
+  <p class="desc">{d.resumo}</p>
+  <p class="meta">{d.bairro && <>📍 {d.bairro}</>}{d.entrada && <> · 🎟️ {d.entrada}</>}</p>
+</a>
+
+<style>
+  .card {
+    display: flex; flex-direction: column; gap: .4rem; padding: 1.1rem 1.2rem;
+    background: var(--branco); border: 1px solid var(--borda); border-radius: var(--raio);
+    text-decoration: none; color: inherit; transition: transform .15s, box-shadow .15s;
+  }
+  .card:hover { transform: translateY(-2px); box-shadow: var(--sombra); }
+  .chip { align-self: flex-start; }
+  h3 { margin: .25rem 0 0; font-size: 1.1rem; }
+  .desc { margin: 0; color: var(--suave); font-size: .95rem; }
+  .meta { margin: auto 0 0; font-size: .9rem; padding-top: .4rem; }
+</style>

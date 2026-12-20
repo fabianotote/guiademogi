@@ -1,10 +1,12 @@
 ---
 import Icone from './Icone.astro';
+import { dicas } from '../data/dicas';
 
 const path = Astro.url.pathname;
 const links = [
   { href: '/onde-comer/', label: 'Onde comer' },
   { href: '/guia/', label: 'Guia comercial' },
+  ...(dicas.length > 0 ? [{ href: '/dicas/', label: 'Dicas de Mogi' }] : []),
   { href: '/ofertas/', label: 'Ofertas' },
 ];
 // Barra fixa de atalhos (só no celular)
@@ -35,6 +37,7 @@ const ativa = (href: string) => (href === '/' ? path === '/' : path.startsWith(h
     <div class="container">
       <a href="/onde-comer/">Onde comer</a>
       <a href="/guia/">Guia comercial</a>
+      {dicas.length > 0 && <a href="/dicas/">Dicas de Mogi</a>}
       <a href="/ofertas/">Ofertas</a>
       <a href="/categorias/">Todas as categorias</a>
       <a href="/cadastro/">Cadastre sua empresa grátis</a>

@@ -1,0 +1,35 @@
+---
+import Base from '../../layouts/Base.astro';
+import CardDica from '../../components/CardDica.astro';
+import CardCategoria from '../../components/CardCategoria.astro';
+import Busca from '../../components/Busca.astro';
+import { dicas, categoriasDicas, ordenarDicas } from '../../data/dicas';
+
+const lista = ordenarDicas(dicas);
+const total = (slug: string) => dicas.filter((d) => d.categoria === slug).length;
+const comDicas = categoriasDicas.filter((c) => total(c.slug) > 0);
+---
+<Base title="Dicas de Mogi" description="O que fazer em Mogi das Cruzes: parques, pontos turísticos, trilhas na Serra do Itapety, museus, turismo rural e passeios.">
+  <div class="container pagina">
+    <nav class="migalha"><a href="/">Início</a> › Dicas de Mogi</nav>
+    <h1>Dicas de Mogi: o que fazer em Mogi das Cruzes</h1>
+    <p class="sub">Parques, pontos turísticos, trilhas, museus e passeios da cidade, com horário, entrada e como chegar.</p>
+
+    {lista.length > 0 ? (
+      <>
+        <h2>Categorias</h2>
+        <div class="grid-cat">
+          {comDicas.map((c) => <CardCategoria categoria={c} base="/dicas/" total={total(c.slug)} />)}
+        </div>
+
+        <h2>Todas as dicas ({lista.length})</h2>
+        <div><Busca /></div>
+        <div class="grid" style="margin-top:1rem">
+          {lista.map((d) => <CardDica dica={d} />)}
+        </div>
+      </>
+    ) : (
+      <p style="margin-top:2rem">As primeiras dicas chegam em breve.</p>
+    )}
+  </div>
+</Base>

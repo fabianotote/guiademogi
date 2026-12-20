@@ -1,0 +1,41 @@
+---
+import Base from '../../layouts/Base.astro';
+import CardDica from '../../components/CardDica.astro';
+import { dicas, categoriasDicas, ordenarDicas, type CategoriaDica } from '../../data/dicas';
+
+export function getStaticPaths() {
+  return categoriasDicas.map((categoria) => ({ params: { categoria: categoria.slug }, props: { categoria } }));
+}
+
+const { categoria } = Astro.props as { categoria: CategoriaDica };
+const lista = ordenarDicas(dicas.filter((d) => d.categoria === categoria.slug));
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: `${categoria.nome} em Mogi das Cruzes`,
+  description: categoria.descricao,
+  url: new URL(`/dicas/${categoria.slug}/`, Astro.site).toString(),
+  numberOfItems: lista.length,
+  itemListElement: lista.map((d, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: d.nome,
+    url: new URL(`/dica/${d.slug}/`, Astro.site).toString(),
+  })),
+};
+---
+<Base title={`${categoria.nome} em Mogi das Cruzes`} description={`${categoria.nome} em Mogi das Cruzes: ${categoria.descricao}`}>
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  <div class="container pagina">
+    <nav class="migalha"><a href="/">Início</a> › <a href="/dicas/">Dicas de Mogi</a> › {categoria.nome}</nav>
+    <h1>{categoria.icone} {categoria.nome} em Mogi das Cruzes</h1>
+    <p class="sub">{categoria.descricao}</p>
+
+    {lista.length > 0 ? (
+      <div class="grid" style="margin-top:1.5rem">{lista.map((d) => <CardDica dica={d} />)}</div>
+    ) : (
+      <p style="margin-top:2rem">Ainda não há dicas nesta categoria. <a href="/dicas/">Veja todas as dicas</a>.</p>
+    )}
+  </div>
+</Base>

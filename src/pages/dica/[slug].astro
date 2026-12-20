@@ -1,0 +1,122 @@
+---
+import Base from '../../layouts/Base.astro';
+import { dicas, categoriaDicaPorSlug, type Dica } from '../../data/dicas';
+
+export function getStaticPaths() {
+  return dicas.map((dica) => ({ params: { slug: dica.slug }, props: { dica } }));
+}
+
+const { dica: d } = Astro.props as { dica: Dica };
+const cat = categoriaDicaPorSlug(d.categoria);
+const pagina = new URL(`/dica/${d.slug}/`, Astro.site).toString();
+const mapa = d.mapa ?? (d.endereco ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${d.nome}, ${d.endereco}, Mogi das Cruzes - SP`)}` : undefined);
+const dataBR = (iso: string) => iso.split('-').reverse().join('/');
+const relacionadas = dicas.filter((x) => x.categoria === d.categoria && x.slug !== d.slug).slice(0, 4);
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': d.categoria === 'roteiros' ? 'Article' : 'TouristAttraction',
+  '@id': pagina,
+  name: d.nome,
+  description: d.resumo,
+  url: pagina,
+  ...(d.categoria !== 'roteiros' && {
+    hasMap: d.mapa,
+    telephone: d.telefone,
+    isAccessibleForFree: d.entrada ? /gr[aá]tis|gratuit/i.test(d.entrada) : undefined,
+    sameAs: [d.site, d.instagram && `https://instagram.com/${d.instagram}`].filter(Boolean),
+    address: d.endereco && {
+      '@type': 'PostalAddress',
+      streetAddress: d.endereco,
+      addressLocality: 'Mogi das Cruzes',
+      addressRegion: 'SP',
+      addressCountry: 'BR',
+    },
+  }),
+  dateModified: d.atualizado,
+};
+const breadcrumb = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Início', item: new URL('/', Astro.site).toString() },
+    { '@type': 'ListItem', position: 2, name: 'Dicas de Mogi', item: new URL('/dicas/', Astro.site).toString() },
+    { '@type': 'ListItem', position: 3, name: cat?.nome, item: new URL(`/dicas/${cat?.slug}/`, Astro.site).toString() },
+    { '@type': 'ListItem', position: 4, name: d.nome, item: pagina },
+  ],
+};
+const temFicha = d.endereco || d.horario || d.entrada || d.estacionamento || d.telefone;
+---
+<Base title={`${d.nome}${d.bairro ? ` - ${d.bairro}` : ''} | Dicas de Mogi`} description={`${d.resumo} Dicas de visita, horário e como chegar em Mogi das Cruzes.`}>
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  <script type="application/ld+json" set:html={JSON.stringify(breadcrumb)} />
+  <div class="container pagina">
+    <nav class="migalha">
+      <a href="/">Início</a> › <a href="/dicas/">Dicas de Mogi</a> ›
+      <a href={`/dicas/${cat?.slug}/`}>{cat?.nome}</a> › {d.nome}
+    </nav>
+
+    <div class:list={['ficha', { 'sem-lado': !temFicha }]}>
+      <article>
+        <span class="chip">{cat?.icone} {cat?.nome}</span>
+        <h1>{d.nome}</h1>
+        <p class="sub">{d.resumo}</p>
+        <div class="texto">{d.texto.map((p) => <p>{p}</p>)}</div>
+        {d.dicaDeVisita && <p class="dica">💡 <strong>Dica:</strong> {d.dicaDeVisita}</p>}
+        {d.tags && <p class="tags">{d.tags.map((t) => <span class="chip">{t}</span>)}</p>}
+      </article>
+
+      {temFicha && (
+        <aside>
+          <dl>
+            {d.endereco && <><dt>Endereço</dt><dd>{d.endereco}{d.bairro && <> — {d.bairro}</>}{mapa && <><br /><a href={mapa} target="_blank" rel="noopener">Ver no Google Maps →</a></>}</dd></>}
+            {d.horario && <><dt>Horário</dt><dd>{d.horario}</dd></>}
+            {d.entrada && <><dt>Entrada</dt><dd>{d.entrada}</dd></>}
+            {d.estacionamento && <><dt>Estacionamento</dt><dd>{d.estacionamento}</dd></>}
+            {d.telefone && <><dt>Telefone</dt><dd><a href={`tel:${d.telefone.replace(/\D/g, '')}`}>{d.telefone}</a></dd></>}
+          </dl>
+          <div class="botoes">
+            {d.site && <a class="btn secundario" href={d.site} target="_blank" rel="noopener">Site</a>}
+            {d.instagram && <a class="btn secundario" href={`https://instagram.com/${d.instagram}`} target="_blank" rel="noopener">Instagram</a>}
+            {d.mapa && <a class="btn secundario" href={d.mapa} target="_blank" rel="noopener">Google Maps</a>}
+          </div>
+          <p class="nota">Horários e valores podem mudar. Confirme antes de ir.</p>
+        </aside>
+      )}
+    </div>
+
+    <section class="fontes">
+      <h2>Fontes</h2>
+      <p>Informações pesquisadas em <time datetime={d.atualizado}>{dataBR(d.atualizado)}</time>:</p>
+      <ul>{d.fontes.map((f) => <li><a href={f.url} target="_blank" rel="noopener nofollow">{f.titulo}</a></li>)}</ul>
+    </section>
+
+    {relacionadas.length > 0 && (
+      <section class="relacionadas">
+        <h2>Mais em {cat?.nome}</h2>
+        <ul>{relacionadas.map((x) => <li><a href={`/dica/${x.slug}/`}>{x.nome}</a> — {x.resumo}</li>)}</ul>
+      </section>
+    )}
+
+    <p class="aviso">Viu algo desatualizado? <a href="/anuncie/">Fale com a gente</a>.</p>
+  </div>
+</Base>
+
+<style>
+  .ficha { display: grid; gap: 2rem; grid-template-columns: 1fr; margin-top: 1rem; }
+  @media (min-width: 820px) { .ficha { grid-template-columns: 1.6fr 1fr; } .ficha.sem-lado { grid-template-columns: 1fr; max-width: 760px; } }
+  h1 { margin-top: .75rem; }
+  .texto p { line-height: 1.7; }
+  .dica { background: #eef8f0; border: 1px solid #bfe3c8; border-radius: 10px; padding: .7rem .9rem; line-height: 1.55; }
+  .tags { display: flex; gap: .4rem; flex-wrap: wrap; }
+  aside { background: var(--branco); border: 1px solid var(--borda); border-radius: var(--raio); padding: 1.25rem 1.4rem; align-self: start; }
+  dl { margin: 0; display: grid; gap: .2rem; }
+  dt { font-size: .8rem; text-transform: uppercase; letter-spacing: .05em; color: var(--suave); margin-top: .6rem; }
+  dd { margin: 0; }
+  .botoes { display: flex; gap: .5rem; flex-wrap: wrap; margin-top: 1.25rem; }
+  .nota { font-size: .85rem; color: var(--suave); margin: 1rem 0 0; }
+  .fontes, .relacionadas { margin-top: 2.5rem; max-width: 760px; }
+  .fontes p, .fontes li { color: var(--suave); font-size: .95rem; }
+  .relacionadas li { margin: .3rem 0; }
+  .aviso { margin-top: 3rem; color: var(--suave); }
+</style>

@@ -1,4 +1,5 @@
 ---
+import { dicas } from '../data/dicas';
 const ano = new Date().getFullYear();
 ---
 <footer>
@@ -12,6 +13,7 @@ const ano = new Date().getFullYear();
       <ul>
         <li><a href="/onde-comer/">Onde comer</a></li>
         <li><a href="/guia/">Guia comercial</a></li>
+        {dicas.length > 0 && <li><a href="/dicas/">Dicas de Mogi</a></li>}
         <li><a href="/anuncie/">Anuncie seu negócio</a></li>
       </ul>
     </div>

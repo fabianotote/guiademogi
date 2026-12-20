@@ -1,4 +1,5 @@
 import type { APIRoute } from 'astro';
+import { dicas, categoriasDicas, ordenarDicas } from '../data/dicas';
 import { negocios, categoriasComida, categoriasComercio, ordenar, type Categoria } from '../data/negocios';
 
 // Gera /llms.txt: um resumo do guia em texto simples para assistentes de IA
@@ -34,6 +35,23 @@ export const GET: APIRoute = ({ site }) => {
 
   secao('Onde comer', categoriasComida, '/onde-comer/');
   secao('Guia comercial', categoriasComercio, '/guia/');
+
+  if (dicas.length) {
+    linhas.push('');
+    linhas.push('## Dicas de Mogi (o que fazer na cidade)');
+    for (const c of categoriasDicas) {
+      const lista = ordenarDicas(dicas.filter((d) => d.categoria === c.slug));
+      if (!lista.length) continue;
+      linhas.push('');
+      linhas.push(`### ${c.nome} em Mogi das Cruzes`);
+      linhas.push('');
+      for (const d of lista) {
+        const end = d.endereco ? ` Endereço: ${d.endereco}.` : '';
+        const ent = d.entrada ? ` Entrada: ${d.entrada}.` : '';
+        linhas.push(`- [${d.nome}](${base}/dica/${d.slug}/): ${d.resumo}${end}${ent}`);
+      }
+    }
+  }
 
   linhas.push('');
   linhas.push('## Anunciar');
