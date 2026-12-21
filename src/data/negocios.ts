@@ -6318,6 +6318,18 @@ export const negocios: Negocio[] = [
     descricao: 'Serviço de chaveiro no Centro.',
     tags: ['chaveiro'],
   },
+  {
+    slug: 'go-go-lamen-noodle-house',
+    nome: 'Restaurante Japonês - GO GO LAMEN NOODLE HOUSE',
+    categoria: 'japonesa',
+    bairro: 'Centro',
+    endereco: 'R. Francisco Franco, 130 - Centro',
+    telefone: '(11) 2312-7348',
+    mapa: 'https://www.google.com/maps/search/?api=1&query=Restaurante%20Japon%C3%AAs%20-%20GO%20GO%20LAMEN%20NOODLE%20HOUSE&query_place_id=ChIJVVXZQRLYzZQRdmu0pVY7tn0',
+    horario: 'Seg a sáb 18h–22h; fecha dom',
+    descricao: 'Restaurante japonês especializado em lámen no Centro.',
+    tags: ['lamen', 'japonesa'],
+  },
 ];
 
 // Helpers
