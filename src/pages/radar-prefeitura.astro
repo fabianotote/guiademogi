@@ -14,7 +14,8 @@ const comItens = areas.filter((a) => itens.some((i) => i.area === a.slug));
   <div class="container pagina">
     <nav class="migalha"><a href="/">Início</a> › Radar da Prefeitura</nav>
     <h1>Radar da Prefeitura de Mogi</h1>
-    <p class="sub">O que a Prefeitura está contratando, em português simples. Publicações desde {dataBR(desde)}, atualizadas em {dataBR(atualizado)}.</p>
+    <p class="sub">Acompanhe as licitações, contratações, oportunidades de negócios com a Prefeitura de Mogi das Cruzes.</p>
+    <p class="sub">Publicações desde {dataBR(desde)} <span class="atualizado">Atualizado em {dataBR(atualizado)}</span></p>
 
     <dl class="numeros">
       <div><dt>em {contratos.length} contratos assinados</dt><dd>{reais(total)}</dd></div>
@@ -73,6 +74,7 @@ const comItens = areas.filter((a) => itens.some((i) => i.area === a.slug));
   document.querySelectorAll('.prazos a').forEach((a) => a.addEventListener('click', () => { area.value = ''; sit.value = ''; filtrar(); }));
 </script>
 <style>
+  .atualizado { margin-left: 1rem; white-space: nowrap; }
   .numeros { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 1rem; margin: 1.75rem 0 0; padding: 1.4rem 1.5rem; background: var(--azul-claro); border-radius: var(--raio); }
   .numeros div { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
   dd { margin: 0; font-size: clamp(1.6rem, 4vw, 2.5rem); font-weight: 700; line-height: 1.15; letter-spacing: -.02em; }
