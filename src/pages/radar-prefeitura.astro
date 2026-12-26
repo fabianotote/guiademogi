@@ -1,0 +1,99 @@
+---
+import Base from '../layouts/Base.astro';
+import CardRadar from '../components/CardRadar.astro';
+import { areas, atualizado, dataBR, desde, itens, reais, situacao, situacoes, type Situacao } from '../data/radar';
+
+const n = (s: Situacao) => itens.filter((i) => situacao(i) === s).length;
+const contratos = itens.filter((i) => i.tipo === 'contrato');
+const total = contratos.reduce((t, i) => t + i.valor, 0);
+const abertas = itens.filter((i) => situacao(i) === 'aberta').sort((a, b) => a.fim!.localeCompare(b.fim!));
+const ordem: Situacao[] = ['contrato', 'aberta', 'analise', 'resultado'];
+const comItens = areas.filter((a) => itens.some((i) => i.area === a.slug));
+---
+<Base title="Radar da Prefeitura" description="Obras, licitações e contratos da Prefeitura de Mogi das Cruzes explicados em português simples, com valor, prazo e link para o documento oficial.">
+  <div class="container pagina">
+    <nav class="migalha"><a href="/">Início</a> › Radar da Prefeitura</nav>
+    <h1>Radar da Prefeitura de Mogi</h1>
+    <p class="sub">O que a Prefeitura está contratando, em português simples. Publicações desde {dataBR(desde)}, atualizadas em {dataBR(atualizado)}.</p>
+
+    <dl class="numeros">
+      <div><dt>em {contratos.length} contratos assinados</dt><dd>{reais(total)}</dd></div>
+      <div><dt>recebendo propostas</dt><dd>{n('aberta')}</dd></div>
+      <div><dt>aguardando resultado</dt><dd>{n('analise')}</dd></div>
+    </dl>
+
+    {abertas.length > 0 && (
+      <section>
+        <h2>Próximos prazos de propostas</h2>
+        <ol class="prazos">
+          {abertas.map((i) => <li><time datetime={i.fim!}>{dataBR(i.fim!)}</time><a href={`#${i.id}`}>{i.titulo}</a><span>{reais(i.valor)}</span></li>)}
+        </ol>
+      </section>
+    )}
+
+    <h2>Tudo no radar</h2>
+    <div class="filtros">
+      <label for="f-area">Área
+        <select id="f-area"><option value="">Todas</option>{comItens.map((a) => <option value={a.slug}>{a.nome}</option>)}</select>
+      </label>
+      <label for="f-sit">Situação
+        <select id="f-sit"><option value="">Todas</option>{ordem.filter((s) => n(s)).map((s) => <option value={s}>{situacoes[s]}</option>)}</select>
+      </label>
+      <p id="contagem" aria-live="polite">{itens.length} itens, do maior para o menor valor</p>
+    </div>
+    <div class="grid lista">{itens.map((i) => <CardRadar item={i} />)}</div>
+    <p class="nada" id="nada" hidden>Nenhum item com esses filtros. Troque a área ou a situação.</p>
+
+    <section class="sobre">
+      <h2>Como ler esta página</h2>
+      <p>Os dados são do Portal Nacional de Contratações Públicas (PNCP). Os textos são resumos do Guia de Mogi; o documento oficial é o que vale.</p>
+      <p><strong>O que entra:</strong> contratos a partir de R$ 100 mil e licitações ou compras diretas a partir de R$ 300 mil. Compras por ordem judicial ficam de fora, para proteger os pacientes. Uma licitação que já virou contrato aparece só como contrato.</p>
+      <p><strong>O que não dá para saber aqui:</strong> se a obra já começou ou quanto foi pago. O valor estimado é o teto calculado pela Prefeitura e pode cair na disputa.</p>
+      <p>O Guia de Mogi é independente e não tem ligação com a Prefeitura.</p>
+    </section>
+  </div>
+</Base>
+<script>
+  const area = document.querySelector<HTMLSelectElement>('#f-area')!;
+  const sit = document.querySelector<HTMLSelectElement>('#f-sit')!;
+  const cards = [...document.querySelectorAll<HTMLElement>('.item')];
+  const filtrar = () => {
+    let total = 0;
+    for (const c of cards) {
+      const ok = (!area.value || c.dataset.area === area.value) && (!sit.value || c.dataset.situacao === sit.value);
+      c.hidden = !ok;
+      if (ok) total++;
+    }
+    document.getElementById('contagem')!.textContent = `${total} ${total === 1 ? 'item' : 'itens, do maior para o menor valor'}`;
+    document.getElementById('nada')!.hidden = total > 0;
+  };
+  area.addEventListener('change', filtrar);
+  sit.addEventListener('change', filtrar);
+  // Um prazo clicado precisa aparecer mesmo com filtro ligado
+  document.querySelectorAll('.prazos a').forEach((a) => a.addEventListener('click', () => { area.value = ''; sit.value = ''; filtrar(); }));
+</script>
+<style>
+  .numeros { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 1rem; margin: 1.75rem 0 0; padding: 1.4rem 1.5rem; background: var(--azul-claro); border-radius: var(--raio); }
+  .numeros div { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
+  dd { margin: 0; font-size: clamp(1.6rem, 4vw, 2.5rem); font-weight: 700; line-height: 1.15; letter-spacing: -.02em; }
+  dt { font-size: .95rem; }
+  .prazos { list-style: none; margin: 0; padding: 0; background: var(--branco); border: 1px solid var(--borda); border-radius: var(--raio); }
+  .prazos li { display: grid; grid-template-columns: 6.5rem 1fr auto; gap: 1rem; padding: .75rem 1.2rem; border-top: 1px solid var(--borda); }
+  .prazos li:first-child { border-top: 0; }
+  time, .prazos span { font-variant-numeric: tabular-nums; }
+  .prazos span { color: var(--suave); }
+  .filtros { display: flex; flex-wrap: wrap; gap: .75rem 1rem; align-items: end; margin-bottom: 1rem; }
+  label { display: grid; gap: .25rem; font-size: .9rem; font-weight: 600; }
+  select { min-height: 44px; min-width: 200px; padding: 0 .8rem; font: inherit; font-size: 1rem; font-weight: 400; color: inherit; background: var(--branco); border: 1px solid #8b969f; border-radius: 10px; }
+  select:focus-visible { outline: 3px solid rgba(29,95,153,.4); }
+  #contagem { margin: 0 0 .6rem; color: var(--suave); }
+  .lista { grid-template-columns: repeat(auto-fill, minmax(min(100%, 310px), 1fr)); }
+  .sobre p { max-width: 70ch; }
+  @media (max-width: 600px) {
+    .numeros { grid-template-columns: 1fr 1fr; }
+    .numeros div:first-child { grid-column: 1 / -1; }
+    .prazos li { grid-template-columns: 1fr auto; gap: .15rem 1rem; }
+    .prazos a { grid-column: 1 / -1; grid-row: 2; }
+    label { flex: 1 1 100%; } select { width: 100%; }
+  }
+</style>

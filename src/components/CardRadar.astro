@@ -1,0 +1,40 @@
+---
+import { areas, dataBR, reais, reaisExato, situacao, situacoes, type ItemRadar } from '../data/radar';
+interface Props { item: ItemRadar }
+const { item: i } = Astro.props;
+const s = situacao(i);
+const area = areas.find((a) => a.slug === i.area)?.nome;
+const valor = s === 'resultado' ? i.homologado! : i.valor;
+const rotulo = s === 'contrato' ? 'valor do contrato' : s === 'resultado' ? 'valor do resultado' : 'valor estimado';
+---
+<article class="item" id={i.id} data-area={i.area} data-situacao={s}>
+  <p class="topo"><span class={`sit ${s}`}>{situacoes[s]}</span><span>{area}{i.local && ` · ${i.local}`}</span></p>
+  <h3>{i.titulo}</h3>
+  <p class="desc">{i.resumo}</p>
+  <p class="valor" title={reaisExato(valor)}><strong>{reais(valor)}</strong> {rotulo}</p>
+  <p class="meta">
+    {s === 'contrato' && <>Assinado em {dataBR(i.data)}{i.fim && `, válido até ${dataBR(i.fim)}`}.{i.empresa && <><br />Contratada: {i.empresa}</>}</>}
+    {s === 'aberta' && <>Propostas até {dataBR(i.fim!)}.</>}
+    {s === 'analise' && <>{i.fim ? `Prazo das propostas terminou em ${dataBR(i.fim)}.` : `Publicada em ${dataBR(i.data)}.`}</>}
+    {s === 'resultado' && <>Publicada em {dataBR(i.data)}. Estimativa inicial: {reais(i.valor)}.</>}
+    {i.registroPrecos && <><br />Registro de preços: a Prefeitura compra conforme a necessidade, sem obrigação de gastar tudo.</>}
+  </p>
+  <a class="doc" href={i.link} target="_blank" rel="noopener">Ver documento oficial<span class="sr"> de {i.titulo}</span></a>
+</article>
+<style>
+  .item { display: flex; flex-direction: column; gap: .5rem; padding: 1.1rem 1.2rem; background: var(--branco); border: 1px solid var(--borda); border-radius: var(--raio); scroll-margin-top: 90px; }
+  .item[hidden] { display: none; }
+  p, h3 { margin: 0; }
+  .topo { display: flex; flex-wrap: wrap; gap: .35rem .6rem; align-items: center; font-size: .85rem; color: var(--suave); }
+  .sit { padding: .15rem .6rem; border-radius: 999px; font-weight: 600; background: #eceff1; color: #37424b; }
+  .aberta { background: #fdeec4; color: #5f4300; }
+  .contrato { background: #d9f0e0; color: #14502b; }
+  .resultado { background: #e3f0f9; color: #0f3a5e; }
+  h3 { font-size: 1.12rem; }
+  .desc { font-size: .95rem; }
+  .valor { color: var(--suave); font-size: .9rem; }
+  .valor strong { color: var(--texto); font-size: 1.25rem; margin-right: .2rem; }
+  .meta { font-size: .88rem; color: var(--suave); }
+  .doc { margin-top: auto; padding: .5rem 0 .2rem; font-weight: 600; font-size: .92rem; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+</style>
