@@ -6,7 +6,7 @@ export type ItemRadar = {
   id: string; tipo: string; area: string; titulo: string; resumo: string;
   local: string | null; valor: number; homologado?: number | null;
   data: string; fim: string | null; empresa?: string | null;
-  modalidade?: string; registroPrecos?: boolean; link: string;
+  modalidade?: string; registroPrecos?: boolean; parada?: string | null; link: string;
 };
 
 export const areas = [
@@ -23,15 +23,17 @@ export const desde = dados.desde;
 export const atualizado = dados.atualizado;
 export const itens = (dados.itens as ItemRadar[]).slice().sort((a, b) => b.valor - a.valor);
 
-export type Situacao = 'aberta' | 'analise' | 'resultado' | 'contrato';
+export type Situacao = 'aberta' | 'analise' | 'resultado' | 'contrato' | 'parada';
 export const situacoes: Record<Situacao, string> = {
   aberta: 'Recebendo propostas',
   analise: 'Aguardando resultado',
   resultado: 'Resultado publicado',
   contrato: 'Contrato assinado',
+  parada: 'Suspensa ou cancelada',
 };
 export function situacao(i: ItemRadar): Situacao {
   if (i.tipo === 'contrato') return 'contrato';
+  if (i.parada) return 'parada';
   if (i.homologado) return 'resultado';
   return i.fim && i.fim >= atualizado ? 'aberta' : 'analise';
 }

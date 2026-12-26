@@ -17,6 +17,7 @@ const rotulo = s === 'contrato' ? 'valor do contrato' : s === 'resultado' ? 'val
     {s === 'aberta' && <>Propostas até {dataBR(i.fim!)}.</>}
     {s === 'analise' && <>{i.fim ? `Prazo das propostas terminou em ${dataBR(i.fim)}.` : `Publicada em ${dataBR(i.data)}.`}</>}
     {s === 'resultado' && <>Publicada em {dataBR(i.data)}. Estimativa inicial: {reais(i.valor)}.</>}
+    {s === 'parada' && <>Situação no PNCP: {i.parada}. Publicada em {dataBR(i.data)}.</>}
     {i.registroPrecos && <><br />Registro de preços: a Prefeitura compra conforme a necessidade, sem obrigação de gastar tudo.</>}
   </p>
   <a class="doc" href={i.link} target="_blank" rel="noopener">Ver documento oficial<span class="sr"> de {i.titulo}</span></a>
@@ -29,6 +30,7 @@ const rotulo = s === 'contrato' ? 'valor do contrato' : s === 'resultado' ? 'val
   .sit { padding: .15rem .6rem; border-radius: 999px; font-weight: 600; background: #eceff1; color: #37424b; }
   .aberta { background: #fdeec4; color: #5f4300; }
   .contrato { background: #d9f0e0; color: #14502b; }
+  .parada { background: #f7dcd9; color: #7a1f16; }
   .resultado { background: #e3f0f9; color: #0f3a5e; }
   h3 { font-size: 1.12rem; }
   .desc { font-size: .95rem; }

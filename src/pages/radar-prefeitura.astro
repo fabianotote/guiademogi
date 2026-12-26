@@ -7,7 +7,7 @@ const n = (s: Situacao) => itens.filter((i) => situacao(i) === s).length;
 const contratos = itens.filter((i) => i.tipo === 'contrato');
 const total = contratos.reduce((t, i) => t + i.valor, 0);
 const abertas = itens.filter((i) => situacao(i) === 'aberta').sort((a, b) => a.fim!.localeCompare(b.fim!));
-const ordem: Situacao[] = ['contrato', 'aberta', 'analise', 'resultado'];
+const ordem: Situacao[] = ['contrato', 'aberta', 'analise', 'resultado', 'parada'];
 const comItens = areas.filter((a) => itens.some((i) => i.area === a.slug));
 ---
 <Base title="Radar da Prefeitura" description="Obras, licitações e contratos da Prefeitura de Mogi das Cruzes explicados em português simples, com valor, prazo e link para o documento oficial.">
