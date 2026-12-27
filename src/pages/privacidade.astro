@@ -4,6 +4,7 @@ import Base from '../layouts/Base.astro';
 // Mude a data sempre que alterar o texto da política
 const ATUALIZADA = '2026-12-27';
 const dataBR = ATUALIZADA.split('-').reverse().join('/');
+const EMAIL = 'contato@guiademogi.com.br';
 const msg = encodeURIComponent('Olá! Quero falar sobre meus dados pessoais no Guia de Mogi.');
 const linkZap = `https://wa.me/5511952501684?text=${msg}`;
 ---
@@ -22,7 +23,7 @@ const linkZap = `https://wa.me/5511952501684?text=${msg}`;
         <li>Você navega no guia sem criar conta e sem informar seus dados.</li>
         <li>Não usamos cookies de publicidade nem ferramentas que acompanham sua navegação.</li>
         <li>Não vendemos dados pessoais.</li>
-        <li>Se um dado seu ou da sua empresa está no guia, você pode pedir a correção ou a remoção pelo WhatsApp.</li>
+        <li>Se um dado seu ou da sua empresa está no guia, você pode pedir a correção ou a remoção pelo WhatsApp ou por e-mail.</li>
       </ul>
     </section>
 
@@ -46,7 +47,7 @@ const linkZap = `https://wa.me/5511952501684?text=${msg}`;
       <p>O CEP digitado no formulário é consultado no serviço ViaCEP, para preencher a rua e o bairro.</p>
 
       <h3>Quando você fala com a gente</h3>
-      <p>Ao nos chamar no WhatsApp, recebemos seu número, seu nome de perfil e o conteúdo da conversa. Usamos esses dados para responder e para cuidar do seu cadastro ou anúncio.</p>
+      <p>Ao nos chamar no WhatsApp, recebemos seu número, seu nome de perfil e o conteúdo da conversa. Se você escrever por e-mail, recebemos seu endereço, seu nome e o conteúdo da mensagem. Usamos esses dados para responder e para cuidar do seu cadastro ou anúncio.</p>
 
       <h3>Quando você contrata o plano Destaque</h3>
       <p>O pagamento é feito na página do Asaas. Os dados do cartão são informados direto a ele, e nós não temos acesso ao número completo. Recebemos as informações necessárias para identificar o pagamento e manter a assinatura.</p>
@@ -57,7 +58,7 @@ const linkZap = `https://wa.me/5511952501684?text=${msg}`;
       <p>Publicamos nome, endereço, telefone, WhatsApp, site, redes sociais e horário de empresas de Mogi das Cruzes. Essas informações vêm das próprias empresas ou de fontes públicas, como o Perfil da Empresa no Google, sites oficiais e redes sociais.</p>
       <p>Em alguns casos, como o de profissionais autônomos, esses contatos também podem ser dados pessoais. Nós os usamos apenas para divulgar a atividade profissional e para <a href="/como-verificamos/">verificar se o contato funciona</a>, inclusive com uma mensagem pelo WhatsApp.</p>
       <p>As páginas do guia são públicas e podem aparecer em buscadores, como o Google, e em assistentes de inteligência artificial.</p>
-      <p><strong>Não quer aparecer no guia?</strong> <a href={linkZap} target="_blank" rel="noopener">Peça a remoção pelo WhatsApp</a>. É grátis.</p>
+      <p><strong>Não quer aparecer no guia?</strong> <a href={linkZap} target="_blank" rel="noopener">Peça a remoção pelo WhatsApp</a> ou pelo e-mail <a href={`mailto:${EMAIL}?subject=Privacidade no Guia de Mogi`}>{EMAIL}</a>. É grátis.</p>
     </section>
 
     <section>
@@ -79,12 +80,13 @@ const linkZap = `https://wa.me/5511952501684?text=${msg}`;
       <h2>Com quem os dados são compartilhados</h2>
       <p>Compartilhamos somente o necessário para o site e o atendimento funcionarem:</p>
       <ul>
-        <li><strong>Cloudflare:</strong> hospedagem e segurança do site.</li>
+        <li><strong>Cloudflare:</strong> hospedagem e segurança do site e encaminhamento dos e-mails que recebemos.</li>
+        <li><strong>Google (Gmail):</strong> caixa de entrada dos nossos e-mails.</li>
         <li><strong>WhatsApp (Meta):</strong> conversas e envio do cadastro.</li>
         <li><strong>ViaCEP:</strong> consulta do CEP no formulário.</li>
         <li><strong>Asaas:</strong> pagamento do plano Destaque.</li>
       </ul>
-      <p>Também podemos fornecer dados a autoridades quando a lei exigir. Alguns desses serviços, como Cloudflare e WhatsApp, podem processar dados fora do Brasil.</p>
+      <p>Também podemos fornecer dados a autoridades quando a lei exigir. Alguns desses serviços, como Cloudflare, Google e WhatsApp, podem processar dados fora do Brasil.</p>
       <p>O guia tem links para sites, mapas e redes sociais de terceiros. Ao abrir um deles, vale a política de privacidade daquele serviço.</p>
     </section>
 
@@ -119,7 +121,7 @@ const linkZap = `https://wa.me/5511952501684?text=${msg}`;
 
     <section>
       <h2>Fale sobre seus dados</h2>
-      <p>Pedidos e dúvidas sobre privacidade são atendidos pelo WhatsApp (11) 95250-1684.</p>
+      <p>Pedidos e dúvidas sobre privacidade são atendidos pelo WhatsApp (11) 95250-1684 ou pelo e-mail <a href={`mailto:${EMAIL}?subject=Privacidade no Guia de Mogi`}>{EMAIL}</a>.</p>
       <p><a class="btn" href={linkZap} target="_blank" rel="noopener">Falar sobre meus dados</a></p>
     </section>
 
