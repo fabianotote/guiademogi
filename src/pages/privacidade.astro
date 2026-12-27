@@ -1,0 +1,143 @@
+---
+import Base from '../layouts/Base.astro';
+
+// Mude a data sempre que alterar o texto da política
+const ATUALIZADA = '2026-12-27';
+const dataBR = ATUALIZADA.split('-').reverse().join('/');
+const msg = encodeURIComponent('Olá! Quero falar sobre meus dados pessoais no Guia de Mogi.');
+const linkZap = `https://wa.me/5511952501684?text=${msg}`;
+---
+<Base
+  title="Política de privacidade"
+  description="Quais dados o Guia de Mogi usa, para que servem, com quem são compartilhados e como pedir correção ou remoção."
+>
+  <div class="container pagina texto">
+    <nav class="migalha"><a href="/">Início</a> › Política de privacidade</nav>
+    <h1>Política de privacidade</h1>
+    <p class="sub">Atualizada em <time datetime={ATUALIZADA}>{dataBR}</time></p>
+
+    <section class="resumo" aria-labelledby="t-resumo">
+      <h2 id="t-resumo">Em resumo</h2>
+      <ul>
+        <li>Você navega no guia sem criar conta e sem informar seus dados.</li>
+        <li>Não usamos cookies de publicidade nem ferramentas que acompanham sua navegação.</li>
+        <li>Não vendemos dados pessoais.</li>
+        <li>Se um dado seu ou da sua empresa está no guia, você pode pedir a correção ou a remoção pelo WhatsApp.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Quem é o responsável</h2>
+      <p>O Guia de Mogi (guiademogi.com.br), CNPJ 46.667.599/0001-12, é o responsável pelos dados tratados neste site, conforme a Lei Geral de Proteção de Dados (LGPD, Lei nº 13.709/2018).</p>
+    </section>
+
+    <section>
+      <h2>Quais dados usamos e para quê</h2>
+
+      <h3>Quando você navega no site</h3>
+      <p>O site fica hospedado na Cloudflare, que recebe dados técnicos de cada acesso, como endereço IP, navegador, página visitada e horário. Eles servem para entregar as páginas e proteger o site contra ataques.</p>
+
+      <h3>Quando você salva uma empresa</h3>
+      <p>A lista de <a href="/salvos/">Salvos</a> fica guardada só no seu navegador, neste aparelho. Ela não é enviada para nós. Para apagar, desmarque as empresas ou limpe os dados do site no navegador.</p>
+
+      <h3>Quando você cadastra uma empresa</h3>
+      <p>O <a href="/cadastro/">formulário de cadastro</a> pede os dados da empresa e o nome de quem está cadastrando. O site não grava essas informações: ele monta uma mensagem, que só chega até nós quando você a envia pelo WhatsApp.</p>
+      <p>Os dados da empresa são publicados no guia. O nome do responsável é usado só para o atendimento e não é publicado.</p>
+      <p>O CEP digitado no formulário é consultado no serviço ViaCEP, para preencher a rua e o bairro.</p>
+
+      <h3>Quando você fala com a gente</h3>
+      <p>Ao nos chamar no WhatsApp, recebemos seu número, seu nome de perfil e o conteúdo da conversa. Usamos esses dados para responder e para cuidar do seu cadastro ou anúncio.</p>
+
+      <h3>Quando você contrata o plano Destaque</h3>
+      <p>O pagamento é feito na página do Asaas. Os dados do cartão são informados direto a ele, e nós não temos acesso ao número completo. Recebemos as informações necessárias para identificar o pagamento e manter a assinatura.</p>
+    </section>
+
+    <section>
+      <h2>Dados das empresas publicadas no guia</h2>
+      <p>Publicamos nome, endereço, telefone, WhatsApp, site, redes sociais e horário de empresas de Mogi das Cruzes. Essas informações vêm das próprias empresas ou de fontes públicas, como o Perfil da Empresa no Google, sites oficiais e redes sociais.</p>
+      <p>Em alguns casos, como o de profissionais autônomos, esses contatos também podem ser dados pessoais. Nós os usamos apenas para divulgar a atividade profissional e para <a href="/como-verificamos/">verificar se o contato funciona</a>, inclusive com uma mensagem pelo WhatsApp.</p>
+      <p>As páginas do guia são públicas e podem aparecer em buscadores, como o Google, e em assistentes de inteligência artificial.</p>
+      <p><strong>Não quer aparecer no guia?</strong> <a href={linkZap} target="_blank" rel="noopener">Peça a remoção pelo WhatsApp</a>. É grátis.</p>
+    </section>
+
+    <section>
+      <h2>Radar da Prefeitura</h2>
+      <p>O <a href="/radar-prefeitura/">Radar da Prefeitura</a> mostra contratos e licitações publicados no Portal Nacional de Contratações Públicas (PNCP), incluindo o nome dos contratados. São dados públicos, divulgados por obrigação legal e reproduzidos aqui para informar a população.</p>
+    </section>
+
+    <section>
+      <h2>O que a lei nos permite fazer</h2>
+      <p>Tratamos dados pessoais com base nestas hipóteses do artigo 7º da LGPD:</p>
+      <ul>
+        <li><strong>Contrato e atendimento a pedidos seus:</strong> cadastro, anúncio e plano Destaque.</li>
+        <li><strong>Legítimo interesse:</strong> divulgar e verificar contatos profissionais públicos, informar a população e manter o site seguro.</li>
+        <li><strong>Obrigação legal:</strong> guardar registros fiscais e de pagamento.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Com quem os dados são compartilhados</h2>
+      <p>Compartilhamos somente o necessário para o site e o atendimento funcionarem:</p>
+      <ul>
+        <li><strong>Cloudflare:</strong> hospedagem e segurança do site.</li>
+        <li><strong>WhatsApp (Meta):</strong> conversas e envio do cadastro.</li>
+        <li><strong>ViaCEP:</strong> consulta do CEP no formulário.</li>
+        <li><strong>Asaas:</strong> pagamento do plano Destaque.</li>
+      </ul>
+      <p>Também podemos fornecer dados a autoridades quando a lei exigir. Alguns desses serviços, como Cloudflare e WhatsApp, podem processar dados fora do Brasil.</p>
+      <p>O guia tem links para sites, mapas e redes sociais de terceiros. Ao abrir um deles, vale a política de privacidade daquele serviço.</p>
+    </section>
+
+    <section>
+      <h2>Cookies</h2>
+      <p>O Guia de Mogi não cria cookies próprios. A Cloudflare pode usar cookies estritamente necessários para a segurança do site, por exemplo para diferenciar pessoas de robôs.</p>
+      <p>Se passarmos a usar cookies de estatística ou de publicidade, atualizaremos esta página e pediremos sua autorização quando ela for necessária.</p>
+    </section>
+
+    <section>
+      <h2>Por quanto tempo guardamos</h2>
+      <ul>
+        <li><strong>Dados da empresa:</strong> enquanto ela estiver no guia ou até o pedido de remoção.</li>
+        <li><strong>Conversas:</strong> pelo tempo necessário para o atendimento e para manter o cadastro.</li>
+        <li><strong>Registros de pagamento:</strong> pelo prazo exigido por lei.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Seus direitos</h2>
+      <p>Pela LGPD, você pode, a qualquer momento e sem custo:</p>
+      <ul>
+        <li>saber se temos dados seus e receber uma cópia deles;</li>
+        <li>corrigir dados errados, incompletos ou desatualizados;</li>
+        <li>pedir que dados sejam apagados, bloqueados ou anonimizados, nos casos previstos em lei;</li>
+        <li>pedir a portabilidade dos seus dados;</li>
+        <li>saber com quem eles foram compartilhados;</li>
+        <li>se opor ao uso dos seus dados.</li>
+      </ul>
+      <p>Podemos pedir uma confirmação de identidade antes de atender, para proteger você e as empresas do guia. Se não ficar satisfeito com a resposta, você pode reclamar à Autoridade Nacional de Proteção de Dados (ANPD), em <a href="https://www.gov.br/anpd" target="_blank" rel="noopener">gov.br/anpd</a>.</p>
+    </section>
+
+    <section>
+      <h2>Fale sobre seus dados</h2>
+      <p>Pedidos e dúvidas sobre privacidade são atendidos pelo WhatsApp (11) 95250-1684.</p>
+      <p><a class="btn" href={linkZap} target="_blank" rel="noopener">Falar sobre meus dados</a></p>
+    </section>
+
+    <section>
+      <h2>Mudanças nesta política</h2>
+      <p>Esta página pode mudar quando o site ou a lei mudarem. A data da última atualização fica sempre no topo.</p>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .texto { max-width: 760px; }
+  h1 { margin-top: .75rem; }
+  section { margin-top: 2rem; }
+  h3 { margin: 1.25rem 0 .25rem; }
+  p, li { line-height: 1.6; }
+  section ul { padding-left: 1.1rem; }
+  .resumo { background: #eef8f0; border: 1px solid #bfe3c8; border-radius: 12px; padding: 1rem 1.25rem; }
+  .resumo h2 { margin-top: 0; }
+  .resumo ul { margin-bottom: 0; }
+</style>
