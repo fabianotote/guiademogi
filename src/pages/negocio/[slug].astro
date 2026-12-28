@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import { negocios, categoriaPorSlug, isComida, type Negocio } from '../../data/negocios';
 import CardOferta from '../../components/CardOferta.astro';
 import { ofertasValidas } from '../../data/ofertas';
+import { seoNegocio } from '../../lib/seo';
 
 export function getStaticPaths() {
   return negocios.map((negocio) => ({ params: { slug: negocio.slug }, props: { negocio } }));
@@ -10,6 +11,7 @@ export function getStaticPaths() {
 
 const { negocio: n } = Astro.props as { negocio: Negocio };
 const cat = categoriaPorSlug(n.categoria);
+const seo = seoNegocio(n);
 const secao = isComida(n) ? { href: '/onde-comer/', nome: 'Onde comer' } : { href: '/guia/', nome: 'Guia comercial' };
 const mapa = n.mapa ?? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${n.endereco}, Mogi das Cruzes - SP`)}`;
 const pagina = new URL(`/negocio/${n.slug}/`, Astro.site).toString();
@@ -100,7 +102,7 @@ const breadcrumb = {
   ],
 };
 ---
-<Base title={`${n.nome} - ${n.bairro}`} description={`${n.nome} em ${n.bairro}, Mogi das Cruzes. ${n.descricao}`}>
+<Base title={seo.title} description={seo.description} semSufixo>
   <script type="application/ld+json" set:html={JSON.stringify(ldPrincipal)} />
   <script type="application/ld+json" set:html={JSON.stringify(breadcrumb)} />
   <div class="container pagina">

@@ -8,6 +8,9 @@ export type Categoria = {
   nome: string;
   icone: string; // emoji simples, troque por ícones se quiser
   descricao: string;
+  // Texto próprio para o Google (opcional). {total} vira a quantidade de itens da lista.
+  seoTitle?: string;
+  seoDescription?: string;
 };
 
 export type Negocio = {
@@ -29,6 +32,9 @@ export type Negocio = {
   faixaPreco?: '$' | '$$' | '$$$';
   destaque?: boolean; // aparece primeiro e com selo (plano pago)
   cidade?: string; // padrão: 'Mogi das Cruzes'
+  // Texto próprio para o Google (opcional). Sem ele, vale o modelo de src/lib/seo.ts.
+  seoTitle?: string;
+  seoDescription?: string;
   // Verificação do WhatsApp pela equipe do Guia. Só mude a data quando houver uma verificação real.
   verificacao?: {
     data: string; // AAAA-MM-DD da última verificação
@@ -41,7 +47,11 @@ export const categoriasComida: Categoria[] = [
   { slug: 'restaurantes', nome: 'Restaurantes', icone: '🍽️', descricao: 'Almoço, jantar e comida caseira.' },
   { slug: 'japonesa', nome: 'Culinária japonesa', icone: '🍣', descricao: 'Tradição forte da colônia japonesa de Mogi.' },
   { slug: 'pizzarias', nome: 'Pizzarias', icone: '🍕', descricao: 'Rodízio, delivery e forno a lenha.' },
-  { slug: 'bares', nome: 'Bares e botecos', icone: '🍺', descricao: 'Happy hour, petiscos e música ao vivo.' },
+  {
+    slug: 'bares', nome: 'Bares e botecos', icone: '🍺', descricao: 'Happy hour, petiscos e música ao vivo.',
+    seoTitle: 'Bares em Mogi das Cruzes: {total} opções por bairro',
+    seoDescription: 'Procurando um bar em Mogi? Compare {total} bares e botecos no Centro, Vila Mogilar, Vila Oliveira e outros bairros, com mapa e contato da maioria.',
+  },
   { slug: 'cafes', nome: 'Cafés e padarias', icone: '☕', descricao: 'Café da manhã, doces e lanches.' },
   { slug: 'lanchonetes', nome: 'Lanches e hamburguerias', icone: '🍔', descricao: 'Hambúrguer, pastel e lanche rápido.' },
 ];
@@ -55,7 +65,11 @@ export const categoriasComercio: Categoria[] = [
   { slug: 'educacao', nome: 'Educação', icone: '📚', descricao: 'Escolas, cursos e idiomas.' },
   { slug: 'servicos', nome: 'Serviços', icone: '🧰', descricao: 'Contabilidade, advocacia, informática.' },
   { slug: 'pets', nome: 'Pets', icone: '🐾', descricao: 'Pet shops e veterinários.' },
-  { slug: 'compras', nome: 'Lojas e compras', icone: '🛍️', descricao: 'Moda, presentes e variedades.' },
+  {
+    slug: 'compras', nome: 'Lojas e compras', icone: '🛍️', descricao: 'Moda, presentes e variedades.',
+    seoTitle: 'Lojas em Mogi das Cruzes: {total} opções no Centro e bairros',
+    seoDescription: 'Roupas, calçados, papelarias e shoppings: veja {total} lojas de Mogi das Cruzes, com bairro, mapa e telefone da maioria.',
+  },
   { slug: 'cesta-basica', nome: 'Cesta básica', icone: '🧺', descricao: 'Cestas básicas e cestas de alimentos.' },
   { slug: 'odontologia', nome: 'Odontologia', icone: '🦷', descricao: 'Dentistas, implantes e clínicas odontológicas.' },
   { slug: 'pilates-academias', nome: 'Pilates e academias', icone: '🧘', descricao: 'Estúdios de pilates, academias e dança.' },
@@ -204,6 +218,8 @@ export const negocios: Negocio[] = [
     endereco: 'Av. Capitão Manoel Rudge, 1410',
     descricao: 'Hamburgueria temática com decoração inspirada nas casas dos hobbits.',
     tags: ['hambúrguer', 'temático'],
+    seoTitle: 'Toca Burger Mogi: hamburgueria temática no Centro',
+    seoDescription: 'Que tal um hambúrguer em clima de casa de hobbit? O Toca Burger fica na Av. Capitão Manoel Rudge, 1410, em Mogi das Cruzes.',
   },
   {
     slug: 'cabana-burger-mogi-shopping',
@@ -443,6 +459,8 @@ export const negocios: Negocio[] = [
     endereco: 'Av. Francisco Ferreira Lopes, 3500 - Brás Cubas',
     descricao: 'Loja de departamentos da rede Havan.',
     tags: ['loja de departamentos'],
+    seoTitle: 'Havan Mogi das Cruzes: endereço e como chegar',
+    seoDescription: 'A Havan de Mogi fica na Av. Francisco Ferreira Lopes, 3500, em Brás Cubas. Veja a localização da loja.',
   },
   {
     slug: 'parceiro-cvs-cesta-basica',
@@ -2303,6 +2321,8 @@ export const negocios: Negocio[] = [
     mapa: 'https://www.google.com/maps/search/?api=1&query=UNICA%20-%20Unidade%20Cl%C3%ADnica%20Ambulatorial&query_place_id=ChIJ8U1imXJ3zpQR8YrLbKj5GwE',
     descricao: 'Policlínica em Jundiapeba, Mogi das Cruzes.',
     tags: ['policlínica'],
+    seoTitle: 'Única Jundiapeba: telefone e endereço',
+    seoDescription: 'Ligue para a Única de Jundiapeba: (11) 4798-6933. A policlínica fica na R. Profa. Lucinda Bastos, s/n, Mogi das Cruzes.',
   },
   {
     slug: 'virtuosa-clinica-de-estetica',
@@ -3016,6 +3036,8 @@ export const negocios: Negocio[] = [
     horario: 'Todos os dias 6h–22h',
     descricao: 'Padaria na Vila Mogilar.',
     tags: ['padaria'],
+    seoTitle: 'Padaria Santto Trigo Mogilar: telefone e horário',
+    seoDescription: 'Aberta todos os dias, das 6h às 22h. Av. Francisco Rodrigues Filho, 1551, Vila Mogilar. Telefone: (11) 97122-8212.',
   },
   {
     slug: 'panificadora-jafet',
@@ -3028,6 +3050,8 @@ export const negocios: Negocio[] = [
     horario: 'Seg a sáb 6h–21h30 (qua até 22h); dom 5h30–21h',
     descricao: 'Padaria no Alto Ipiranga.',
     tags: ['padaria'],
+    seoTitle: 'Padaria Jafet em Mogi: horário e endereço',
+    seoDescription: 'Vai à Padaria Jafet? Confira o horário e como chegar: Av. Henrique Eroles, 571, Alto Ipiranga, Mogi das Cruzes.',
   },
   {
     slug: 'padaria-colinas-do-sol',
@@ -3064,6 +3088,8 @@ export const negocios: Negocio[] = [
     horario: 'Seg e ter 6h–22h; qua a sáb 6h–22h30; dom 6h–22h',
     descricao: 'Padaria na Vila Brás Cubas.',
     tags: ['padaria'],
+    seoTitle: 'Padaria Jolie Mogi das Cruzes: telefone e horário',
+    seoDescription: 'Abre todos os dias às 6h. R. Dr. Deodato Wertheimer, 406, Vila Brás Cubas. Telefone: (11) 4727-7143. Veja o horário completo.',
   },
   {
     slug: 'padaria-mogi-guararema',
@@ -3202,6 +3228,8 @@ export const negocios: Negocio[] = [
     horario: 'Ter a qui 17h–23h; sex e sáb 17h–00h; dom 17h–22h; fecha seg',
     descricao: 'Bar e adega no Centro.',
     tags: ['bar', 'adega'],
+    seoTitle: 'Marujo Bar e Adega Mogi: horário e telefone',
+    seoDescription: 'Aberto de terça a domingo, a partir das 17h. R. Dr. Ricardo Vilela, 1472, Centro. Telefone: (11) 91656-0587.',
   },
   {
     slug: 'bar-vermelhinho',
@@ -3715,6 +3743,7 @@ export const negocios: Negocio[] = [
     horario: 'Ter a qui e sáb 9h–17h; fecha dom, seg e sex',
     descricao: 'Banho e tosa para pets na Vila Mogilar.',
     tags: ['banho e tosa', 'pet shop'],
+    seoTitle: 'Bixos Estética Animal Mogi: telefone, horário e endereço',
   },
   {
     slug: 'ekopet-mogi',
@@ -3791,6 +3820,8 @@ export const negocios: Negocio[] = [
     horario: 'Seg a sáb 8h–22h; dom 9h–22h',
     descricao: 'Loja de produtos para pets no Socorro.',
     tags: ['pet shop'],
+    seoTitle: 'Petz Mogi das Cruzes: horário, telefone e endereço',
+    seoDescription: 'Seg a sáb, 8h às 22h; dom, 9h às 22h. Av. Francisco Rodrigues Filho, 1550, Socorro. Telefone: (11) 2181-7435.',
   },
   {
     slug: 'eda-sushi',
@@ -4239,6 +4270,7 @@ export const negocios: Negocio[] = [
     mapa: 'https://www.google.com/maps/search/?api=1&query=Advocacia%20Mogi%20das%20Cruzes%20%7C%20Horta%20Andrade%20Advogados&query_place_id=ChIJoWRGLRfYzZQRIj4Z6rKkt60',
     descricao: 'Escritório de advocacia trabalhista na Vila Industrial.',
     tags: ['advocacia', 'advogado trabalhista'],
+    seoTitle: 'Horta Andrade Advogados Mogi: telefone e endereço',
   },
   {
     slug: 'joel-camargo-advogados',
@@ -6329,6 +6361,7 @@ export const negocios: Negocio[] = [
     horario: 'Seg a sáb 18h–22h; fecha dom',
     descricao: 'Restaurante japonês especializado em lámen no Centro.',
     tags: ['lamen', 'japonesa'],
+    seoTitle: 'Go Go Lamen Noodle House Mogi: telefone, horário e endereço',
   },
 ];
 

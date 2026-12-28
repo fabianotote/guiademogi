@@ -6,12 +6,14 @@ import Footer from '../components/Footer.astro';
 interface Props {
   title?: string;
   description?: string;
+  semSufixo?: boolean; // usa o title como está, sem "| Guia de Mogi"
 }
 const {
   title,
   description = 'Guia de Mogi das Cruzes: onde comer, empresas, serviços e comércio da cidade.',
+  semSufixo = false,
 } = Astro.props;
-const fullTitle = title ? `${title} | Guia de Mogi` : 'Guia de Mogi | Onde comer e guia comercial de Mogi das Cruzes';
+const fullTitle = title ? (semSufixo ? title : `${title} | Guia de Mogi`) : 'Guia de Mogi | Onde comer e guia comercial de Mogi das Cruzes';
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
 <!doctype html>
