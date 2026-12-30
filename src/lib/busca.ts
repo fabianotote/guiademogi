@@ -9,6 +9,8 @@ export const normalizar = (s: string) =>
     .toLowerCase()
     .replace(/\bbraz\b/g, 'bras')
     .replace(/\bcubaz\b/g, 'cubas')
+    .replace(/\bcezar\b/g, 'cesar')
+    .replace(/\bsuica\b/g, 'suissa')
     .replace(/\bvila bras cubas\b/g, 'bras cubas');
 
 // Palavras que não ajudam a achar nada
