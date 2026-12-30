@@ -1,8 +1,10 @@
 ---
 // Carrossel de banners (dados em src/data/banners.ts)
-import { banners } from '../data/banners';
+import { banners as todos } from '../data/banners';
 import Icone from './Icone.astro';
 
+// Vencidos saem na geração do site e também no navegador (script abaixo)
+const banners = todos.filter((b) => !b.ate || Date.now() < Date.parse(b.ate));
 const externo = (link: string) => link.startsWith('http');
 ---
 {banners.length > 0 && (
@@ -11,6 +13,7 @@ const externo = (link: string) => link.startsWith('http');
       {banners.map((b, i) => (
         <a
           class="banner"
+          data-ate={b.ate}
           href={b.link}
           target={externo(b.link) ? '_blank' : undefined}
           rel={externo(b.link) ? 'noopener' : undefined}
@@ -40,6 +43,13 @@ const externo = (link: string) => link.startsWith('http');
   // Passa sozinho a cada 10 s; arrastar ou tocar nas bolinhas também funciona
   document.querySelectorAll<HTMLElement>('.banners').forEach((caixa) => {
     const trilho = caixa.querySelector<HTMLElement>('[data-trilho]');
+    // Tira os banners vencidos (e a bolinha de cada um) antes de montar o carrossel
+    Array.from(caixa.querySelectorAll<HTMLElement>('.banner')).forEach((b) => {
+      if (!b.dataset.ate || Date.now() < Date.parse(b.dataset.ate)) return;
+      const bolinhas = caixa.querySelectorAll('[data-pontos] button');
+      bolinhas[bolinhas.length - 1]?.remove();
+      b.remove();
+    });
     const pontos = Array.from(caixa.querySelectorAll<HTMLButtonElement>('[data-pontos] button'));
     if (!trilho || pontos.length < 2) return;
     const total = pontos.length;

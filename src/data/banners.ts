@@ -11,9 +11,19 @@ export type Banner = {
   chamada?: string; // texto do link; padrão "Saiba mais"
   icone?: string; // nome de um ícone de src/components/Icone.astro
   cor?: string; // cor de fundo; padrão azul-petróleo
+  ate?: string; // data e hora em que o banner sai do ar sozinho, ex.: '2026-12-31T22:00:00-03:00'
 };
 
 export const banners: Banner[] = [
+  {
+    titulo: 'Mega da Virada: R$ 1 bilhão',
+    texto: 'Aposte até 31/12, às 22h. Prêmio estimado.',
+    link: '/guia/lotericas/',
+    chamada: 'Ver lotéricas em Mogi',
+    icone: 'estrela',
+    cor: '#0b5d3b',
+    ate: '2026-12-31T22:00:00-03:00',
+  },
   {
     titulo: 'Atendimento com IA no WhatsApp',
     texto: 'Negócio Automatizado: inteligência artificial para a sua empresa.',
