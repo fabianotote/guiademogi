@@ -6521,6 +6521,27 @@ export const negocios: Negocio[] = [
     descricao: 'Casa lotérica na Avenida Ricieri José Marcatto, na região de César de Souza.',
     tags: ['lotérica'],
   },
+  {
+    slug: 'reizinho-da-sorte',
+    nome: 'Reizinho da Sorte Mogi',
+    categoria: 'lotericas',
+    bairro: 'Centro',
+    endereco: 'R. Dr. Ricardo Vilela, 484 - Centro',
+    telefone: '(11) 91037-8425',
+    mapa: 'https://www.google.com/maps/search/?api=1&query=Reizinho%20da%20Sorte%20Mogi&query_place_id=ChIJq3zEahbYzZQRcZwoMPMHGYQ',
+    descricao: 'Loja de loterias e jogos na Rua Dr. Ricardo Vilela, no Centro.',
+    tags: ['loterias'],
+  },
+  {
+    slug: 'banca-da-sorte',
+    nome: 'Banca da Sorte',
+    categoria: 'lotericas',
+    bairro: 'Vila Brás Cubas',
+    endereco: 'Rua Francisco Affonso de Melo, 72 - Vila Brás Cubas',
+    mapa: 'https://www.google.com/maps/search/?api=1&query=BANCA%20DA%20SORTE&query_place_id=ChIJgwPzEOp3zpQRL-Swvd1DE_s',
+    descricao: 'Loja de loterias na Rua Francisco Affonso de Melo, em Brás Cubas.',
+    tags: ['loterias'],
+  },
 ];
 
 // Helpers
