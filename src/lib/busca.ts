@@ -1,7 +1,7 @@
 // Busca do guia: aceita frases inteiras, ex.: "onde fazer bolão da Mega da Virada em Mogi das Cruzes".
 import type { Negocio } from '../data/negocios';
 
-// "Brás", "Braz" e "Vila Brás Cubas" são o mesmo bairro (no guia, sempre "Braz Cubas").
+// Grafias e nomes antigos de bairros que no guia viraram um só (Braz Cubas, Vila Suíssa, Vila Mogilar...).
 export const normalizar = (s: string) =>
   s
     .normalize('NFD')
@@ -11,7 +11,9 @@ export const normalizar = (s: string) =>
     .replace(/\bcubaz\b/g, 'cubas')
     .replace(/\bcezar\b/g, 'cesar')
     .replace(/\bsuica\b/g, 'suissa')
-    .replace(/\bvila bras cubas\b/g, 'bras cubas');
+    .replace(/\bvila bras cubas\b/g, 'bras cubas')
+    .replace(/\b(vila nova|nova|lot\.?|loteamento) mogilar\b/g, 'vila mogilar')
+    .replace(/\bcentro de mogi\b(?! das)/g, 'centro');
 
 // Palavras que não ajudam a achar nada
 const IGNORAR = new Set(
