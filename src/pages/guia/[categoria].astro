@@ -13,6 +13,13 @@ const { categoria } = Astro.props as { categoria: Categoria };
 const lista = ordenar(negocios.filter((n) => n.categoria === categoria.slug));
 const resumo = lista.length === 1 ? '1 opção' : `${lista.length} opções`;
 
+// Até o fim das apostas, a página de Lotéricas responde às buscas pela Mega da Virada
+const virada = categoria.slug === 'lotericas' && Date.now() < Date.parse('2026-12-31T22:00:00-03:00');
+const titulo = virada ? 'Onde fazer bolão da Mega da Virada em Mogi das Cruzes' : `${categoria.nome} em Mogi das Cruzes`;
+const descricao = virada
+  ? `Onde apostar e fazer bolão da Mega da Virada 2026 em Mogi das Cruzes: ${lista.filter((n) => n.tags?.includes('lotérica')).length} lotéricas, com endereço e mapa. Apostas até 31/12, às 22h.`
+  : `${resumo} de ${categoria.nome.toLowerCase()} em Mogi das Cruzes, com endereço, telefone e mapa. ${categoria.descricao}`;
+
 // Lista estruturada para Google e assistentes de IA
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -29,7 +36,7 @@ const jsonLd = {
   })),
 };
 ---
-<Base title={`${categoria.nome} em Mogi das Cruzes`} description={`${resumo} de ${categoria.nome.toLowerCase()} em Mogi das Cruzes, com endereço, telefone e mapa. ${categoria.descricao}`}>
+<Base title={titulo} description={descricao}>
   <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   <div class="container pagina">
     <nav class="migalha"><a href="/">Início</a> › <a href="/guia/">Guia comercial</a> › {categoria.nome}</nav>

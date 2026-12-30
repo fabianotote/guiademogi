@@ -1,6 +1,7 @@
 ---
 // Cartão em formato de lista (páginas de categoria)
 import type { Negocio } from '../data/negocios';
+import { termosExtras } from '../lib/busca';
 import { categoriaPorSlug, whatsappAtivo } from '../data/negocios';
 import Icone from './Icone.astro';
 
@@ -16,7 +17,7 @@ const mapa = n.mapa ?? `https://www.google.com/maps/search/?api=1&query=${encode
 const verificado = n.verificacao?.status === 'ativo' ? n.verificacao.data.split('-').reverse().join('/') : '';
 const comImagem = Boolean(n.destaque && n.logo);
 const msg = encodeURIComponent(`Olá! Vi a ${n.nome} no Guia de Mogi.`);
-const textoBusca = [n.nome, n.bairro, cat?.nome, n.descricao, ...(n.tags ?? [])].join(' ').toLowerCase();
+const textoBusca = [n.nome, n.bairro, cat?.nome, n.descricao, ...(n.tags ?? []), termosExtras(n)].join(' ').toLowerCase();
 ---
 <article
   class:list={['item', { destaque: n.destaque }]}

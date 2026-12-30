@@ -7,14 +7,14 @@ const { placeholder = 'Buscar por nome, bairro ou tipo…' } = Astro.props;
 <p class="vazio" data-vazio>Nada encontrado. Tente outra palavra.</p>
 
 <script>
-  const normalizar = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  import { combina } from '../lib/busca';
   document.querySelectorAll<HTMLInputElement>('[data-filtro]').forEach((input) => {
     const vazio = input.parentElement?.querySelector<HTMLElement>('[data-vazio]');
     input.addEventListener('input', () => {
-      const termo = normalizar(input.value.trim());
+      const termo = input.value;
       let visiveis = 0;
       document.querySelectorAll<HTMLElement>('[data-busca]').forEach((card) => {
-        const ok = !termo || normalizar(card.dataset.busca ?? '').includes(termo);
+        const ok = combina(card.dataset.busca ?? '', termo);
         card.style.display = ok ? '' : 'none';
         if (ok) visiveis++;
       });

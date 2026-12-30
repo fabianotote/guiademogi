@@ -1,11 +1,12 @@
 ---
 import type { Negocio } from '../data/negocios';
+import { termosExtras } from '../lib/busca';
 import { categoriaPorSlug } from '../data/negocios';
 
 interface Props { negocio: Negocio }
 const { negocio: n } = Astro.props;
 const cat = categoriaPorSlug(n.categoria);
-const textoBusca = [n.nome, n.bairro, cat?.nome, n.descricao, ...(n.tags ?? [])].join(' ').toLowerCase();
+const textoBusca = [n.nome, n.bairro, cat?.nome, n.descricao, ...(n.tags ?? []), termosExtras(n)].join(' ').toLowerCase();
 ---
 <a
   class="card"

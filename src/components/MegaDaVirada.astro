@@ -28,6 +28,10 @@ const fase = agora < Date.parse(APOSTAS_ATE) ? 'apostas' : agora < Date.parse(SO
       <h3>Onde apostar na Mega da Virada em Mogi das Cruzes</h3>
       <p>Você pode fazer seu jogo em qualquer casa lotérica da cidade, no Centro e nos bairros. A aposta simples, com seis números, custa R$ 6. Desta vez o sorteio não é na noite do dia 31: será na manhã de 1º de janeiro de 2027, às 11h.</p>
       <p>As apostas vão até as 22h de 31 de dezembro, mas <strong>cada lotérica tem seu próprio horário e pode fechar mais cedo na véspera de Ano-Novo</strong>. Ligue antes de sair de casa. Também dá para apostar pelo site e pelo aplicativo Loterias Caixa.</p>
+      <h3>Onde fazer bolão da Mega da Virada em Mogi das Cruzes</h3>
+      <p>Procure uma das lotéricas da lista abaixo e pergunte pelo bolão. Há dois jeitos: juntar o seu grupo e registrar o jogo no balcão, ou comprar uma cota de um bolão já montado pela lotérica, se ainda houver. O bolão da Mega-Sena custa a partir de R$ 18, com cotas a partir de R$ 7, e aceita de 2 a 100 cotas.</p>
+      <p>A lotérica pode cobrar uma tarifa de serviço de até 35% sobre a cota de bolão que ela montou. Cada participante deve receber o seu próprio recibo de cota: guarde-o, porque é com ele que se retira o prêmio. No site e no aplicativo Loterias Caixa, as cotas ficam à venda até as 9h de 1º de janeiro.</p>
+      <h3>O prêmio acumula?</h3>
       <p>O prêmio principal não acumula: se ninguém acertar os seis números, ele é dividido entre quem acertar cinco, e assim por diante.</p>
       <p class="nota">Proibido para menores de 18 anos. Jogue com responsabilidade. O Guia de Mogi não vende apostas nem tem vínculo com a Caixa.</p>
     </div>
@@ -60,7 +64,8 @@ const fase = agora < Date.parse(APOSTAS_ATE) ? 'apostas' : agora < Date.parse(SO
   .lado p strong { display: block; font-size: 1.1rem; }
   .botao { display: inline-block; padding: .65rem 1.1rem; border-radius: 10px; background: #ffd95a; color: #111; font-weight: 700; text-decoration: none; }
   .info { padding: 1.2rem 1.5rem 1.3rem; }
-  .info h3 { margin: 0 0 .5rem; font-size: 1.15rem; }
+  .info h3 { margin: 1.1rem 0 .4rem; font-size: 1.15rem; }
+  .info h3:first-child { margin-top: 0; }
   .info p { margin: 0 0 .7rem; max-width: 75ch; line-height: 1.55; }
   .info .nota { margin: 0; color: var(--suave); font-size: .85rem; }
   .mega[data-fase='apostas'] :is(.so-espera, .so-resultado):not(.so-apostas),
