@@ -1,0 +1,69 @@
+---
+// Banner e texto da Mega da Virada 2026 (concurso 3100), na página de Lotéricas.
+// Troca de fase sozinho no navegador; depois de FIM não aparece mais. Pode ser apagado em janeiro/2027.
+// Fontes (30/12/2026): API Loterias Caixa (data e prêmio estimado), CNN Brasil, InfoMoney e Folhapress (prazos e preço).
+const APOSTAS_ATE = '2026-12-31T22:00:00-03:00';
+const SORTEIO = '2027-01-01T11:00:00-03:00';
+const FIM = '2027-01-08T00:00:00-03:00';
+const agora = Date.now();
+const fase = agora < Date.parse(APOSTAS_ATE) ? 'apostas' : agora < Date.parse(SORTEIO) ? 'espera' : 'resultado';
+---
+{agora < Date.parse(FIM) && (
+  <section class="mega" data-mega data-fase={fase} data-apostas={APOSTAS_ATE} data-sorteio={SORTEIO} data-fim={FIM} aria-labelledby="mega-titulo">
+    <div class="faixa">
+      <div>
+        <p class="selo">🍀 Concurso 3100</p>
+        <h2 id="mega-titulo">Mega da Virada 2026</h2>
+        <p class="premio">Prêmio estimado em <strong>R$ 1 bilhão</strong></p>
+      </div>
+      <div class="lado">
+        <p class="so-apostas"><strong>Aposte até 31/12, às 22h</strong>Sorteio em 1º de janeiro, às 11h</p>
+        <p class="so-espera"><strong>Apostas encerradas</strong>Sorteio em 1º de janeiro, às 11h</p>
+        <p class="so-resultado"><strong>Já apostou?</strong>Confira o resultado no site da Caixa</p>
+        <a class="so-apostas botao" href="#lotericas">Ver lotéricas em Mogi</a>
+        <a class="so-espera so-resultado botao" href="https://loterias.caixa.gov.br/Paginas/Mega-Sena.aspx" target="_blank" rel="noopener">Ver resultado na Caixa</a>
+      </div>
+    </div>
+    <div class="info so-apostas">
+      <h3>Onde apostar na Mega da Virada em Mogi das Cruzes</h3>
+      <p>Você pode fazer seu jogo em qualquer casa lotérica da cidade, no Centro e nos bairros. A aposta simples, com seis números, custa R$ 6. Desta vez o sorteio não é na noite do dia 31: será na manhã de 1º de janeiro de 2027, às 11h.</p>
+      <p>As apostas vão até as 22h de 31 de dezembro, mas <strong>cada lotérica tem seu próprio horário e pode fechar mais cedo na véspera de Ano-Novo</strong>. Ligue antes de sair de casa. Também dá para apostar pelo site e pelo aplicativo Loterias Caixa.</p>
+      <p>O prêmio principal não acumula: se ninguém acertar os seis números, ele é dividido entre quem acertar cinco, e assim por diante.</p>
+      <p class="nota">Proibido para menores de 18 anos. Jogue com responsabilidade. O Guia de Mogi não vende apostas nem tem vínculo com a Caixa.</p>
+    </div>
+  </section>
+)}
+
+<script>
+  const mega = document.querySelector<HTMLElement>('[data-mega]');
+  if (mega) {
+    const atualizar = () => {
+      const t = (k: string) => Date.parse(mega.dataset[k]!);
+      const agora = Date.now();
+      if (agora >= t('fim')) mega.remove();
+      else mega.dataset.fase = agora < t('apostas') ? 'apostas' : agora < t('sorteio') ? 'espera' : 'resultado';
+    };
+    atualizar();
+    window.setInterval(atualizar, 60000);
+  }
+</script>
+
+<style>
+  .mega { margin-top: 1.3rem; border-radius: 16px; overflow: hidden; background: var(--branco); border: 1px solid var(--borda); box-shadow: var(--sombra); }
+  .faixa { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; padding: 1.4rem 1.5rem; color: #fff; background: #0b5d3b; }
+  .faixa p { margin: 0; }
+  .selo { font-size: .85rem; color: #d5f0e2; }
+  h2 { margin: .15rem 0; color: #fff; font-size: clamp(1.6rem, 5vw, 2.3rem); line-height: 1.1; }
+  .premio { font-size: 1.1rem; }
+  .premio strong { color: #ffd95a; white-space: nowrap; }
+  .lado { display: grid; gap: .8rem; justify-items: start; }
+  .lado p strong { display: block; font-size: 1.1rem; }
+  .botao { display: inline-block; padding: .65rem 1.1rem; border-radius: 10px; background: #ffd95a; color: #111; font-weight: 700; text-decoration: none; }
+  .info { padding: 1.2rem 1.5rem 1.3rem; }
+  .info h3 { margin: 0 0 .5rem; font-size: 1.15rem; }
+  .info p { margin: 0 0 .7rem; max-width: 75ch; line-height: 1.55; }
+  .info .nota { margin: 0; color: var(--suave); font-size: .85rem; }
+  .mega[data-fase='apostas'] :is(.so-espera, .so-resultado):not(.so-apostas),
+  .mega[data-fase='espera'] :is(.so-apostas, .so-resultado):not(.so-espera),
+  .mega[data-fase='resultado'] :is(.so-apostas, .so-espera):not(.so-resultado) { display: none; }
+</style>

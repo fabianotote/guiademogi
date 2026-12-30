@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import CardLista from '../../components/CardLista.astro';
 import Busca from '../../components/Busca.astro';
+import MegaDaVirada from '../../components/MegaDaVirada.astro';
 import { negocios, categoriasComercio, ordenar, type Categoria } from '../../data/negocios';
 
 export function getStaticPaths() {
@@ -35,10 +36,12 @@ const jsonLd = {
     <h1>{categoria.icone} {categoria.nome} em Mogi das Cruzes</h1>
     <p class="sub">{categoria.descricao} {lista.length > 0 && `${resumo} em Mogi das Cruzes, com endereço, telefone e mapa.`}</p>
 
+    {categoria.slug === 'lotericas' && <MegaDaVirada />}
+
     {lista.length > 0 ? (
       <>
         <div style="margin-top:1.5rem"><Busca /></div>
-        <div class="lista" style="margin-top:1rem" data-embaralhar>{lista.map((n) => <CardLista negocio={n} />)}</div>
+        <div class="lista" id={categoria.slug} style="margin-top:1rem" data-embaralhar>{lista.map((n) => <CardLista negocio={n} />)}</div>
       </>
     ) : (
       <p style="margin-top:2rem">Ainda não há lugares nesta categoria. <a href="/anuncie/">Cadastre o seu negócio</a>.</p>
