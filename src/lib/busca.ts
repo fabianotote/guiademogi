@@ -1,7 +1,15 @@
 // Busca do guia: aceita frases inteiras, ex.: "onde fazer bolão da Mega da Virada em Mogi das Cruzes".
 import type { Negocio } from '../data/negocios';
 
-export const normalizar = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+// "Brás", "Braz" e "Vila Brás Cubas" são o mesmo bairro (no guia, sempre "Braz Cubas").
+export const normalizar = (s: string) =>
+  s
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/\bbraz\b/g, 'bras')
+    .replace(/\bcubaz\b/g, 'cubas')
+    .replace(/\bvila bras cubas\b/g, 'bras cubas');
 
 // Palavras que não ajudam a achar nada
 const IGNORAR = new Set(
