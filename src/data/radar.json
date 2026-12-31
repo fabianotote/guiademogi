@@ -1,6 +1,6 @@
 {
  "desde": "2026-11-01",
- "atualizado": "2026-12-30",
+ "atualizado": "2026-12-31",
  "itens": [
   {
    "id": "contrato-2026-149",
@@ -343,7 +343,7 @@
    "local": null,
    "tipo": "compra",
    "valor": 5829709.51,
-   "homologado": null,
+   "homologado": 4493249.28,
    "data": "2026-11-17",
    "fim": "2026-12-01",
    "modalidade": "Pregão - Eletrônico",
@@ -551,7 +551,7 @@
    "local": null,
    "tipo": "compra",
    "valor": 446409.6,
-   "homologado": null,
+   "homologado": 364416.0,
    "data": "2026-12-07",
    "fim": "2026-12-18",
    "modalidade": "Pregão - Eletrônico",
