@@ -1,0 +1,11 @@
+---
+// Atalho para as lojas dos shoppings; `ancora` leva direto a um tipo de loja
+import { shoppings } from '../data/shoppings';
+interface Props { texto: string; ancora?: string }
+const { texto, ancora = 'lojas' } = Astro.props;
+---
+<p class="atalho-shoppings">🏬 {texto} {shoppings.map((s, i) => <>{i > 0 && ' · '}<a href={`/negocio/${s.slug}/#${ancora}`}>{s.nome}</a></>)}</p>
+
+<style>
+  .atalho-shoppings { margin: 1.2rem 0 0; padding: .85rem 1.1rem; background: var(--branco); border: 1px solid var(--borda); border-radius: 12px; }
+</style>

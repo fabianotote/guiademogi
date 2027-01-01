@@ -1,0 +1,66 @@
+---
+// Lista de lojas dentro da ficha de um shopping (dados em src/data/shoppings.ts)
+import { buscaDaLoja, type Shopping } from '../data/shoppings';
+interface Props { shopping: Shopping }
+const { shopping: s } = Astro.props;
+const ancora = (g: string) => g.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-');
+const grupos = [...new Set(s.lojas.map((l) => l.grupo))].map((nome) => ({ nome, id: ancora(nome), lojas: s.lojas.filter((l) => l.grupo === nome) }));
+const data = s.consulta.split('-').reverse().join('/');
+---
+<section class="lojas" id="lojas">
+  <h2>Lojas do {s.nome}</h2>
+  <p class="fonte">{s.lojas.length} lojas e quiosques, segundo o <a href={s.fonte} target="_blank" rel="noopener">site do shopping</a>, consultado em {data}. Alguma pode ter mudado ou fechado: confirme antes de ir.</p>
+  <input class="busca" type="search" id="busca-loja" placeholder="Buscar loja ou tipo, ex.: ótica" aria-label="Buscar loja no shopping" />
+  <nav class="atalhos" aria-label="Tipos de loja">
+    {grupos.map((g) => <a class="chip" href={`#${g.id}`}>{g.nome} ({g.lojas.length})</a>)}
+  </nav>
+  <p class="nada" id="nenhuma-loja" hidden>Nenhuma loja encontrada. Tente outra palavra.</p>
+  {grupos.map((g) => (
+    <section class="grupo" id={g.id} data-grupo>
+      <h3>{g.nome}</h3>
+      <ul>
+        {g.lojas.map((l) => (
+          <li id={`loja-${l.id}`} data-loja={buscaDaLoja(l, s)}>
+            <strong>{l.ficha ? <a href={`/negocio/${l.ficha}/`}>{l.nome}</a> : l.nome}</strong>
+            {l.tipo.toLowerCase() !== g.nome.toLowerCase() && <span>{l.tipo}</span>}
+            {l.local && <span>{l.local}</span>}
+            {l.fones && <span>{l.fones.map((f, i) => <>{i > 0 && ' / '}<a href={`tel:${f.replace(/ ramal.*/, '').replace(/\D/g, '')}`}>{f}</a></>)}</span>}
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+</section>
+
+<script>
+  import { combina } from '../lib/busca';
+  const campo = document.getElementById('busca-loja') as HTMLInputElement | null;
+  const nenhuma = document.getElementById('nenhuma-loja');
+  campo?.addEventListener('input', () => {
+    let total = 0;
+    document.querySelectorAll<HTMLElement>('[data-grupo]').forEach((grupo) => {
+      let visiveis = 0;
+      grupo.querySelectorAll<HTMLElement>('[data-loja]').forEach((loja) => {
+        loja.hidden = !combina(loja.dataset.loja ?? '', campo.value);
+        if (!loja.hidden) visiveis++;
+      });
+      grupo.hidden = visiveis === 0;
+      total += visiveis;
+    });
+    if (nenhuma) nenhuma.hidden = total > 0;
+  });
+</script>
+
+<style>
+  .lojas { margin-top: 2.5rem; }
+  .fonte { color: var(--suave); max-width: 75ch; }
+  .atalhos { display: flex; flex-wrap: wrap; gap: .45rem; margin: 1rem 0 .5rem; }
+  .atalhos a { text-decoration: none; }
+  .grupo { scroll-margin-top: 5rem; }
+  .grupo h3 { margin: 1.6rem 0 .6rem; font-size: 1.2rem; }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .6rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); }
+  li { display: flex; flex-direction: column; gap: .1rem; padding: .75rem .9rem; background: var(--branco); border: 1px solid var(--borda); border-radius: 12px; scroll-margin-top: 5rem; }
+  li:target { border-color: var(--principal); box-shadow: 0 0 0 2px var(--principal); }
+  li span { color: var(--suave); font-size: .9rem; overflow-wrap: anywhere; }
+  [hidden] { display: none; }
+</style>

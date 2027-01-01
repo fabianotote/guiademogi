@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import CardNegocio from '../../components/CardNegocio.astro';
 import CardCategoria from '../../components/CardCategoria.astro';
+import AtalhoShoppings from '../../components/AtalhoShoppings.astro';
 import Busca from '../../components/Busca.astro';
 import { negocios, categoriasComida, ordenar } from '../../data/negocios';
 
@@ -14,6 +15,8 @@ const total = (slug: string) => negocios.filter((n) => n.categoria === slug).len
     <nav class="migalha"><a href="/">Início</a> › Onde comer</nav>
     <h1>Onde comer em Mogi das Cruzes</h1>
     <p class="sub">Restaurantes, bares, cafés e lanchonetes da cidade.</p>
+
+    <AtalhoShoppings texto="Onde comer nos shoppings:" ancora="alimentacao" />
 
     <h2>Categorias</h2>
     <div class="grid-cat">

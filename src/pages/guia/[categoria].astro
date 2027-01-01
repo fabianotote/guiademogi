@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import CardLista from '../../components/CardLista.astro';
 import Busca from '../../components/Busca.astro';
+import AtalhoShoppings from '../../components/AtalhoShoppings.astro';
 import MegaDaVirada from '../../components/MegaDaVirada.astro';
 import { negocios, categoriasComercio, ordenar, type Categoria } from '../../data/negocios';
 
@@ -44,6 +45,7 @@ const jsonLd = {
     <p class="sub">{categoria.descricao} {lista.length > 0 && `${resumo} em Mogi das Cruzes, com endereço, telefone e mapa.`}</p>
 
     {categoria.slug === 'lotericas' && <MegaDaVirada />}
+    {categoria.slug === 'compras' && <AtalhoShoppings texto="Veja também as lojas dos shoppings:" />}
 
     {lista.length > 0 ? (
       <>

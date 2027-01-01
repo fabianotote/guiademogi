@@ -1,6 +1,8 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { negocios, categoriaPorSlug, isComida, type Negocio } from '../../data/negocios';
+import LojasShopping from '../../components/LojasShopping.astro';
+import { shoppingPorSlug } from '../../data/shoppings';
 import CardOferta from '../../components/CardOferta.astro';
 import { ofertasValidas } from '../../data/ofertas';
 
@@ -10,6 +12,11 @@ export function getStaticPaths() {
 
 const { negocio: n } = Astro.props as { negocio: Negocio };
 const cat = categoriaPorSlug(n.categoria);
+const shopping = shoppingPorSlug(n.slug);
+const titulo = shopping ? `Lojas do ${n.nome} em Mogi das Cruzes` : `${n.nome} - ${n.bairro}`;
+const descricao = shopping
+  ? `Lista de lojas do ${n.nome}, em Mogi das Cruzes: ${shopping.lojas.length} lojas, restaurantes e serviços, com localização e telefone.`
+  : `${n.nome} em ${n.bairro}, Mogi das Cruzes. ${n.descricao}`;
 const secao = isComida(n) ? { href: '/onde-comer/', nome: 'Onde comer' } : { href: '/guia/', nome: 'Guia comercial' };
 const mapa = n.mapa ?? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${n.endereco}, Mogi das Cruzes - SP`)}`;
 const pagina = new URL(`/negocio/${n.slug}/`, Astro.site).toString();
@@ -38,7 +45,7 @@ const nomeVerificacao = {
 // Dados estruturados para o Google (rich results)
 const jsonLd = {
   '@context': 'https://schema.org',
-  '@type': isComida(n) ? 'Restaurant' : 'LocalBusiness',
+  '@type': shopping ? 'ShoppingCenter' : isComida(n) ? 'Restaurant' : 'LocalBusiness',
   '@id': pagina,
   name: n.nome,
   description: n.descricao,
@@ -100,7 +107,7 @@ const breadcrumb = {
   ],
 };
 ---
-<Base title={`${n.nome} - ${n.bairro}`} description={`${n.nome} em ${n.bairro}, Mogi das Cruzes. ${n.descricao}`}>
+<Base title={titulo} description={descricao}>
   <script type="application/ld+json" set:html={JSON.stringify(ldPrincipal)} />
   <script type="application/ld+json" set:html={JSON.stringify(breadcrumb)} />
   <div class="container pagina">
@@ -152,6 +159,8 @@ const breadcrumb = {
         </div>
       </aside>
     </div>
+
+    {shopping && <LojasShopping shopping={shopping} />}
 
     {ofertasDaEmpresa.length > 0 && (
       <section class="ofertas-empresa">

@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import CardNegocio from '../components/CardNegocio.astro';
+import { shoppings, buscaDaLoja } from '../data/shoppings';
 import { mega } from '../data/megaDaVirada';
 import { negocios, ordenar } from '../data/negocios';
 
@@ -27,6 +28,16 @@ const bairros = [...new Set(negocios.map((n) => n.bairro))].sort((a, b) => a.loc
     </a>
     <p class="contagem" id="contagem" aria-live="polite"></p>
     <div class="grid">{lista.map((n) => <CardNegocio negocio={n} />)}</div>
+    <section id="nos-shoppings" hidden>
+      <h2>Lojas nos shoppings</h2>
+      <ul class="lojas">
+        {shoppings.map((s) => s.lojas.filter((l) => !l.ficha).map((l) => (
+          <li data-loja={buscaDaLoja(l, s)} data-bairro={negocios.find((n) => n.slug === s.slug)?.bairro} hidden>
+            <a href={`/negocio/${s.slug}/#loja-${l.id}`}><strong>{l.nome}</strong><span>{s.nome}{l.local && ` · ${l.local}`}</span></a>
+          </li>
+        )))}
+      </ul>
+    </section>
     <p class="vazio" id="vazio">Nada encontrado. Tente outra palavra ou outro bairro.</p>
   </div>
 </Base>
@@ -39,6 +50,8 @@ const bairros = [...new Set(negocios.map((n) => n.bairro))].sort((a, b) => a.loc
   const destaque = form.elements.namedItem('destaque') as HTMLInputElement;
   const contagem = document.getElementById('contagem') as HTMLElement;
   const vazio = document.getElementById('vazio') as HTMLElement;
+  const nosShoppings = document.getElementById('nos-shoppings') as HTMLElement;
+  const lojas = Array.from(document.querySelectorAll<HTMLElement>('[data-loja]'));
   const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-busca]'));
 
   // Lê a busca vinda da home (?q=...&bairro=...&destaque=1)
@@ -62,8 +75,27 @@ const bairros = [...new Set(negocios.map((n) => n.bairro))].sort((a, b) => a.loc
       card.style.display = ok ? '' : 'none';
       if (ok) total++;
     }
+    // Lojas dos shoppings só aparecem quando há uma busca digitada
+    let emShopping = 0;
+    for (const loja of lojas) {
+      loja.hidden = !(
+        q.value.trim().length >= 2 &&
+        !destaque.checked &&
+        (!bairro.value || loja.dataset.bairro === bairro.value) &&
+        combina(loja.dataset.loja ?? '', q.value)
+      );
+      if (!loja.hidden) emShopping++;
+    }
+    nosShoppings.hidden = emShopping === 0;
+
     contagem.textContent = total === 1 ? '1 resultado' : `${total} resultados`;
-    vazio.style.display = total ? 'none' : 'block';
+    if (emShopping) {
+      const link = document.createElement('a');
+      link.href = '#nos-shoppings';
+      link.textContent = emShopping === 1 ? '1 loja em shopping' : `${emShopping} lojas em shoppings`;
+      contagem.append(' e ', link);
+    }
+    vazio.style.display = total || emShopping ? 'none' : 'block';
 
     const novos = new URLSearchParams();
     if (q.value.trim()) novos.set('q', q.value.trim());
@@ -89,6 +121,10 @@ const bairros = [...new Set(negocios.map((n) => n.bairro))].sort((a, b) => a.loc
   .mega-resultado { display: block; margin: 1rem 0; padding: 1rem 1.2rem; border-radius: 12px; background: #0b5d3b; color: #fff; text-decoration: none; }
   .mega-resultado[hidden] { display: none; }
   .mega-resultado strong { display: block; color: #ffd95a; }
+  .lojas { list-style: none; margin: 0; padding: 0; display: grid; gap: .6rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); }
+  .lojas li[hidden], #nos-shoppings[hidden] { display: none; }
+  .lojas a { display: flex; flex-direction: column; padding: .75rem .9rem; background: var(--branco); border: 1px solid var(--borda); border-radius: 12px; color: inherit; text-decoration: none; }
+  .lojas span { color: var(--suave); font-size: .9rem; }
   .contagem { color: var(--suave); margin: .5rem 0 1rem; }
   @media (max-width: 720px) {
     .filtros { grid-template-columns: 1fr; }

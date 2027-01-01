@@ -1,4 +1,5 @@
 import type { APIRoute } from 'astro';
+import { shoppings } from '../data/shoppings';
 import { mega } from '../data/megaDaVirada';
 import { dicas, categoriasDicas, ordenarDicas } from '../data/dicas';
 import { negocios, categoriasComida, categoriasComercio, ordenar, type Categoria } from '../data/negocios';
@@ -36,6 +37,15 @@ export const GET: APIRoute = ({ site }) => {
 
   secao('Onde comer', categoriasComida, '/onde-comer/');
   secao('Guia comercial', categoriasComercio, '/guia/');
+
+  for (const s of shoppings) {
+    linhas.push('');
+    linhas.push(`## Lojas do ${s.nome}`);
+    linhas.push('');
+    linhas.push(`Segundo o site do shopping em ${s.consulta.split('-').reverse().join('/')}. Localização e telefones: ${base}/negocio/${s.slug}/`);
+    linhas.push('');
+    for (const g of new Set(s.lojas.map((l) => l.grupo))) linhas.push(`- ${g}: ${s.lojas.filter((l) => l.grupo === g).map((l) => l.nome).join(', ')}.`);
+  }
 
   if (dicas.length) {
     linhas.push('');
