@@ -33,7 +33,7 @@ const bairros = [...new Set(negocios.map((n) => n.bairro))].sort((a, b) => a.loc
       <ul class="lojas">
         {shoppings.map((s) => s.lojas.filter((l) => !l.ficha).map((l) => (
           <li data-loja={buscaDaLoja(l, s)} data-bairro={negocios.find((n) => n.slug === s.slug)?.bairro} hidden>
-            <a href={`/negocio/${s.slug}/#loja-${l.id}`}><strong>{l.nome}</strong><span>{s.nome}{l.local && ` · ${l.local}`}</span></a>
+            <a href={`/negocio/${s.slug}/#loja-${l.id}`}><strong>{l.nome}</strong>{l.descricao}<span>{s.nome}{l.local && ` · ${l.local}`}</span></a>
           </li>
         )))}
       </ul>
