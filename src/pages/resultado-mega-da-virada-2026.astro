@@ -1,0 +1,62 @@
+---
+import Base from '../layouts/Base.astro';
+import { mega } from '../data/megaDaVirada';
+
+const numeros = mega.dezenas.join(' - ');
+const titulo = 'Resultado da Mega da Virada 2026: números sorteados';
+const descricao = `Resultado da Mega da Virada 2026, concurso ${mega.concurso}: ${numeros}. Sorteio de 1º de janeiro de 2027. Veja o prêmio e como conferir sua aposta.`;
+const url = new URL(mega.link, Astro.site).toString();
+const inicio = new URL('/', Astro.site).toString();
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: titulo,
+  description: descricao,
+  url,
+  mainEntityOfPage: url,
+  inLanguage: 'pt-BR',
+  datePublished: '2027-01-01',
+  dateModified: mega.atualizado,
+  author: { '@type': 'Organization', name: 'Guia de Mogi', url: inicio },
+  publisher: { '@type': 'Organization', name: 'Guia de Mogi', url: inicio, logo: new URL('/logo.png', Astro.site).toString() },
+};
+---
+<Base title={titulo} description={descricao}>
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  <article class="container pagina">
+    <nav class="migalha"><a href="/">Início</a> › <a href="/guia/lotericas/">Lotéricas</a> › Resultado da Mega da Virada 2026</nav>
+    <h1>Resultado da Mega da Virada 2026</h1>
+    <p class="sub">Os números sorteados no concurso {mega.concurso} da Mega-Sena, em 1º de janeiro de 2027, foram <strong>{numeros}</strong>.</p>
+
+    <div class="painel">
+      <p>Concurso {mega.concurso}</p>
+      <ul aria-label="Números sorteados">{mega.dezenas.map((d) => <li>{d}</li>)}</ul>
+      <p>Prêmio principal: <strong>{mega.premio}</strong></p>
+    </div>
+
+    <p>Na ordem do sorteio, as dezenas saíram assim: {mega.ordemSorteio.join(' - ')}. A ordem não muda nada na conferência da aposta.</p>
+
+    <h2>Quem ganhou a Mega da Virada 2026?</h2>
+    <p>Até a atualização desta página, em 1º de janeiro de 2027, não encontramos a divulgação do número de ganhadores nem das cidades premiadas. Acompanhe no <a href="https://loterias.caixa.gov.br/Paginas/Mega-Sena.aspx" target="_blank" rel="noopener">site das Loterias Caixa</a>.</p>
+    <p>O prêmio principal não acumula. Se ninguém acertar os seis números, ele é dividido entre quem acertou cinco, e assim por diante.</p>
+
+    <h2>Como conferir a aposta e receber o prêmio</h2>
+    <p>Compare os números do seu recibo com as seis dezenas acima. Ganha quem acertou quatro (quadra), cinco (quina) ou seis números (sena). O prazo para retirar o prêmio é de 90 dias a partir do sorteio.</p>
+    <p>Guarde o recibo em lugar seguro. No bolão, cada participante usa o próprio recibo de cota.</p>
+    <p>Para conferir pessoalmente, veja as <a href="/guia/lotericas/">lotéricas em Mogi das Cruzes</a>, com endereço e mapa. Ligue antes: no feriado, muitas podem estar fechadas.</p>
+
+    <p class="nota">Fontes: <a href="https://www.infomoney.com.br/consumo/mega-da-virada-2026-resultado/" target="_blank" rel="noopener">InfoMoney</a> e <a href="https://sbtnews.sbt.com.br/noticia/economia/mega-da-virada-2026-veja-numeros-sorteados-e-resultado" target="_blank" rel="noopener">SBT News</a>. Confira sempre o resultado oficial na Caixa. O Guia de Mogi não vende apostas nem tem vínculo com a Caixa. Proibido para menores de 18 anos.</p>
+  </article>
+</Base>
+
+<style>
+  article > p { max-width: 75ch; line-height: 1.6; }
+  h2 { margin: 1.8rem 0 .5rem; font-size: 1.35rem; }
+  .painel { margin: 1.3rem 0; padding: 1.5rem; border-radius: 16px; background: #0b5d3b; color: #fff; text-align: center; }
+  .painel p { margin: 0; }
+  .painel strong { color: #ffd95a; white-space: nowrap; }
+  ul { display: flex; flex-wrap: wrap; justify-content: center; gap: .7rem; margin: 1rem 0; padding: 0; list-style: none; }
+  li { display: grid; place-items: center; width: 3.6rem; height: 3.6rem; border-radius: 50%; background: #fff; color: #0b5d3b; font-size: 1.5rem; font-weight: 800; }
+  .nota { margin-top: 1.8rem; color: var(--suave); font-size: .85rem; }
+</style>

@@ -16,13 +16,13 @@ export type Banner = {
 
 export const banners: Banner[] = [
   {
-    titulo: 'Mega da Virada: R$ 1 bilhão',
-    texto: 'Aposte até 31/12, às 22h. Prêmio estimado.',
-    link: '/guia/lotericas/',
-    chamada: 'Ver lotéricas em Mogi',
+    titulo: 'Resultado da Mega da Virada',
+    texto: 'Números sorteados: 05 - 15 - 35 - 49 - 54 - 59',
+    link: '/resultado-mega-da-virada-2026/',
+    chamada: 'Ver resultado',
     icone: 'estrela',
     cor: '#0b5d3b',
-    ate: '2026-12-31T22:00:00-03:00',
+    ate: '2027-01-08T00:00:00-03:00',
   },
   {
     titulo: 'Atendimento com IA no WhatsApp',

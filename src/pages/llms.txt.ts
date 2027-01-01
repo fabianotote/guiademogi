@@ -1,4 +1,5 @@
 import type { APIRoute } from 'astro';
+import { mega } from '../data/megaDaVirada';
 import { dicas, categoriasDicas, ordenarDicas } from '../data/dicas';
 import { negocios, categoriasComida, categoriasComercio, ordenar, type Categoria } from '../data/negocios';
 
@@ -52,6 +53,11 @@ export const GET: APIRoute = ({ site }) => {
       }
     }
   }
+
+  linhas.push('');
+  linhas.push('## Resultado da Mega da Virada 2026');
+  linhas.push('');
+  linhas.push(`- [Resultado da Mega da Virada 2026](${base}${mega.link}): concurso ${mega.concurso}, sorteio de 1º de janeiro de 2027. Números sorteados: ${mega.dezenas.join(' - ')}.`);
 
   linhas.push('');
   linhas.push('## Anunciar');

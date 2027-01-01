@@ -1,4 +1,5 @@
 ---
+import { mega } from '../data/megaDaVirada';
 // Banner e texto da Mega da Virada 2026 (concurso 3100), na página de Lotéricas.
 // Troca de fase sozinho no navegador; depois de FIM não aparece mais. Pode ser apagado em janeiro/2027.
 // Fontes (30/12/2026): API Loterias Caixa (data e prêmio estimado), CNN Brasil, InfoMoney e Folhapress (prazos e preço).
@@ -14,14 +15,16 @@ const fase = agora < Date.parse(APOSTAS_ATE) ? 'apostas' : agora < Date.parse(SO
       <div>
         <p class="selo">🍀 Concurso 3100</p>
         <h2 id="mega-titulo">Mega da Virada 2026</h2>
-        <p class="premio">Prêmio estimado em <strong>R$ 1 bilhão</strong></p>
+        <p class="premio so-apostas so-espera">Prêmio estimado em <strong>R$ 1 bilhão</strong></p>
+        <p class="premio so-resultado">Números sorteados: <strong>{mega.dezenas.join(' - ')}</strong></p>
       </div>
       <div class="lado">
         <p class="so-apostas"><strong>Aposte até 31/12, às 22h</strong>Sorteio em 1º de janeiro, às 11h</p>
         <p class="so-espera"><strong>Apostas encerradas</strong>Sorteio em 1º de janeiro, às 11h</p>
-        <p class="so-resultado"><strong>Já apostou?</strong>Confira o resultado no site da Caixa</p>
+        <p class="so-resultado"><strong>Já apostou?</strong>Confira os números sorteados</p>
         <a class="so-apostas botao" href="#lotericas">Ver lotéricas em Mogi</a>
-        <a class="so-espera so-resultado botao" href="https://loterias.caixa.gov.br/Paginas/Mega-Sena.aspx" target="_blank" rel="noopener">Ver resultado na Caixa</a>
+        <a class="so-espera botao" href="https://loterias.caixa.gov.br/Paginas/Mega-Sena.aspx" target="_blank" rel="noopener">Ver resultado na Caixa</a>
+        <a class="so-resultado botao" href={mega.link}>Ver resultado completo</a>
       </div>
     </div>
     <div class="info so-apostas">

@@ -1,6 +1,7 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
+import { mega } from './src/data/megaDaVirada.ts';
 import { negocios } from './src/data/negocios.ts';
 
 const SITE = 'https://guiademogi.com.br';
@@ -12,6 +13,7 @@ for (const n of negocios) {
 }
 const ultima = [...lastmod.values()].sort().at(-1);
 if (ultima) lastmod.set(`${SITE}/como-verificamos/`, ultima);
+lastmod.set(`${SITE}${mega.link}`, mega.atualizado);
 
 export default defineConfig({
   site: SITE,
