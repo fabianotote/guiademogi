@@ -387,6 +387,27 @@
     "nome": "O Diário de Mogi",
     "url": "https://www.odiariodemogi.net.br/esportes/ingressos-gratuitos-para-a-copinha-2027-em-mogi-das-cruzes-estao-disponiveis/"
    }
+  },
+  {
+   "id": "mogi-basquete-joga-em-casa-pelo-nbb-1",
+   "titulo": "Mogi Basquete joga em casa pelo NBB",
+   "categoria": "esporte",
+   "resumo": "Partida do Mogi Basquete diante da torcida, pelo campeonato nacional. Adversário não informado pela fonte.",
+   "local": "Ginásio Hugo Ramos",
+   "endereco": "Hugão",
+   "preco": "Valores no site de ingressos",
+   "datas": [
+    {
+     "inicio": "2027-01-09T18:00",
+     "fim": "2027-01-09T21:00",
+     "link": "https://mogibasquete.eleventickets.com/",
+     "hora": "inicio"
+    }
+   ],
+   "fonte": {
+    "nome": "O Diário de Mogi",
+    "url": "https://www.odiariodemogi.net.br/alto-tiete/mogi-basquete-vence-o-brasilia-por-121-a-70-e-fecha-primeiro-turno-do-nbb-na-lideranca/"
+   }
   }
  ],
  "avisos": [
