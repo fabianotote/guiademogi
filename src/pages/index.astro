@@ -106,10 +106,9 @@ const jsonLd = {
 
   <!-- Computador -->
   <div class="container so-desktop">
-    <FaixaOfertas />
-
     <h2>Busque no guia</h2>
-    <div><Busca /></div>
+    <div data-busca-home><Busca /></div>
+    <div data-ofertas-home><FaixaOfertas /></div>
     <div class="grid" style="margin-top:1rem">
       {ordenar(negocios).map((n) => <CardNegocio negocio={n} />)}
     </div>
@@ -140,6 +139,15 @@ const jsonLd = {
     </section>
   </div>
 </Base>
+
+<script>
+  // Durante a busca, esconde as ofertas para o resultado aparecer logo abaixo do campo
+  const campo = document.querySelector<HTMLInputElement>('[data-busca-home] input');
+  const ofertas = document.querySelector<HTMLElement>('[data-ofertas-home]');
+  campo?.addEventListener('input', () => {
+    if (ofertas) ofertas.hidden = campo.value.trim() !== '';
+  });
+</script>
 
 <style>
   .hero { background: radial-gradient(circle at 85% 20%, #1c2a35 0%, var(--preto) 60%); color: #fff; padding: 4rem 0 3.5rem; }
