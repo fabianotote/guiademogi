@@ -1,0 +1,42 @@
+---
+// "Empresas parecidas": mesma categoria e mesmo bairro; sem nenhuma no bairro, mesma categoria na cidade.
+import { negocios, categoriaPorSlug, type Negocio } from '../data/negocios';
+
+interface Props {
+  negocio: Negocio;
+  max?: number;
+}
+const { negocio: n, max = 4 } = Astro.props;
+const cat = categoriaPorSlug(n.categoria);
+
+// Começa pelo negócio seguinte da lista, para os links não caírem sempre nas mesmas empresas
+const i = negocios.findIndex((x) => x.slug === n.slug);
+const outras = [...negocios.slice(i + 1), ...negocios.slice(0, i)].filter((x) => x.categoria === n.categoria);
+const emComum = (x: Negocio) => (x.tags ?? []).filter((t) => n.tags?.includes(t)).length;
+const porTags = (lista: Negocio[]) => [...lista].sort((a, b) => emComum(b) - emComum(a));
+
+const noBairro = outras.filter((x) => x.bairro === n.bairro);
+const lista = porTags(noBairro.length ? noBairro : outras).slice(0, max);
+const titulo = noBairro.length ? `Empresas parecidas no bairro ${n.bairro}` : `${cat?.nome} em outros bairros de Mogi`;
+---
+{lista.length > 0 && (
+  <section class="parecidas">
+    <h2>{titulo}</h2>
+    <ul>
+      {lista.map((x) => (
+        <li>
+          <a href={`/negocio/${x.slug}/`}>{x.nome}</a>
+          <span>{x.descricao}</span>
+        </li>
+      ))}
+    </ul>
+  </section>
+)}
+
+<style>
+  .parecidas { margin-top: 2.5rem; }
+  ul { list-style: none; margin: 1rem 0 0; padding: 0; display: grid; gap: .75rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); }
+  li { background: var(--branco); border: 1px solid var(--borda); border-radius: var(--raio); padding: .9rem 1.1rem; }
+  a { display: block; font-weight: 600; }
+  span { display: block; margin-top: .25rem; font-size: .9rem; color: var(--suave); }
+</style>

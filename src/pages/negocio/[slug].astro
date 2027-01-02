@@ -5,6 +5,8 @@ import LojasShopping from '../../components/LojasShopping.astro';
 import { shoppingPorSlug } from '../../data/shoppings';
 import CardOferta from '../../components/CardOferta.astro';
 import { ofertasValidas } from '../../data/ofertas';
+import { seo } from '../../data/seo';
+import Parecidas from '../../components/Parecidas.astro';
 
 export function getStaticPaths() {
   return negocios.map((negocio) => ({ params: { slug: negocio.slug }, props: { negocio } }));
@@ -17,6 +19,7 @@ const titulo = shopping ? `Lojas do ${n.nome} em Mogi das Cruzes` : `${n.nome} -
 const descricao = shopping
   ? `Lista de lojas do ${n.nome}, em Mogi das Cruzes: ${shopping.lojas.length} lojas, restaurantes e serviços, com localização e telefone.`
   : `${n.nome} em ${n.bairro}, Mogi das Cruzes. ${n.descricao}`;
+const seoFicha = seo[n.slug]; // texto próprio para o Google, quando houver
 const secao = isComida(n) ? { href: '/onde-comer/', nome: 'Onde comer' } : { href: '/guia/', nome: 'Guia comercial' };
 const mapa = n.mapa ?? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${n.endereco}, Mogi das Cruzes - SP`)}`;
 const pagina = new URL(`/negocio/${n.slug}/`, Astro.site).toString();
@@ -107,7 +110,7 @@ const breadcrumb = {
   ],
 };
 ---
-<Base title={titulo} description={descricao}>
+<Base title={seoFicha?.titulo ?? titulo} description={seoFicha?.descricao ?? descricao} semMarca={Boolean(seoFicha)}>
   <script type="application/ld+json" set:html={JSON.stringify(ldPrincipal)} />
   <script type="application/ld+json" set:html={JSON.stringify(breadcrumb)} />
   <div class="container pagina">
@@ -168,6 +171,8 @@ const breadcrumb = {
         <div class="grade-ofertas">{ofertasDaEmpresa.map((o) => <CardOferta oferta={o} negocio={n} />)}</div>
       </section>
     )}
+
+    {!n.destaque && <Parecidas negocio={n} />}
 
     <p class="aviso">É o dono deste negócio? <a href="/anuncie/">Atualize as informações ou destaque sua empresa</a>.</p>
   </div>
