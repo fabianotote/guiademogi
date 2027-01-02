@@ -324,6 +324,69 @@
      "link": "https://www.sympla.com.br/evento/transforme-seu-dp-num-rh-realmente-estrategico/3614024"
     }
    ]
+  },
+  {
+   "id": "copinha-2027-03-jan",
+   "titulo": "Copinha 2027 no Nogueirão",
+   "categoria": "esporte",
+   "resumo": "8h45: União Mogi x Barra-SC. 11h: Vasco x Camaçariense-BA. Reserve o ingresso antes, pela internet.",
+   "local": "Estádio Francisco Ribeiro Nogueira",
+   "endereco": "Nogueirão",
+   "preco": "Gratuito, com reserva obrigatória",
+   "datas": [
+    {
+     "inicio": "2027-01-03T08:45",
+     "fim": "2027-01-03T13:00",
+     "link": "https://fpf.soudaliga.com.br/",
+     "hora": "inicio"
+    }
+   ],
+   "fonte": {
+    "nome": "O Diário de Mogi",
+    "url": "https://www.odiariodemogi.net.br/esportes/ingressos-gratuitos-para-a-copinha-2027-em-mogi-das-cruzes-estao-disponiveis/"
+   }
+  },
+  {
+   "id": "copinha-2027-06-jan",
+   "titulo": "Copinha 2027 no Nogueirão",
+   "categoria": "esporte",
+   "resumo": "12h45: União Mogi x Camaçariense-BA. 15h: Barra-SC x Vasco. Reserve o ingresso antes, pela internet.",
+   "local": "Estádio Francisco Ribeiro Nogueira",
+   "endereco": "Nogueirão",
+   "preco": "Gratuito, com reserva obrigatória",
+   "datas": [
+    {
+     "inicio": "2027-01-06T12:45",
+     "fim": "2027-01-06T17:00",
+     "link": "https://fpf.soudaliga.com.br/",
+     "hora": "inicio"
+    }
+   ],
+   "fonte": {
+    "nome": "O Diário de Mogi",
+    "url": "https://www.odiariodemogi.net.br/esportes/ingressos-gratuitos-para-a-copinha-2027-em-mogi-das-cruzes-estao-disponiveis/"
+   }
+  },
+  {
+   "id": "copinha-2027-09-jan",
+   "titulo": "Copinha 2027 no Nogueirão",
+   "categoria": "esporte",
+   "resumo": "10h30: União Mogi x Vasco. 12h45: Camaçariense-BA x Barra-SC. Reserve o ingresso antes, pela internet.",
+   "local": "Estádio Francisco Ribeiro Nogueira",
+   "endereco": "Nogueirão",
+   "preco": "Gratuito, com reserva obrigatória",
+   "datas": [
+    {
+     "inicio": "2027-01-09T10:30",
+     "fim": "2027-01-09T14:45",
+     "link": "https://fpf.soudaliga.com.br/",
+     "hora": "inicio"
+    }
+   ],
+   "fonte": {
+    "nome": "O Diário de Mogi",
+    "url": "https://www.odiariodemogi.net.br/esportes/ingressos-gratuitos-para-a-copinha-2027-em-mogi-das-cruzes-estao-disponiveis/"
+   }
   }
  ],
  "avisos": [

@@ -16,6 +16,7 @@ const categoria = categoriasAgenda.find((c) => c.slug === e.categoria)?.nome;
     {!compacto && <p>{e.resumo}</p>}
     <p class="meta">{e.local}{!compacto && ` · ${e.endereco}`}</p>
     {!compacto && outras.length > 0 && <p class="meta">Outras datas: {outras.map((d) => diaCurto(d.inicio)).join('; ')}</p>}
+    {!compacto && e.fonte && <p class="meta fonte">Fonte: <a href={e.fonte.url} target="_blank" rel="noopener">{e.fonte.nome}</a></p>}
     <p class="pe"><strong>{e.preco}</strong>{!compacto && <span>{categoria}</span>}</p>
   </div>
 </article>
@@ -35,6 +36,7 @@ const categoria = categoriasAgenda.find((c) => c.slug === e.categoria)?.nome;
   .quando { font-weight: 600; }
   .quando::first-letter { text-transform: uppercase; }
   .meta { font-size: .9rem; color: var(--suave); }
+  .fonte a { position: relative; z-index: 1; color: inherit; }
   .pe { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .2rem 1rem; margin-top: auto; padding-top: .2rem; font-size: .9rem; }
   .pe span { color: var(--suave); }
 </style>

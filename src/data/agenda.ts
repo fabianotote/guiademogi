@@ -3,12 +3,14 @@
 // Cada data sai do ar sozinha depois do fim (no build e também no navegador).
 import dados from './agenda.json';
 
-export type DataEvento = { inicio: string; fim: string; link: string };
+// hora: 'inicio' = a fonte só diz quando começa (fim estimado, não aparece); 'sem' = a fonte não diz o horário
+export type DataEvento = { inicio: string; fim: string; link: string; hora?: 'inicio' | 'sem' };
+export type Fonte = { nome: string; url: string };
 export type Evento = {
   id: string; titulo: string; categoria: string; resumo: string;
-  local: string; endereco: string; preco: string; datas: DataEvento[];
+  local: string; endereco: string; preco: string; datas: DataEvento[]; fonte?: Fonte;
 };
-export type Aviso = { id: string; titulo: string; bairros: string[]; resumo: string; inicio: string; fim: string; link: string };
+export type Aviso = { id: string; titulo: string; bairros: string[]; resumo: string; inicio: string; fim: string; link: string; fonte?: Fonte };
 
 export const categoriasAgenda = [
   { slug: 'musica', nome: 'Música' },
@@ -49,6 +51,6 @@ export const hora = (iso: string) => `${Number(iso.slice(11, 13))}h${iso.slice(1
 /** "sex, 22 jan, das 20h às 22h" ou "sex, 8 jan a dom, 10 jan" */
 export const quando = (d: DataEvento) =>
   d.inicio.slice(0, 10) === d.fim.slice(0, 10)
-    ? `${diaCurto(d.inicio)}, das ${hora(d.inicio)} às ${hora(d.fim)}`
+    ? d.hora === 'sem' ? diaCurto(d.inicio) : d.hora === 'inicio' ? `${diaCurto(d.inicio)}, a partir das ${hora(d.inicio)}` : `${diaCurto(d.inicio)}, das ${hora(d.inicio)} às ${hora(d.fim)}`
     : `${diaCurto(d.inicio)} a ${diaCurto(d.fim)}`;
 export const mes = (iso: string) => meses[Number(iso.slice(5, 7)) - 1];
