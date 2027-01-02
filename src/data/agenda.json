@@ -410,41 +410,5 @@
    }
   }
  ],
- "avisos": [
-  {
-   "id": "semae-2026-12-23",
-   "titulo": "Possível falta d’água",
-   "bairros": [
-    "Parque Morumbi",
-    "Conjunto São Sebastião"
-   ],
-   "resumo": "Troca de válvulas das 8h às 12h. Previsão de normalização no fim da noite.",
-   "inicio": "2026-12-23T08:00",
-   "fim": "2026-12-23T23:59",
-   "link": "https://semae.sp.gov.br/manutencao-suspendera-temporariamente-abastecimento-de-agua-na-regiao-do-parque-morumbi-nesta-quarta-23-12/"
-  },
-  {
-   "id": "semae-2026-12-17",
-   "titulo": "Interrupção no fornecimento",
-   "bairros": [
-    "Jardim Boa Vista",
-    "Biritiba Ussu"
-   ],
-   "resumo": "Manutenção emergencial das 6h às 12h. Água voltando aos poucos até a madrugada do dia 18.",
-   "inicio": "2026-12-17T06:00",
-   "fim": "2026-12-18T06:00",
-   "link": "https://semae.sp.gov.br/semae-fara-manutencao-emergencial-no-reservatorio-do-boa-vista-nesta-quinta-feira-17-12/"
-  },
-  {
-   "id": "semae-2026-12-15",
-   "titulo": "Possível falta d’água",
-   "bairros": [
-    "Região do reservatório Santa Tereza"
-   ],
-   "resumo": "Manutenção da Sabesp das 20h às 4h. Previsão de normalização na manhã do dia 16.",
-   "inicio": "2026-12-15T20:00",
-   "fim": "2026-12-16T12:00",
-   "link": "https://semae.sp.gov.br/manutencao-da-sabesp-afetara-abastecimento-de-agua-na-regiao-do-reservatorio-santa-tereza-a-partir-da-noite-desta-terca-15-12/"
-  }
- ]
+ "avisos": []
 }

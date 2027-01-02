@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import CardEvento from '../components/CardEvento.astro';
-import { agoraSP, atualizado, avisos, avisosAtivos, categoriasAgenda, diaCurto, eventos, fimDeSemana, noPeriodo } from '../data/agenda';
+import { agoraSP, atualizado, avisosAtivos, categoriasAgenda, diaCurto, eventos, fimDeSemana, noPeriodo } from '../data/agenda';
 
 const agora = agoraSP();
 const fds = fimDeSemana(agora);
@@ -14,7 +14,6 @@ const proximos = lazer.filter((e) => !noFds.some((x) => x.e.id === e.id && e.dat
   .filter((x) => x.d).sort((a, b) => a.d.inicio.localeCompare(b.d.inicio));
 const cats = categoriasAgenda.filter((c) => c.slug !== 'cursos' && proximos.some((x) => x.e.categoria === c.slug));
 const ativos = avisosAtivos(agora);
-const encerrados = avisos.filter((a) => a.fim < agora).sort((a, b) => b.fim.localeCompare(a.fim)).slice(0, 3);
 const br = (d: string) => d.slice(0, 10).split('-').reverse().join('/');
 
 // Dados estruturados: ajudam o Google a mostrar os eventos na busca
@@ -27,7 +26,7 @@ const jsonLd = {
   }))),
 };
 ---
-<Base title="O que fazer em Mogi das Cruzes: agenda de eventos" description="Agenda de Mogi das Cruzes: shows, passeios, esporte e cursos, com data, local e preço, e avisos de falta d’água e serviços da cidade.">
+<Base title="O que fazer em Mogi das Cruzes: agenda de eventos" description="Agenda de Mogi das Cruzes: shows, passeios, esporte e cursos, com data, local e preço, e avisos de serviços da cidade.">
   <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd).replaceAll('<', '\\u003c')} />
   <div class="container pagina">
     <nav class="migalha"><a href="/">Início</a> › Agenda</nav>
@@ -35,7 +34,7 @@ const jsonLd = {
     <p class="sub">Eventos e avisos da cidade. Atualizado em {br(atualizado)}.</p>
 
     <div class="alerta" id="alerta-agua" hidden={ativos.length === 0}>
-      {ativos.map((a) => <p data-fim={a.fim}><strong>{a.titulo}: {a.bairros.join(', ')}.</strong> <a href="#agua">Ver aviso</a></p>)}
+      {ativos.map((a) => <p data-fim={a.fim}><strong>{a.titulo}: {a.bairros.join(', ')}.</strong> <a href="#avisos">Ver aviso</a></p>)}
     </div>
 
     <section id="fds" hidden={noFds.length === 0}>
@@ -57,27 +56,20 @@ const jsonLd = {
       <div class="lista">{cursos.map((e) => <CardEvento evento={e} />)}</div>
     </section>
 
-    <section id="agua">
+    <section id="avisos" hidden={ativos.length === 0}>
       <h2>Avisos da cidade</h2>
       {ativos.map((a) => (
         <article class="aviso" data-fim={a.fim}>
           <h3>{a.bairros.join(', ')}</h3>
           <p><strong>{a.titulo}, {diaCurto(a.inicio)}.</strong> {a.resumo}</p>
-          <a href={a.link} target="_blank" rel="noopener">Fonte: {a.fonte?.nome ?? 'Semae'}</a>
+          <a href={a.link} target="_blank" rel="noopener">Fonte: {a.fonte?.nome ?? 'página do aviso'}</a>
         </article>
       ))}
-      <p id="sem-aviso" hidden={ativos.length > 0}>Nenhum aviso de falta d’água ou de serviços em vigor. Se faltar água na sua rua, ligue 115.</p>
-      {encerrados.length > 0 && (
-        <details>
-          <summary>Avisos encerrados</summary>
-          <ul>{encerrados.map((a) => <li><time datetime={a.inicio}>{br(a.inicio)}</time> <span><strong>{a.bairros.join(', ')}.</strong> {a.resumo} <a href={a.link} target="_blank" rel="noopener">Ver aviso</a></span></li>)}</ul>
-        </details>
-      )}
     </section>
 
     <section class="sobre">
       <h2>Antes de sair de casa</h2>
-      <p>Confirme data, horário e valor na página do evento: a organização pode mudar tudo sem avisar o Guia. As informações vêm do Sympla, do Semae e de notícias de O Diário de Mogi, com link para a fonte. O Guia de Mogi não vende ingressos nem organiza os eventos.</p>
+      <p>Confirme data, horário e valor na página do evento: a organização pode mudar tudo sem avisar o Guia. As informações vêm do Sympla e de notícias de O Diário de Mogi, com link para a fonte. O Guia de Mogi não vende ingressos nem organiza os eventos.</p>
       <p>Vai fazer um evento em Mogi? Mande os dados para <a href="mailto:contato@guiademogi.com.br">contato@guiademogi.com.br</a>.</p>
     </section>
   </div>
@@ -87,9 +79,9 @@ const jsonLd = {
   const $ = (id: string) => document.getElementById(id)!;
   for (const id of ['fds', 'proximos', 'cursos']) if (!esconderVencidos($(id))) $(id).hidden = true;
   esconderVencidos($('alerta-agua'));
-  const ativos = esconderVencidos($('agua'));
+  const ativos = esconderVencidos($('avisos'));
   $('alerta-agua').hidden = ativos === 0;
-  $('sem-aviso').hidden = ativos > 0;
+  $('avisos').hidden = ativos === 0;
   const botoes = [...document.querySelectorAll<HTMLButtonElement>('[data-cat]')];
   botoes.forEach((b) => b.addEventListener('click', () => {
     botoes.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
@@ -110,10 +102,6 @@ const jsonLd = {
   .alerta p { margin: 0; } .alerta a { color: inherit; }
   .aviso { margin-bottom: 1rem; padding: 1.1rem 1.2rem; background: #fdeec4; color: #5f4300; border-radius: var(--raio); }
   .aviso h3, .aviso p { margin: 0 0 .35rem; } .aviso a { color: inherit; font-weight: 600; }
-  summary { cursor: pointer; padding: .6rem 0; font-weight: 600; }
-  details ul { list-style: none; margin: 0; padding: 0; max-width: 75ch; }
-  details li { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: 1rem; padding: .7rem 0; border-top: 1px solid var(--borda); }
-  time { font-variant-numeric: tabular-nums; }
   .sobre p { max-width: 70ch; }
-  @media (max-width: 600px) { h2 small { display: block; margin: 0; } details li { grid-template-columns: 1fr; gap: .1rem; } }
+  @media (max-width: 600px) { h2 small { display: block; margin: 0; } }
 </style>

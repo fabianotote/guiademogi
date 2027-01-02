@@ -11,7 +11,7 @@ const avisos = avisosAtivos();
 {(lista.length > 0 || avisos.length > 0) && (
   <section class="agenda-home" data-agenda>
     <div class="cab"><h2>O que fazer em Mogi</h2><a href="/agenda/">Ver a agenda</a></div>
-    {avisos.map((a) => <p class="aviso" data-fim={a.fim}><strong>{a.titulo}: {a.bairros.join(', ')}.</strong> <a href="/agenda/#agua">Ver aviso</a></p>)}
+    {avisos.map((a) => <p class="aviso" data-fim={a.fim}><strong>{a.titulo}: {a.bairros.join(', ')}.</strong> <a href="/agenda/#avisos">Ver aviso</a></p>)}
     <div class="cards">{lista.map((e) => <CardEvento evento={e} ancora={false} compacto />)}</div>
   </section>
 )}

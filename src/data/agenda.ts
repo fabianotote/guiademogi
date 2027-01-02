@@ -1,4 +1,4 @@
-// AGENDA DA CIDADE: eventos e avisos de água. Os dados ficam em agenda.json.
+// AGENDA DA CIDADE: eventos e avisos da cidade. Os dados ficam em agenda.json.
 // Horários sempre no fuso de São Paulo, no formato AAAA-MM-DDTHH:MM.
 // Cada data sai do ar sozinha depois do fim (no build e também no navegador).
 import dados from './agenda.json';
