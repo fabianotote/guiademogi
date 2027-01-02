@@ -1,0 +1,22 @@
+---
+// "Hoje: 8h–18h" nos cartões. O dia é calculado no navegador, porque o site é estático.
+import { horarioPorDia } from '../lib/horario';
+interface Props { horario?: string }
+const semana = horarioPorDia(Astro.props.horario);
+---
+{semana && <p class="hoje" data-hoje={semana.map((h) => h ?? '').join('|')} hidden></p>}
+
+<script>
+  import { diaEmMogi } from '../lib/horario';
+  const dia = diaEmMogi();
+  document.querySelectorAll<HTMLElement>('[data-hoje]').forEach((p) => {
+    const h = p.dataset.hoje?.split('|')[dia];
+    if (!h) return;
+    p.textContent = `🕒 Hoje: ${h}`;
+    p.hidden = false;
+  });
+</script>
+
+<style>
+  .hoje { margin: .3rem 0 0; font-size: .9rem; }
+</style>

@@ -1,5 +1,6 @@
 ---
 import type { Negocio } from '../data/negocios';
+import HorarioHoje from './HorarioHoje.astro';
 import { termosExtras } from '../lib/busca';
 import { categoriaPorSlug } from '../data/negocios';
 
@@ -23,6 +24,7 @@ const textoBusca = [n.nome, n.bairro, cat?.nome, n.descricao, ...(n.tags ?? []),
   <h3>{n.nome}</h3>
   <p class="desc">{n.descricao}</p>
   <p class="meta">📍 {n.bairro}{n.faixaPreco && <> · {n.faixaPreco}</>}</p>
+  <HorarioHoje horario={n.horario} />
 </a>
 
 <style>
