@@ -1,0 +1,366 @@
+{
+ "atualizado": "2027-01-02",
+ "eventos": [
+  {
+   "id": "reveillon-simplao",
+   "titulo": "Réveillon no Simplão de Tudo",
+   "categoria": "passeios",
+   "resumo": "Festa de ano novo em meio à natureza. No sábado, 2 de janeiro, a programação tem meditação no lago, karaokê, cinema e luau.",
+   "local": "Simplão de Tudo",
+   "endereco": "Estrada do Quilombo, s/nº",
+   "preco": "Valores na página do evento",
+   "datas": [
+    {
+     "inicio": "2026-12-30T22:00",
+     "fim": "2027-01-03T22:00",
+     "link": "https://www.sympla.com.br/evento/reveillon-2027-no-simplao-de-tudo/3602266"
+    }
+   ]
+  },
+  {
+   "id": "rango-na-roca-simplao",
+   "titulo": "Rango na Roça com música ao vivo",
+   "categoria": "passeios",
+   "resumo": "Almoço caseiro no sábado, com rock, pop e MPB ao vivo. Dá para passar só o dia ou acampar no fim de semana.",
+   "local": "Simplão de Tudo",
+   "endereco": "Estrada do Quilombo, s/nº",
+   "preco": "Almoço: R$ 30. Pacote com camping: a partir de R$ 80",
+   "datas": [
+    {
+     "inicio": "2027-01-08T22:00",
+     "fim": "2027-01-10T22:00",
+     "link": "https://www.sympla.com.br/evento/simplao-de-tudo-final-de-semana-9-de-janeiro-fds-de-rango-na-roca-musica-ao-vivo/3690554"
+    },
+    {
+     "inicio": "2027-02-12T22:00",
+     "fim": "2027-02-14T22:00",
+     "link": "https://www.sympla.com.br/evento/simplao-de-tudo-final-de-semana-13-de-fevereiro-fds-de-rango-na-roca-musica-ao-vivo/3690561"
+    }
+   ]
+  },
+  {
+   "id": "fim-de-semana-simplao",
+   "titulo": "Fim de semana no Simplão de Tudo",
+   "categoria": "passeios",
+   "resumo": "Camping e quartos em meio à natureza, com trilha, banho de lago, fogueira e bar aberto.",
+   "local": "Simplão de Tudo",
+   "endereco": "Estrada do Quilombo, s/nº",
+   "preco": "Pacote com camping: a partir de R$ 80",
+   "datas": [
+    {
+     "inicio": "2027-01-15T22:00",
+     "fim": "2027-01-17T22:00",
+     "link": "https://www.sympla.com.br/evento/simplao-de-tudo-final-de-semana-16-de-janeiro/3690559"
+    },
+    {
+     "inicio": "2027-01-29T22:00",
+     "fim": "2027-01-31T22:00",
+     "link": "https://www.sympla.com.br/evento/simplao-de-tudo-final-de-semana-30-de-janeiro/3690560"
+    },
+    {
+     "inicio": "2027-02-19T22:00",
+     "fim": "2027-02-21T22:00",
+     "link": "https://www.sympla.com.br/evento/simplao-de-tudo-final-de-semana-20-de-fevereiro/3690562"
+    },
+    {
+     "inicio": "2027-02-26T22:00",
+     "fim": "2027-02-28T22:00",
+     "link": "https://www.sympla.com.br/evento/simplao-de-tudo-final-de-semana-27-de-fevereiro/3690563"
+    }
+   ]
+  },
+  {
+   "id": "simplao-in-dub",
+   "titulo": "Simplão in Dub",
+   "categoria": "passeios",
+   "resumo": "Fim de semana de festa e camping no Simplão de Tudo. Só com pacote; quartos precisam de reserva.",
+   "local": "Simplão de Tudo",
+   "endereco": "Estrada do Quilombo, s/nº",
+   "preco": "Pacote com camping: a partir de R$ 120",
+   "datas": [
+    {
+     "inicio": "2027-01-22T22:00",
+     "fim": "2027-01-24T22:00",
+     "link": "https://www.sympla.com.br/evento/simplao-in-dub/3691770"
+    }
+   ]
+  },
+  {
+   "id": "carnaval-sem-carnaval",
+   "titulo": "Carnaval sem Carnaval",
+   "categoria": "passeios",
+   "resumo": "Feriado sossegado no Simplão de Tudo, com lago, fogueira e mesas de jogos, para quem quer fugir do bloquinho.",
+   "local": "Simplão de Tudo",
+   "endereco": "Estrada do Quilombo, s/nº",
+   "preco": "Pacotes com camping: a partir de R$ 80",
+   "datas": [
+    {
+     "inicio": "2027-02-05T22:00",
+     "fim": "2027-02-09T22:00",
+     "link": "https://www.sympla.com.br/evento/carnaval-sem-carnaval-feriadao-de-carnaval-no-simplao-de-tudo/3690564"
+    }
+   ]
+  },
+  {
+   "id": "show-esquina-rural",
+   "titulo": "Show Esquina Rural, com Tuia e Ian Guedes",
+   "categoria": "musica",
+   "resumo": "Repertório que junta o Clube da Esquina ao rock rural de Sá, Rodrix & Guarabyra.",
+   "local": "Galpão Arthur Netto",
+   "endereco": "Rua Rui Barbosa, 248, Centro",
+   "preco": "A partir de R$ 66",
+   "datas": [
+    {
+     "inicio": "2027-01-22T20:00",
+     "fim": "2027-01-22T22:00",
+     "link": "https://www.sympla.com.br/evento/show-esquina-rural-tuia-e-ian-guedes/3685984"
+    }
+   ]
+  },
+  {
+   "id": "pilates-pintura-na-taca",
+   "titulo": "Pilates e pintura na taça",
+   "categoria": "bem-estar",
+   "resumo": "Encontro do Todo Delas Club, para mulheres a partir de 18 anos: aula de pilates com vinho e pintura de taças. Há recreação paga para crianças de 3 a 10 anos.",
+   "local": "Galpão Arthur Netto",
+   "endereco": "Rua Rui Barbosa, 248, Centro",
+   "preco": "Valores na página do evento",
+   "datas": [
+    {
+     "inicio": "2027-01-17T10:00",
+     "fim": "2027-01-17T15:00",
+     "link": "https://www.sympla.com.br/evento/pilates-oficina-de-pintura-na-taca-todo-delas-club/3688056"
+    }
+   ]
+  },
+  {
+   "id": "encontro-nai-janeiro-branco",
+   "titulo": "Encontro do NAI: Janeiro Branco",
+   "categoria": "bem-estar",
+   "resumo": "Encontro sobre saúde para pessoas com mais de 60 anos, do Núcleo de Apoio ao Idoso do Sepaco. Vagas limitadas; confirme a participação com a organização.",
+   "local": "Hospital e Maternidade Sepaco",
+   "endereco": "Rua Doutor Osmar Marinho Couto, 78, Alto Ipiranga",
+   "preco": "Gratuito",
+   "datas": [
+    {
+     "inicio": "2027-01-15T10:00",
+     "fim": "2027-01-15T12:00",
+     "link": "https://www.sympla.com.br/evento/encontro-do-nai-janeiro-branco-construindo-possibilidades/3687546"
+    }
+   ]
+  },
+  {
+   "id": "caminhada-pico-do-urubu",
+   "titulo": "Caminhada ao Pico do Urubu",
+   "categoria": "esporte",
+   "resumo": "Caminhada de aniversário da Alpha Treinamento Funcional, aberta a iniciantes. O encontro é na Vila Santista, às 7h.",
+   "local": "Saída na Vila Santista",
+   "endereco": "Destino: Pico do Urubu",
+   "preco": "A partir de R$ 98,89",
+   "datas": [
+    {
+     "inicio": "2027-02-14T07:00",
+     "fim": "2027-02-14T11:00",
+     "link": "https://www.sympla.com.br/evento/caminhada-de-aniversario-pico-do-urubu/3671390"
+    }
+   ]
+  },
+  {
+   "id": "corrida-night-race",
+   "titulo": "Corrida Night Race 2027",
+   "categoria": "esporte",
+   "resumo": "Corrida noturna de rua com provas de 5, 10 e 15 km e caminhada de cerca de 3 km.",
+   "local": "Avenida Cívica",
+   "endereco": "Próximo ao Ginásio Municipal Hugo Ramos",
+   "preco": "A partir de R$ 88",
+   "datas": [
+    {
+     "inicio": "2027-07-17T19:00",
+     "fim": "2027-07-17T22:30",
+     "link": "https://www.sympla.com.br/evento/corrida-night-race-2027/3638889"
+    }
+   ]
+  },
+  {
+   "id": "festival-carnivoros",
+   "titulo": "Festival Carnívoros 2027",
+   "categoria": "gastronomia",
+   "resumo": "Churrasco com comida e bebida incluídas, música e espaço para crianças. A renda vai para o Projeto OnlyWay.",
+   "local": "Bunkyo Centro Esportivo",
+   "endereco": "Avenida Japão, 5919, Porteira Preta",
+   "preco": "A partir de R$ 132",
+   "datas": [
+    {
+     "inicio": "2027-10-16T13:00",
+     "fim": "2027-10-16T19:00",
+     "link": "https://www.sympla.com.br/evento/festival-carnivoros-2027/3551873"
+    }
+   ]
+  },
+  {
+   "id": "curso-trafego-pago",
+   "titulo": "Curso de tráfego pago e inteligência artificial",
+   "categoria": "cursos",
+   "resumo": "Aula presencial de um dia sobre anúncios na internet e ferramentas de IA.",
+   "local": "Associação Comercial de Mogi das Cruzes",
+   "endereco": "Rua Barão de Jaceguai, 674, Centro",
+   "preco": "A partir de R$ 216,70",
+   "datas": [
+    {
+     "inicio": "2027-01-13T09:00",
+     "fim": "2027-01-13T17:00",
+     "link": "https://www.sympla.com.br/evento/curso-de-trafego-pago-inteligencia-aritificial-mogi-das-cruzes-sp/3670634"
+    }
+   ]
+  },
+  {
+   "id": "curso-alarme-incendio",
+   "titulo": "Certificação: detecção e alarme de incêndio",
+   "categoria": "cursos",
+   "resumo": "Treinamento técnico de um dia sobre instalação de sistemas de alarme de incêndio.",
+   "local": "Di Pauli Distribuidora",
+   "endereco": "Rua Santa Rosa, 50, Vila Industrial",
+   "preco": "A partir de R$ 132",
+   "datas": [
+    {
+     "inicio": "2027-01-14T09:00",
+     "fim": "2027-01-14T17:00",
+     "link": "https://www.sympla.com.br/evento/certificacao-sistemas-de-deteccao-e-alarme-de-incendio/3690949"
+    }
+   ]
+  },
+  {
+   "id": "curso-redes-condominio",
+   "titulo": "Certificação: redes para condomínio",
+   "categoria": "cursos",
+   "resumo": "Treinamento técnico de um dia sobre interfonia IP, switches e videoporteiros.",
+   "local": "Di Pauli Distribuidora",
+   "endereco": "Rua Santa Rosa, 50, Vila Industrial",
+   "preco": "A partir de R$ 132",
+   "datas": [
+    {
+     "inicio": "2027-01-19T09:00",
+     "fim": "2027-01-19T17:00",
+     "link": "https://www.sympla.com.br/evento/certificacao-redes-para-condominio/3690882"
+    }
+   ]
+  },
+  {
+   "id": "curso-parceiro-solar",
+   "titulo": "Certificação: parceiro solar, módulos I e II",
+   "categoria": "cursos",
+   "resumo": "Treinamento de um dia para quem quer trabalhar com energia solar.",
+   "local": "Di Pauli Distribuidora",
+   "endereco": "Rua Santa Rosa, 50, Vila Industrial",
+   "preco": "A partir de R$ 132",
+   "datas": [
+    {
+     "inicio": "2027-01-23T09:00",
+     "fim": "2027-01-23T17:00",
+     "link": "https://www.sympla.com.br/evento/certificacao-parceiro-solar-modulo-i-e-ii/3690900"
+    }
+   ]
+  },
+  {
+   "id": "curso-cftv",
+   "titulo": "Certificação: câmeras de segurança para iniciantes",
+   "categoria": "cursos",
+   "resumo": "Treinamento técnico de um dia sobre instalação de câmeras IP e gravadores.",
+   "local": "Di Pauli Distribuidora",
+   "endereco": "Rua Santa Rosa, 50, Vila Industrial",
+   "preco": "A partir de R$ 132",
+   "datas": [
+    {
+     "inicio": "2027-01-27T09:00",
+     "fim": "2027-01-27T17:00",
+     "link": "https://www.sympla.com.br/evento/certificacao-cftv-iniciante/3690914"
+    }
+   ]
+  },
+  {
+   "id": "treinamento-steiger",
+   "titulo": "Treinamento Steiger: Não Esconda a Luz",
+   "categoria": "cursos",
+   "resumo": "Três dias de formação cristã para jovens, com hospedagem incluída.",
+   "local": "Acampamento Abecar",
+   "endereco": "Via Benedito Ferreira Lopes, 2",
+   "preco": "A partir de R$ 307,23",
+   "datas": [
+    {
+     "inicio": "2027-01-22T18:00",
+     "fim": "2027-01-24T16:00",
+     "link": "https://www.sympla.com.br/evento/treinamento-intensivo-steiger-nao-esconda-a-luz/3659024"
+    }
+   ]
+  },
+  {
+   "id": "curso-comunicacao-caa",
+   "titulo": "Comunicação se constrói juntos",
+   "categoria": "cursos",
+   "resumo": "Curso de 6 horas sobre comunicação alternativa, para famílias, educadores e terapeutas.",
+   "local": "Edifício Metropolitan",
+   "endereco": "Rua Santana, 335, Centro",
+   "preco": "A partir de R$ 250",
+   "datas": [
+    {
+     "inicio": "2027-01-30T09:00",
+     "fim": "2027-01-30T16:00",
+     "link": "https://www.sympla.com.br/evento/comunicacao-se-constroi-juntos/3666121"
+    }
+   ]
+  },
+  {
+   "id": "curso-rh-estrategico",
+   "titulo": "Transforme seu DP num RH estratégico",
+   "categoria": "cursos",
+   "resumo": "Curso de dois dias para profissionais de departamento pessoal e recursos humanos.",
+   "local": "Auditório do Helbor Corporate",
+   "endereco": "Avenida Vereador Narciso Yague Guimarães, 1145",
+   "preco": "A partir de R$ 1.100",
+   "datas": [
+    {
+     "inicio": "2027-02-19T08:00",
+     "fim": "2027-02-20T17:00",
+     "link": "https://www.sympla.com.br/evento/transforme-seu-dp-num-rh-realmente-estrategico/3614024"
+    }
+   ]
+  }
+ ],
+ "avisos": [
+  {
+   "id": "semae-2026-12-23",
+   "titulo": "Possível falta d’água",
+   "bairros": [
+    "Parque Morumbi",
+    "Conjunto São Sebastião"
+   ],
+   "resumo": "Troca de válvulas das 8h às 12h. Previsão de normalização no fim da noite.",
+   "inicio": "2026-12-23T08:00",
+   "fim": "2026-12-23T23:59",
+   "link": "https://semae.sp.gov.br/manutencao-suspendera-temporariamente-abastecimento-de-agua-na-regiao-do-parque-morumbi-nesta-quarta-23-12/"
+  },
+  {
+   "id": "semae-2026-12-17",
+   "titulo": "Interrupção no fornecimento",
+   "bairros": [
+    "Jardim Boa Vista",
+    "Biritiba Ussu"
+   ],
+   "resumo": "Manutenção emergencial das 6h às 12h. Água voltando aos poucos até a madrugada do dia 18.",
+   "inicio": "2026-12-17T06:00",
+   "fim": "2026-12-18T06:00",
+   "link": "https://semae.sp.gov.br/semae-fara-manutencao-emergencial-no-reservatorio-do-boa-vista-nesta-quinta-feira-17-12/"
+  },
+  {
+   "id": "semae-2026-12-15",
+   "titulo": "Possível falta d’água",
+   "bairros": [
+    "Região do reservatório Santa Tereza"
+   ],
+   "resumo": "Manutenção da Sabesp das 20h às 4h. Previsão de normalização na manhã do dia 16.",
+   "inicio": "2026-12-15T20:00",
+   "fim": "2026-12-16T12:00",
+   "link": "https://semae.sp.gov.br/manutencao-da-sabesp-afetara-abastecimento-de-agua-na-regiao-do-reservatorio-santa-tereza-a-partir-da-noite-desta-terca-15-12/"
+  }
+ ]
+}

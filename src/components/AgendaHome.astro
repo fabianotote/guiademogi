@@ -1,0 +1,32 @@
+---
+// Chamada da Agenda na página inicial: fim de semana primeiro, depois os próximos eventos.
+import CardEvento from './CardEvento.astro';
+import { avisosAtivos, eventos, fimDeSemana, noPeriodo } from '../data/agenda';
+const fds = fimDeSemana();
+const lazer = eventos().filter((e) => e.categoria !== 'cursos');
+const agora = lazer.filter((e) => noPeriodo(e.datas[0], fds));
+const lista = [...agora, ...lazer.filter((e) => !agora.includes(e))].slice(0, 3);
+const avisos = avisosAtivos();
+---
+{(lista.length > 0 || avisos.length > 0) && (
+  <section class="agenda-home" data-agenda>
+    <div class="cab"><h2>O que fazer em Mogi</h2><a href="/agenda/">Ver a agenda</a></div>
+    {avisos.map((a) => <p class="aviso" data-fim={a.fim}><strong>{a.titulo}: {a.bairros.join(', ')}.</strong> <a href="/agenda/#agua">Ver aviso</a></p>)}
+    <div class="cards">{lista.map((e) => <CardEvento evento={e} ancora={false} compacto />)}</div>
+  </section>
+)}
+<script>
+  import { esconderVencidos } from '../lib/vencidos';
+  document.querySelectorAll<HTMLElement>('[data-agenda]').forEach((s) => { if (!esconderVencidos(s)) s.hidden = true; });
+</script>
+<style>
+  .agenda-home { margin-top: 1.6rem; }
+  .agenda-home[hidden] { display: none; }
+  .cab { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin-bottom: .9rem; }
+  h2 { margin: 0; font-size: 1.25rem; }
+  .cab a { color: var(--azul); font-weight: 600; font-size: .95rem; text-decoration: none; white-space: nowrap; }
+  .cards { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+  .aviso { margin: 0 0 .9rem; padding: .8rem 1rem; border-radius: 10px; background: #fdeec4; color: #5f4300; }
+  .aviso[hidden] { display: none; }
+  .aviso a { color: inherit; }
+</style>

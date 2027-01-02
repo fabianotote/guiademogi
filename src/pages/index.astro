@@ -6,6 +6,7 @@ import CardDestaque from '../components/CardDestaque.astro';
 import Busca from '../components/Busca.astro';
 import Icone from '../components/Icone.astro';
 import BannerRotativo from '../components/BannerRotativo.astro';
+import AgendaHome from '../components/AgendaHome.astro';
 import FaixaOfertas from '../components/FaixaOfertas.astro';
 import { negocios, categoriasComida, categoriasComercio, ordenar } from '../data/negocios';
 
@@ -91,6 +92,7 @@ const jsonLd = {
     </div>
 
     <BannerRotativo />
+    <AgendaHome />
     <FaixaOfertas />
 
     {destaques.length > 0 && (
@@ -108,7 +110,7 @@ const jsonLd = {
   <div class="container so-desktop">
     <h2>Busque no guia</h2>
     <div data-busca-home><Busca /></div>
-    <div data-ofertas-home><FaixaOfertas /></div>
+    <div data-ofertas-home><AgendaHome /><FaixaOfertas /></div>
     <div class="grid" style="margin-top:1rem">
       {ordenar(negocios).map((n) => <CardNegocio negocio={n} />)}
     </div>
